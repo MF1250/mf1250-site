@@ -406,7 +406,7 @@ footer.band{padding-block:28px 32px}
 .reg .seg3 input:focus-visible+span{outline:2px solid var(--clay2);outline-offset:2px}
 .reg .lbl-group .lbl{font-size:15px}
 .reg .total input{font-weight:700;font-size:20px;color:var(--cream)}
-.reg .files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.reg .files{display:grid;grid-template-columns:1fr;gap:14px}
 @media(max-width:520px){.reg .files{grid-template-columns:1fr}}
 .reg .file input{padding:12px;min-height:auto;font-size:14px;color:var(--mute)}
 .reg .file input::file-selector-button{font:inherit;font-weight:600;margin-right:12px;padding:8px 14px;border-radius:999px;border:0;background:var(--cream);color:var(--night);cursor:pointer}

@@ -390,8 +390,7 @@ def entry(c):
         </div>''' for i in range(1, 7))
     photos = ''.join(
         f'<label class="file">{e(lab)}<input type="file" name="{n}" accept="image/*"{" required" if req else ""}></label>'
-        for n, lab, req in [('photo_front', 'Front', True), ('photo_rear', 'Rear', True),
-                            ('photo_driver_side', 'Driver side', True), ('photo_passenger_side', 'Passenger side', False)])
+        for n, lab, req in [('vehicle_photo', 'Vehicle photo', True)])
     return f'''<main>
 <section class="band" id="enter">
   <div class="wrap">
@@ -425,8 +424,8 @@ def entry(c):
         <label>Requested safety-repair exemptions or drivetrain approvals (if any)<textarea name="exemptions" rows="3"></textarea></label>
       </fieldset>
 
-      <fieldset><legend><span>4</span>Photos and proof of purchase</legend>
-        <p class="help">Clear photos of the entered vehicle. Photos are resized on your phone before sending.</p>
+      <fieldset><legend><span>4</span>Photo and proof of purchase</legend>
+        <p class="help">One clear photo of the entered vehicle. The photo is resized on your phone before sending.</p>
         <div class="files">{photos}</div>
         <label class="file wide">Proof of purchase: bill of sale or receipt showing the vehicle and price<input type="file" name="proof_of_purchase" accept="image/*,application/pdf"></label>
         <label class="check"><input type="checkbox" name="owned_or_donated" value="Yes" id="ownedBox"><span>Already owned or donated (no bill of sale)</span></label>
