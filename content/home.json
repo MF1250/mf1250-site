@@ -1,0 +1,32 @@
+{
+  "page_title": "Misfire 1250",
+  "page_description": "Misfire 1250: a four-day, $1,250-car road rally through western Montana, May 12–16, 2027. Points, not speed.",
+  "hero_headline": "1250 Miles in a car you don't trust, what could go wrong?",
+  "hero_second_line": "Welcome to the Misfire 1250. This is going to be fun.",
+  "hero_date": "May 12–16, 2027",
+  "label": "The idea",
+  "statement": "This is not a race.",
+  "statement_highlight": "There will be a winner.",
+  "figures": [
+    {
+      "prefix": "",
+      "number": "$1,250",
+      "caption": "Total vehicle budget"
+    },
+    {
+      "prefix": "~",
+      "number": "1,250",
+      "caption": "Miles"
+    },
+    {
+      "prefix": "",
+      "number": "4",
+      "caption": "Stages, Wednesday to Saturday"
+    },
+    {
+      "prefix": "",
+      "number": "0",
+      "caption": "Points for being fast"
+    }
+  ]
+}

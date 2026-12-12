@@ -1,0 +1,63 @@
+{
+  "page_title": "The car · Misfire 1250",
+  "page_description": "The $1,250 vehicle budget and the required equipment.",
+  "label": "The car",
+  "heading": "Twelve hundred and fifty dollars. Every part counts.",
+  "paragraph_1": "Purchase price, modifications and non-exempt repair parts, before and during the event, all count toward $1,250. Any drivetrain is welcome: 2WD, 4WD and AWD. A 4WD stays 4WD even when you drive it in 2WD, and conversions need committee approval.",
+  "paragraph_2": "Keep it insured, registered, plated and street legal. Safe tires, working brakes, lights, horn, wipers and a seat belt for everyone aboard. Paint it, theme it, decorate it; just no racing numbers, and nothing that blocks lights, plates or your view.",
+  "budget": [
+    {
+      "item": "Purchase price or agreed value",
+      "status": "Counts",
+      "counts": true
+    },
+    {
+      "item": "Modifications and upgrades",
+      "status": "Counts",
+      "counts": true
+    },
+    {
+      "item": "Repair parts and paid labor",
+      "status": "Counts",
+      "counts": true
+    },
+    {
+      "item": "Your team's own labor",
+      "status": "Free",
+      "counts": false
+    },
+    {
+      "item": "Approved safety repairs: tires, brakes, belts, lights",
+      "status": "Exempt",
+      "counts": false
+    },
+    {
+      "item": "Registration, insurance, required safety gear",
+      "status": "Exempt",
+      "counts": false
+    },
+    {
+      "item": "Fuel, food, camping, towing, navigation apps",
+      "status": "Exempt",
+      "counts": false
+    }
+  ],
+  "gear_heading": "Required equipment",
+  "gear": [
+    "Fire extinguisher, ABC, 2.5 lb minimum, mounted",
+    "Stocked first-aid kit",
+    "Flashlights or headlamps plus spare power",
+    "Drinking water for everyone, with extra",
+    "Nonperishable food for an unplanned night",
+    "Warm clothes, rain gear, a blanket or bag each",
+    "Offline maps and printed emergency contacts",
+    "Inflated spare tire that fits",
+    "Jack rated for the vehicle",
+    "Lug wrench and any wheel-lock key",
+    "Jumper cables or a charged jump pack",
+    "Sockets, ratchet, wrenches, screwdrivers, pliers",
+    "Duct tape, electrical tape, zip ties",
+    "Trash bags",
+    "Two-way radio on the organizers' channel"
+  ]
+}

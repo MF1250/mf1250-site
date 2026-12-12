@@ -1,0 +1,60 @@
+{
+  "page_title": "FAQ · Misfire 1250",
+  "page_description": "Common questions about the Misfire 1250.",
+  "label": "Questions",
+  "heading": "Before you buy the cheapest truck on the lot.",
+  "questions": [
+    {
+      "q": "Is this a race?",
+      "a": "No. Speed, finishing order and completion times earn no points. Everyone obeys traffic laws, speed limits, closures and access rules. The team with the most points after four stages wins."
+    },
+    {
+      "q": "Why would I bring a 2WD?",
+      "a": "Two-wheel-drive cars earn 0.6 points per paved mile and 1.25 per dirt mile, against 0.5 and 1.0 for 4WD and AWD. A 4WD stays classed as 4WD even when driven in 2WD."
+    },
+    {
+      "q": "How are miles counted?",
+      "a": "Record every stage with the organizers' GPS tracking method and submit the track. Miles to the next camp, waypoints, fuel or repairs count. Loops, backtracking to pad miles, and towed or trailered miles don't. Only the first 300 eligible miles in a stage score."
+    },
+    {
+      "q": "What if we break down?",
+      "a": "Tell the organizers as soon as you can. After repairs you can take highways to rejoin, but missed stage completion points don't come back. Leave a disabled car somewhere legal and safe, and report where it is. Sunday is for recovery, and teams pay for their own towing."
+    },
+    {
+      "q": "Can friends or a shop fix our car?",
+      "a": "Yes. Help from other teams, friends or shops is allowed. Unpaid help is free; paid labor and any parts count toward the $1,250, unless they're an approved safety repair."
+    },
+    {
+      "q": "Can we bring a support vehicle?",
+      "a": "Only if it is disclosed and approved before the event. A support vehicle can't collect waypoint or mileage points for you, and a replacement car can travel with the group only with approval and scores nothing."
+    },
+    {
+      "q": "What do we pay for?",
+      "a": "The $250 entry, plus your own fuel, food, lodging, camping fees, navigation subscriptions, repairs and recovery."
+    },
+    {
+      "q": "When do we get paid if we win?",
+      "a": "Preliminary scores go up after the event, with 24 hours for disputes. Prize money is paid to the team captain within seven days of final results."
+    }
+  ],
+  "open_heading": "Still being finalized",
+  "open_intro": "A few points in the 2027 rules packet are open. The organizers will settle these before the event.",
+  "open_items": [
+    {
+      "title": "Mileage scoring",
+      "text": "The Points section scores paved and dirt miles; one line under During the Event says a route-point system replaces them."
+    },
+    {
+      "title": "Bonus awards",
+      "text": "Listed as a scoring category; the awards and their values are not yet published."
+    },
+    {
+      "title": "Tracking app",
+      "text": "One rule names OnX Maps; another says the required app will be identified before the event."
+    },
+    {
+      "title": "If the event stops early",
+      "text": "The Prize and Other Rules sections describe the final standings slightly differently."
+    }
+  ]
+}

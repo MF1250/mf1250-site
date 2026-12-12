@@ -1,0 +1,267 @@
+{
+ "updated": "2026-12-11",
+ "source": "onX Offroad export onx-markups-12112026.gpx",
+ "routes": [],
+ "waypoints": [
+  {
+   "ll": [
+    -113.001892,
+    45.160901
+   ],
+   "near": "18 mi W of Dillon",
+   "ele_ft": 5783,
+   "onx_name": "Day 1 Easy Bonus",
+   "name": "Day 1 Easy",
+   "kind": "bonus",
+   "day": 1,
+   "difficulty": "Easy",
+   "points": 100,
+   "code": "1-E",
+   "color": "#84d400"
+  },
+  {
+   "ll": [
+    -112.245034,
+    45.061248
+   ],
+   "near": "22 mi SE of Dillon",
+   "ele_ft": 6008,
+   "onx_name": "Day 1 Bonus Medium",
+   "name": "Day 1 Medium",
+   "kind": "bonus",
+   "day": 1,
+   "difficulty": "Medium",
+   "points": 200,
+   "code": "1-M",
+   "color": "#ffd400"
+  },
+  {
+   "ll": [
+    -112.785842,
+    44.478267
+   ],
+   "near": "15 mi SW of Lima",
+   "ele_ft": 7676,
+   "onx_name": "Day 1 Bonus Hard",
+   "name": "Day 1 Hard",
+   "kind": "bonus",
+   "day": 1,
+   "difficulty": "Hard",
+   "points": 300,
+   "code": "1-H",
+   "color": "#ff2a1a"
+  },
+  {
+   "ll": [
+    -113.236324,
+    45.374587
+   ],
+   "near": "20 mi SE of Wisdom",
+   "ele_ft": 7940,
+   "onx_name": "Night Camp 1",
+   "name": "Hideout 1",
+   "kind": "hideout",
+   "day": 1,
+   "code": "H1",
+   "color": "#ffffff",
+   "points": 500
+  },
+  {
+   "ll": [
+    -113.699582,
+    46.410502
+   ],
+   "near": "20 mi W of Philipsburg",
+   "ele_ft": 4547,
+   "onx_name": "Day 2 Bonus Easy",
+   "name": "Day 2 Easy",
+   "kind": "bonus",
+   "day": 2,
+   "difficulty": "Easy",
+   "points": 100,
+   "code": "2-E",
+   "color": "#84d400"
+  },
+  {
+   "ll": [
+    -113.911135,
+    46.207664
+   ],
+   "near": "12 mi E of Hamilton",
+   "ele_ft": 7678,
+   "onx_name": "Day 2 Bonus Medium",
+   "name": "Day 2 Medium",
+   "kind": "bonus",
+   "day": 2,
+   "difficulty": "Medium",
+   "points": 200,
+   "code": "2-M",
+   "color": "#ffd400"
+  },
+  {
+   "ll": [
+    -113.810469,
+    47.001902
+   ],
+   "near": "12 mi NE of Missoula",
+   "ele_ft": 7201,
+   "onx_name": "Day 2 Bonus Hard",
+   "name": "Day 2 Hard",
+   "kind": "bonus",
+   "day": 2,
+   "difficulty": "Hard",
+   "points": 300,
+   "code": "2-H",
+   "color": "#ff2a1a"
+  },
+  {
+   "ll": [
+    -113.629968,
+    46.946478
+   ],
+   "near": "17 mi SW of Seeley Lake",
+   "ele_ft": 3504,
+   "onx_name": "Day Camp 2",
+   "name": "Hideout 2",
+   "kind": "hideout",
+   "day": 2,
+   "code": "H2",
+   "color": "#ffffff",
+   "points": 500
+  },
+  {
+   "ll": [
+    -114.083393,
+    48.053687
+   ],
+   "near": "14 mi SE of Kalispell",
+   "ele_ft": 2909,
+   "onx_name": "Day 3 Bonus Easy",
+   "name": "Day 3 Easy",
+   "kind": "bonus",
+   "day": 3,
+   "difficulty": "Easy",
+   "points": 100,
+   "code": "3-E",
+   "color": "#84d400"
+  },
+  {
+   "ll": [
+    -115.111476,
+    47.664309
+   ],
+   "near": "12 mi NE of Thompson Falls",
+   "ele_ft": 2692,
+   "onx_name": "Day 3 Bonus Medium",
+   "name": "Day 3 Medium",
+   "kind": "bonus",
+   "day": 3,
+   "difficulty": "Medium",
+   "points": 200,
+   "code": "3-M",
+   "color": "#ffd400"
+  },
+  {
+   "ll": [
+    -115.565681,
+    47.360605
+   ],
+   "near": "19 mi SW of Thompson Falls",
+   "ele_ft": 5324,
+   "onx_name": "Day 3 Bonus Hard",
+   "name": "Day 3 Hard",
+   "kind": "bonus",
+   "day": 3,
+   "difficulty": "Hard",
+   "points": 300,
+   "code": "3-H",
+   "color": "#ff2a1a"
+  },
+  {
+   "ll": [
+    -113.706539,
+    47.620616
+   ],
+   "near": "22 mi E of Polson",
+   "ele_ft": 4240,
+   "onx_name": "Day Camp 3",
+   "name": "Hideout 3",
+   "kind": "hideout",
+   "day": 3,
+   "code": "H3",
+   "color": "#ffffff",
+   "points": 500
+  },
+  {
+   "ll": [
+    -112.365843,
+    46.83057
+   ],
+   "near": "17 mi SE of Lincoln",
+   "ele_ft": 4924,
+   "onx_name": "Day 4 Bonus Easy",
+   "name": "Day 4 Easy",
+   "kind": "bonus",
+   "day": 4,
+   "difficulty": "Easy",
+   "points": 100,
+   "code": "4-E",
+   "color": "#84d400"
+  },
+  {
+   "ll": [
+    -112.292224,
+    46.421334
+   ],
+   "near": "17 mi SW of Helena",
+   "ele_ft": 7563,
+   "onx_name": "Day 4 Bonus Medium",
+   "name": "Day 4 Medium",
+   "kind": "bonus",
+   "day": 4,
+   "difficulty": "Medium",
+   "points": 200,
+   "code": "4-M",
+   "color": "#ffd400"
+  },
+  {
+   "ll": [
+    -111.530962,
+    46.7657
+   ],
+   "near": "26 mi NE of Helena",
+   "ele_ft": 6579,
+   "onx_name": "Day 4 Bonus Hard",
+   "name": "Day 4 Hard",
+   "kind": "bonus",
+   "day": 4,
+   "difficulty": "Hard",
+   "points": 300,
+   "code": "4-H",
+   "color": "#ff2a1a"
+  }
+ ],
+ "days": [
+  {
+   "day": 1,
+   "date": "Wed May 12",
+   "est_mi": 292.1
+  },
+  {
+   "day": 2,
+   "date": "Thu May 13",
+   "est_mi": 285.3
+  },
+  {
+   "day": 3,
+   "date": "Fri May 14",
+   "est_mi": 314.7
+  },
+  {
+   "day": 4,
+   "date": "Sat May 15",
+   "est_mi": 363.6
+  }
+ ],
+ "hq_finish_points": 500
+}

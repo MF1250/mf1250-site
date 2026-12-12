@@ -1,0 +1,25 @@
+{
+  "page_title": "Prize · Misfire 1250",
+  "page_description": "The Misfire 1250 prize pot.",
+  "label": "Prize",
+  "heading": "$200 of every entry goes to the pot.",
+  "intro": "The winning team takes 80% of every entry fee collected. The other $50 per entry covers event costs.",
+  "facts": [
+    {
+      "lead": "Who wins.",
+      "text": "The eligible team with the most points after scores are final. Teams must complete the event and stay in good standing."
+    },
+    {
+      "lead": "Ties.",
+      "text": "Joint winners split the pot equally."
+    },
+    {
+      "lead": "Disqualified teams",
+      "text": "forfeit their entry fee, and it stays in the pot."
+    },
+    {
+      "lead": "Payment.",
+      "text": "Within seven days of final results, to the winning team's captain."
+    }
+  ]
+}

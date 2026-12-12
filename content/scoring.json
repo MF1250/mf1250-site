@@ -1,0 +1,47 @@
+{
+  "page_title": "Scoring · Misfire 1250",
+  "page_description": "How points are earned, with a calculator.",
+  "label": "Scoring",
+  "heading": "Points for miles, dirt and nerve. None for speed.",
+  "intro": "Five categories: paved miles, dirt miles, optional waypoints, stage completion and bonus awards. Two-wheel-drive cars earn more per mile. Try a stage below.",
+  "table": [
+    {
+      "category": "Paved miles",
+      "four_wd": "0.5 / mi",
+      "two_wd": "0.6 / mi",
+      "how": "Eligible miles on paved roads during the stage."
+    },
+    {
+      "category": "Dirt miles",
+      "four_wd": "1.0 / mi",
+      "two_wd": "1.25 / mi",
+      "how": "Dirt, gravel and other unpaved roads open to legal travel."
+    },
+    {
+      "category": "Mileage cap",
+      "four_wd": "300 mi",
+      "two_wd": "300 mi",
+      "how": "Only the first 300 eligible miles per stage, paved and dirt combined, earn points."
+    },
+    {
+      "category": "Waypoints",
+      "four_wd": "100 · 200 · 300",
+      "two_wd": "same",
+      "how": "Three optional waypoints per stage by difficulty. Photo of your car at the spot, once per stage."
+    },
+    {
+      "category": "Stage completion",
+      "four_wd": "500",
+      "two_wd": "500",
+      "how": "For completing each day."
+    },
+    {
+      "category": "Bonus awards",
+      "four_wd": "TBA",
+      "two_wd": "TBA",
+      "how": "Announced by the organizers."
+    }
+  ],
+  "note_lead": "Provisional.",
+  "note_text": "Point values may change; final scoring is published at least seven days before the event. Loops, backtracking and towed miles don't count, and every stage must be GPS-tracked and submitted. The calculator counts dirt miles first when you pass the cap; the rule counts your first 300 miles in the order you drive them."
+}
