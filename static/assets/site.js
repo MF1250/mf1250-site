@@ -70,3 +70,12 @@ $('teams').addEventListener('input',pot);pot();
 
 }
 }
+
+/* phone menu */
+{const b=document.getElementById('menuBtn'),n=document.getElementById('nav');if(b&&n){
+ const set=o=>{n.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)};
+ b.addEventListener('click',()=>set(!n.classList.contains('menu-open')));
+ n.querySelectorAll('.pages a').forEach(a=>a.addEventListener('click',()=>set(false)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+ document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});
+}}

@@ -86,6 +86,7 @@ def nav(cur):
     return f'''<nav class="nav" id="nav">
   <a href="{up or './'}" aria-label="Misfire 1250 home"><img class="logo" src="{up}assets/logo.webp" alt="Misfire 1250"></a>
   <span class="date">{e(SITE['nav_date'])}</span>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="pages"><i aria-hidden="true"></i>Menu</button>
   <ul class="pages" id="pages">{items}</ul>
 </nav>'''
 
@@ -435,12 +436,12 @@ def rules(c):
 <section class="band" id="rules">
   <div class="wrap">
     {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
-    <nav class="jump" aria-label="Rule sections">{jump}</nav>
-    <div class="rules">{secs}
-    </div>
     <div class="pdf">
       <p><b>{e(c['pdf_title'])}</b>{e(c['pdf_text'])}</p>
       <a class="btn" href="{a(c['pdf_file'])}" download>{e(c['pdf_button'])}</a>
+    </div>
+    <nav class="jump" aria-label="Rule sections">{jump}</nav>
+    <div class="rules">{secs}
     </div>
   </div>
 </section>

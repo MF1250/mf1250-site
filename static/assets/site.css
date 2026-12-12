@@ -338,3 +338,34 @@ footer.band{padding-block:28px 32px}
 .form .hp{position:absolute;left:-9999px}
 .form .btn{justify-self:start;min-width:200px;justify-content:center}
 @media(max-width:600px){.form .btn{justify-self:stretch}}
+
+/* phone menu: one button opens the list of pages */
+.menu-btn{display:none}
+@media(max-width:900px){
+ .nav .menu-btn{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(233,225,211,.3);background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+ .nav:not(.solid):not(.menu-open) .menu-btn{border-color:rgba(26,23,20,.3)}
+ body:not(.sub) .nav:not(.solid):not(.menu-open){color:var(--ink)}
+ .menu-btn i{position:relative;width:16px;height:2px;background:currentColor;border-radius:2px;transition:background .2s}
+ .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;width:16px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s}
+ .menu-btn i::before{top:-5px}.menu-btn i::after{top:5px}
+ .nav.menu-open .menu-btn i{background:transparent}
+ .nav.menu-open .menu-btn i::before{transform:translateY(5px) rotate(45deg)}
+ .nav.menu-open .menu-btn i::after{transform:translateY(-5px) rotate(-45deg)}
+ .nav .date{margin-left:auto}
+ .nav .pages{display:none;order:3;flex:0 0 100%;flex-direction:column;align-items:stretch;gap:0;margin:4px 0 6px;padding:0;overflow:visible;scroll-snap-type:none}
+ .nav.menu-open{background:rgba(18,17,15,.97)!important;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);color:var(--cream)}
+ .nav.menu-open .pages{display:flex;color:var(--cream)}
+ .nav .pages li{flex:none}
+ .nav .pages a,.nav:not(.solid) .pages a{display:flex;min-height:50px;padding:0 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:17px;color:var(--cream)}
+ .nav .pages li:last-child a{border-bottom:0}
+ .nav .pages a[aria-current]{background:transparent;color:var(--clay2);border-color:var(--line)}
+ body.sub main>section:first-child{padding-top:110px}
+ .hero .copy{padding-top:100px}
+}
+@media(max-width:900px){
+ .nav{gap:10px}
+ .nav .menu-btn{flex:none;padding:0 13px;font-size:14px;gap:9px}
+ .nav .date{font-size:13px}
+}
+@media(max-width:380px){.nav .logo{width:78px}.nav .date{font-size:12px}.nav .menu-btn{padding:0 11px}}
+@media(max-width:900px){.nav.menu-open .date{color:var(--cream)}}
