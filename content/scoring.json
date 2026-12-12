@@ -21,7 +21,7 @@
       "category": "Mileage cap",
       "four_wd": "300 mi",
       "two_wd": "300 mi",
-      "how": "Only the first 300 eligible miles per stage, paved and dirt combined, earn points."
+      "how": "Up to 300 eligible miles per stage earn points. We review every mile you drive and credit dirt miles first, then paved, up to 300."
     },
     {
       "category": "Waypoints",
@@ -43,7 +43,7 @@
     }
   ],
   "note_lead": "Provisional.",
-  "note_text": "Point values may change; final scoring is published at least seven days before the event. Loops, backtracking and towed miles don't count, and every stage must be GPS-tracked and submitted. The calculator counts dirt miles first when you pass the cap; the rule counts your first 300 miles in the order you drive them.",
+  "note_text": "Point values may change; final scoring is published at least seven days before the event. Loops, backtracking and towed miles don't count, and every stage must be GPS-tracked and submitted.",
   "detail_heading": "How scoring works, in detail.",
   "sections": [
     {
@@ -52,7 +52,7 @@
     },
     {
       "heading": "The 300-mile cap",
-      "text": "Only your first 300 eligible miles in each stage earn mileage points, paved and dirt combined, counted in the order you drive them. After 300 miles you can still earn waypoint, stage completion and bonus points."
+      "text": "Up to 300 eligible miles per stage earn mileage points. Organizers review every mile in your track, no matter the order you drove them, and credit your dirt miles first. If you have fewer than 300 dirt miles, paved miles fill the rest of the 300. Beyond 300 miles you can still earn waypoint, stage completion and bonus points."
     },
     {
       "heading": "What counts as a mile",
@@ -83,8 +83,8 @@
   "tips": [
     "**Finish every stage.** 500 points is more than a full day of dirt miles. Reliability wins this event.",
     "**Chase the waypoints.** All three are worth 600 a day, double what a 4WD can earn from miles.",
-    "**Spend your 300 miles on dirt.** Paved miles early in the day use up the cap at half the value. Plan your dirt first.",
-    "**Know when miles stop paying.** Past 300 miles, only waypoints, completion and bonuses add points.",
+    "**Get your 300 dirt miles.** Dirt is credited first, so 300 dirt miles a day maxes out your mileage points. Paved miles only help if you come up short on dirt, and they pay half as much.",
+    "**Know when miles stop paying.** Once you have 300 dirt miles in a stage, more driving adds no mileage points. Only waypoints, completion and bonuses add more.",
     "**Think about a 2WD.** It earns 25% more per mile, up to 75 extra points a stage and 300 over the event.",
     "**Protect your track.** Mount the phone, keep it charged, and carry a backup battery. A lost track can cost you a day of miles.",
     "**Take clear waypoint photos.** Get the whole car and the landmark in the frame.",

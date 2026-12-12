@@ -51,7 +51,7 @@ const calc=()=>{const p=+$('paved').value,d=+$('dirt').value;$('pavedO').textCon
   const parts=[['Paved miles',pc*pr],['Dirt miles',dc*dr],['Waypoints',[...st.wp].reduce((a,b)=>a+b,0)],['Stage completion',st.done?500:0]];
   const tot=parts.reduce((a,b)=>a+b[1],0);
   $('total').textContent=Math.round(tot).toLocaleString();$('four').textContent=Math.round(tot*4).toLocaleString();
-  $('capnote').textContent=p+d>300?`points · ${p+d-300} miles over the 300-mile cap earn nothing`:'points';
+  $('capnote').textContent=p+d>300?`points · ${p+d-300} miles past the 300-mile cap earn nothing (dirt counts first)`:'points';
   $('bar').innerHTML=parts.map((x,i)=>`<i style="width:${tot?x[1]/tot*100:0}%;background:${cols[i]}"></i>`).join('');
   $('rows').innerHTML=parts.map((x,i)=>`<div><i style="background:${cols[i]}"></i><span>${x[0]}</span><b>${Math.round(x[1]).toLocaleString()}</b></div>`).join('')};
 ['paved','dirt'].forEach(id=>$(id).addEventListener('input',calc));

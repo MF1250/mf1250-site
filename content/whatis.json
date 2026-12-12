@@ -32,7 +32,7 @@
     },
     {
       "heading": "Points",
-      "text": "Points come from five places:\n\n- **Dirt miles:** 1 point per mile (1.25 in a 2WD).\n- **Paved miles:** 0.5 per mile (0.6 in a 2WD).\n- **Waypoints:** three optional spots per stage, worth 100, 200 and 300.\n- **Stage completion:** 500 for completing each day.\n- **Bonus awards:** announced by the organizers.\n\nOnly the first 300 miles of each stage score. Point values are provisional. [Try the Scoring Calculator](../scoring/).",
+      "text": "Points come from five places:\n\n- **Dirt miles:** 1 point per mile (1.25 in a 2WD).\n- **Paved miles:** 0.5 per mile (0.6 in a 2WD).\n- **Waypoints:** three optional spots per stage, worth 100, 200 and 300.\n- **Stage completion:** 500 for completing each day.\n- **Bonus awards:** announced by the organizers.\n\nEach stage credits up to 300 miles, with dirt counted first. Point values are provisional. [Try the Scoring Calculator](../scoring/).",
       "show_prize_calculator": false
     },
     {
