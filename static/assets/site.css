@@ -339,9 +339,8 @@ footer.band{padding-block:28px 32px}
 .form .btn{justify-self:start;min-width:200px;justify-content:center}
 @media(max-width:600px){.form .btn{justify-self:stretch}}
 
-/* phone menu: one button opens the list of pages */
-.menu-btn{display:none}
-@media(max-width:900px){
+/* menu: one button opens the list of pages (all screen sizes) */
+@media all{
  .nav .menu-btn{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(233,225,211,.3);background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
  .nav:not(.solid):not(.menu-open) .menu-btn{border-color:rgba(26,23,20,.3)}
  body:not(.sub) .nav:not(.solid):not(.menu-open){color:var(--ink)}
@@ -359,13 +358,22 @@ footer.band{padding-block:28px 32px}
  .nav .pages a,.nav:not(.solid) .pages a{display:flex;min-height:50px;padding:0 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:17px;color:var(--cream)}
  .nav .pages li:last-child a{border-bottom:0}
  .nav .pages a[aria-current]{background:transparent;color:var(--clay2);border-color:var(--line)}
- body.sub main>section:first-child{padding-top:110px}
- .hero .copy{padding-top:100px}
 }
+@media(max-width:900px){body.sub main>section:first-child{padding-top:110px}.hero .copy{padding-top:100px}}
 @media(max-width:900px){
  .nav{gap:10px}
  .nav .menu-btn{flex:none;padding:0 13px;font-size:14px;gap:9px}
  .nav .date{font-size:13px}
 }
 @media(max-width:380px){.nav .logo{width:78px}.nav .date{font-size:12px}.nav .menu-btn{padding:0 11px}}
-@media(max-width:900px){.nav.menu-open .date{color:var(--cream)}}
+@media all{.nav.menu-open .date{color:var(--cream)}}
+
+/* computers: the list opens as a panel under the Menu button */
+@media(min-width:901px){
+ .nav{flex-wrap:nowrap}
+ .nav .pages{position:absolute;top:calc(100% + 8px);right:max(5vw,16px);width:340px;flex:none;margin:0;padding:6px 20px;background:rgba(18,17,15,.97);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:8px;box-shadow:0 24px 48px -24px rgba(0,0,0,.8)}
+ .nav.menu-open{border-bottom-color:transparent}
+ body.sub main>section:first-child{padding-top:clamp(120px,11vw,160px)}
+ .hero .copy{padding-top:clamp(92px,11vh,120px)}
+}
+@media(min-width:1701px){.nav .menu-btn{margin-left:auto}}
