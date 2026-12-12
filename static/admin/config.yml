@@ -306,7 +306,7 @@ collections:
     - *id001
     - *id002
   - name: entry
-    label: Enter a Team/Current Competitors
+    label: Enter a Team
     file: content/entry.json
     description: The form fields themselves are fixed so registrations keep arriving correctly. Ask Claude to add or change a field.
     fields:
@@ -335,14 +335,31 @@ collections:
     - name: thanks_text
       label: 'After submitting: text'
       widget: text
-    - name: competitors_heading
-      label: Current competitors heading
+    - name: page_title
+      label: Browser tab title
       widget: string
-    - name: competitors_empty
+    - name: page_description
+      label: Search engine description
+      widget: text
+  - name: competitors
+    label: Current Competitors
+    file: content/competitors.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: intro
+      label: Intro (optional)
+      widget: text
+      required: false
+    - name: empty_text
       label: Text when no teams are listed
       widget: string
     - name: competitors
-      label: Current competitors
+      label: Teams
       widget: list
       required: false
       summary: '{{fields.team}}'

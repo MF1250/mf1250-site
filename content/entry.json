@@ -1,15 +1,12 @@
 {
   "page_title": "Enter a Team · Misfire 1250",
   "page_description": "Register your team for the Misfire 1250, and see the teams already entered.",
-  "label": "Enter a Team/Current Competitors",
+  "label": "Enter a Team",
   "heading": "2027 Team Registration",
   "intro": "Complete one form per team. Entry fee is $250 per team.",
   "fee_note": "**Don't pay yet.** Once we review your registration and vehicle, we'll email your captain with payment instructions for the $250 entry fee.",
   "acknowledgment": "I have read the 2027 rules. Our vehicle is subject to committee approval and will remain insured, registered, plated, and street legal. We will carry the required gear and comply with event and road rules.",
   "button": "Submit registration",
   "thanks_heading": "Registration received.",
-  "thanks_text": "Thanks for entering the Misfire 1250. We'll review your team and vehicle and email your captain with next steps, including how to pay the entry fee.",
-  "competitors_heading": "Current competitors",
-  "competitors_empty": "No teams yet. Yours could be the first.",
-  "competitors": []
+  "thanks_text": "Thanks for entering the Misfire 1250. We'll review your team and vehicle and email your captain with next steps, including how to pay the entry fee."
 }

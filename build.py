@@ -57,7 +57,8 @@ PAGES = [
     ('route', 'Route', 'route'),
     ('scoring', 'Scoring Calculator', 'scoring'),
     ('rules', 'Rules and Regulations', 'rules'),
-    ('enter', 'Enter a Team/Current Competitors', 'entry'),
+    ('enter', 'Enter a Team', 'entry'),
+    ('competitors', 'Current Competitors', 'competitors'),
     ('media', 'Media/Updates', 'media'),
     ('contact', 'Contact', 'contact'),
     ('legal', 'Legal', 'legal'),
@@ -391,9 +392,6 @@ def entry(c):
         f'<label class="file">{e(lab)}<input type="file" name="{n}" accept="image/*"{" required" if req else ""}></label>'
         for n, lab, req in [('photo_front', 'Front', True), ('photo_rear', 'Rear', True),
                             ('photo_driver_side', 'Driver side', True), ('photo_passenger_side', 'Passenger side', False)])
-    comp = c.get('competitors') or []
-    rows = ''.join(f'<li><b>{e(t.get("team"))}</b><span>{e(t.get("vehicle"))}</span></li>' for t in comp)
-    comp_html = f'<ul class="teams">{rows}</ul>' if comp else f'<p class="mute">{e(c.get("competitors_empty"))}</p>'
     return f'''<main>
 <section class="band" id="enter">
   <div class="wrap">
@@ -446,10 +444,20 @@ def entry(c):
       <p class="warn" id="regError" hidden></p>
     </form>
 
-    <div class="competitors">
-      <h3>{e(c['competitors_heading'])}</h3>
-      {comp_html}
-    </div>
+  </div>
+</section>
+</main>'''
+
+def competitors(c):
+    comp = c.get('competitors') or []
+    rows = ''.join(f'<li><b>{e(t.get("team"))}</b><span>{e(t.get("vehicle"))}</span></li>' for t in comp)
+    body = f'<ul class="teams">{rows}</ul>' if comp else f'<p class="mute">{e(c.get("empty_text"))}</p>'
+    return f'''<main>
+<section class="band" id="competitors">
+  <div class="wrap">
+    {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
+    <div class="competitors">{body}</div>
+    <p style="margin-top:36px"><a class="btn" href="../enter/">Enter a team</a></p>
   </div>
 </section>
 </main>'''
@@ -540,7 +548,7 @@ def rules(c):
 
 BODY = {'home': home, 'about': about, 'route': route, 'scoring': scoring, 'schedule': schedule,
         'car': car, 'prize': prize, 'entry': entry, 'faq': faq, 'whatis': whatis, 'shop': shop,
-        'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'entry_thanks': entry_thanks, 'rules': rules}
+        'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'entry_thanks': entry_thanks, 'competitors': competitors, 'rules': rules}
 
 def build(d, name):
     c = load({'contact_thanks': 'contact', 'entry_thanks': 'entry'}.get(name, name))
