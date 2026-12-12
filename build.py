@@ -413,6 +413,7 @@ def entry(c):
 
       <fieldset><legend><span>3</span>Vehicle and budget</legend>
         <div class="row2">{field('vehicle', 'Year, make and model')}{field('plate', 'License plate and state')}</div>
+        <div class="row2">{field('odometer', 'Current odometer mileage', 'number', extra=' min="0" step="1" inputmode="numeric"')}</div>
         <div class="lbl-group"><span class="lbl">Drivetrain</span>
           <div class="seg3" role="radiogroup" aria-label="Drivetrain">
             <label><input type="radio" name="drivetrain" value="2WD" required><span>2WD</span></label>
