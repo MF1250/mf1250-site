@@ -308,19 +308,52 @@ collections:
   - name: entry
     label: Enter a Team/Current Competitors
     file: content/entry.json
+    description: The form fields themselves are fixed so registrations keep arriving correctly. Ask Claude to add or change a field.
     fields:
-    - name: under_construction
-      label: Show the Under construction tape
-      widget: boolean
     - name: label
       label: Small label
       widget: string
     - name: heading
       label: Heading
       widget: string
-    - name: text
-      label: Text
+    - name: intro
+      label: Intro
       widget: text
+    - name: fee_note
+      label: Entry fee note
+      widget: text
+      hint: Use **two stars** for bold.
+    - name: acknowledgment
+      label: Captain acknowledgment text
+      widget: text
+    - name: button
+      label: Submit button text
+      widget: string
+    - name: thanks_heading
+      label: 'After submitting: heading'
+      widget: string
+    - name: thanks_text
+      label: 'After submitting: text'
+      widget: text
+    - name: competitors_heading
+      label: Current competitors heading
+      widget: string
+    - name: competitors_empty
+      label: Text when no teams are listed
+      widget: string
+    - name: competitors
+      label: Current competitors
+      widget: list
+      required: false
+      summary: '{{fields.team}}'
+      fields:
+      - name: team
+        label: Team name
+        widget: string
+      - name: vehicle
+        label: Vehicle (optional)
+        widget: string
+        required: false
     - name: page_title
       label: Browser tab title
       widget: string

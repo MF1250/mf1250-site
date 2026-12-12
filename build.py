@@ -66,6 +66,7 @@ PAGES = [
 # Hall decides to remove them. planner/ is the Map/Event Plan (static, linked from Route).
 HIDDEN = [
     ('contact/thanks', 'contact_thanks'),
+    ('enter/thanks', 'entry_thanks'),
     ('about', 'about'),
     ('schedule', 'schedule'),
     ('car', 'car'),
@@ -375,7 +376,95 @@ def shop(c):
     return construction(c, 'shop')
 
 def entry(c):
-    return construction(c, 'enter')
+    # Netlify Forms reads this form at deploy time. Every field it should keep has to be
+    # in the HTML, so the roster has fixed slots (rows 2-6 stay hidden until "Add teammate").
+    def field(name, label, typ='text', req=True, extra='', hint=''):
+        h = f'<small>{e(hint)}</small>' if hint else ''
+        return f'<label>{e(label)}{h}<input type="{typ}" name="{name}"{" required" if req else ""}{extra}></label>'
+    roster = ''.join(
+        f'''
+        <div class="row2 member"{' hidden' if i > 1 else ''}>
+          {field(f'member_{i}_name', f'Teammate {i}: full name', req=False, extra=' autocomplete="off"')}
+          {field(f'member_{i}_phone', 'Mobile phone', 'tel', req=False, extra=' inputmode="tel"')}
+        </div>''' for i in range(1, 7))
+    photos = ''.join(
+        f'<label class="file">{e(lab)}<input type="file" name="{n}" accept="image/*"{" required" if req else ""}></label>'
+        for n, lab, req in [('photo_front', 'Front', True), ('photo_rear', 'Rear', True),
+                            ('photo_driver_side', 'Driver side', True), ('photo_passenger_side', 'Passenger side', False)])
+    comp = c.get('competitors') or []
+    rows = ''.join(f'<li><b>{e(t.get("team"))}</b><span>{e(t.get("vehicle"))}</span></li>' for t in comp)
+    comp_html = f'<ul class="teams">{rows}</ul>' if comp else f'<p class="mute">{e(c.get("competitors_empty"))}</p>'
+    return f'''<main>
+<section class="band" id="enter">
+  <div class="wrap">
+    {page_top(c, f'<p class="lead">{e(c["intro"])}</p>')}
+    <div class="flag fee"><p>{inline(c['fee_note'])}</p></div>
+    <form class="form reg" id="regForm" name="registration" method="POST" action="/enter/thanks/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="registration">
+      <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+
+      <fieldset><legend><span>1</span>Team and contact</legend>
+        <div class="row2">{field('team_name', 'Team name')}{field('captain_name', 'Team captain (full name)', extra=' autocomplete="name"')}</div>
+        <div class="row2">{field('captain_email', 'Captain email', 'email', extra=' autocomplete="email" inputmode="email"')}{field('captain_phone', 'Captain mobile phone', 'tel', extra=' autocomplete="tel" inputmode="tel"')}</div>
+        <div class="row2">{field('emergency_contact', 'Emergency contact name and relationship')}{field('emergency_phone', 'Emergency contact phone', 'tel', extra=' inputmode="tel"')}</div>
+      </fieldset>
+
+      <fieldset><legend><span>2</span>Team roster</legend>
+        <p class="help">List each additional team member and their mobile number.</p>{roster}
+        <button class="btn ghost add" type="button" id="addMember">+ Add teammate</button>
+      </fieldset>
+
+      <fieldset><legend><span>3</span>Vehicle and budget</legend>
+        <div class="row2">{field('vehicle', 'Year, make and model')}{field('plate', 'License plate and state')}</div>
+        <div class="lbl-group"><span class="lbl">Drivetrain</span>
+          <div class="seg3" role="radiogroup" aria-label="Drivetrain">
+            <label><input type="radio" name="drivetrain" value="2WD" required><span>2WD</span></label>
+            <label><input type="radio" name="drivetrain" value="4WD"><span>4WD</span></label>
+            <label><input type="radio" name="drivetrain" value="AWD"><span>AWD</span></label>
+          </div></div>
+        <div class="row2">{field('purchase_price', 'Purchase price or proposed value ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}{field('parts_cost', 'Counted parts, modifications and paid labor ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}</div>
+        <div class="total"><label>Total counted build cost ($1,250 max)<input type="text" name="total_cost" id="totalCost" readonly tabindex="-1" value="$0"></label><p class="warn" id="overBudget" hidden>That's over the $1,250 limit.</p></div>
+        <label>Requested safety-repair exemptions or drivetrain approvals (if any)<textarea name="exemptions" rows="3"></textarea></label>
+      </fieldset>
+
+      <fieldset><legend><span>4</span>Photos and proof of purchase</legend>
+        <p class="help">Clear photos of the entered vehicle. Photos are resized on your phone before sending.</p>
+        <div class="files">{photos}</div>
+        <label class="file wide">Proof of purchase: bill of sale or receipt showing the vehicle and price<input type="file" name="proof_of_purchase" accept="image/*,application/pdf"></label>
+        <label class="check"><input type="checkbox" name="owned_or_donated" value="Yes" id="ownedBox"><span>Already owned or donated (no bill of sale)</span></label>
+        <label id="valueDetails" hidden>Proposed value and supporting details for committee approval<textarea name="value_details" rows="3"></textarea></label>
+        <p class="warn" id="sizeWarn" hidden></p>
+      </fieldset>
+
+      <fieldset><legend><span>5</span>Captain acknowledgment</legend>
+        <p class="ack">{e(c['acknowledgment'])}</p>
+        <label class="check"><input type="checkbox" name="agree" value="Yes" required><span>I agree, on behalf of my team.</span></label>
+        <div class="row2">{field('signature', 'Captain signature (type your full name)')}{field('signed_date', 'Date', 'date')}</div>
+      </fieldset>
+
+      <button class="btn" type="submit" id="regSubmit">{e(c['button'])}</button>
+      <p class="warn" id="regError" hidden></p>
+    </form>
+
+    <div class="competitors">
+      <h3>{e(c['competitors_heading'])}</h3>
+      {comp_html}
+    </div>
+  </div>
+</section>
+</main>'''
+
+def entry_thanks(c):
+    return f'''<main>
+<section class="band uc" id="thanks">
+  <div class="wrap">
+    <div class="kicker">{e(c['label'])}</div>
+    <h2>{e(c['thanks_heading'])}</h2>
+    <p class="mute" style="margin-top:20px">{e(c['thanks_text'])}</p>
+    <p style="margin-top:28px"><a class="btn ghost" href="../../">Back to home</a></p>
+  </div>
+</section>
+</main>'''
 
 def media(c):
     return f'''<main>
@@ -451,12 +540,12 @@ def rules(c):
 
 BODY = {'home': home, 'about': about, 'route': route, 'scoring': scoring, 'schedule': schedule,
         'car': car, 'prize': prize, 'entry': entry, 'faq': faq, 'whatis': whatis, 'shop': shop,
-        'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'rules': rules}
+        'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'entry_thanks': entry_thanks, 'rules': rules}
 
 def build(d, name):
-    c = load('contact' if name == 'contact_thanks' else name)
+    c = load({'contact_thanks': 'contact', 'entry_thanks': 'entry'}.get(name, name))
     up = upto(d)
-    title = c['page_title'] if name != 'contact_thanks' else 'Message sent · Misfire 1250'
+    title = {'contact_thanks': 'Message sent · Misfire 1250', 'entry_thanks': 'Registration received · Misfire 1250'}.get(name, c['page_title'])
     page = (head(d, title, c['page_description']) + '\n' + nav(d) + '\n\n' + BODY[name](c)
             + '\n\n' + footer(d) + f'\n<script src="{up}assets/site.js"></script>\n</body>\n</html>\n')
     os.makedirs(os.path.join(OUT, d), exist_ok=True)

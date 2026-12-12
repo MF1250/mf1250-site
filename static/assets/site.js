@@ -79,3 +79,39 @@ $('teams').addEventListener('input',pot);pot();
  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
  document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});
 }}
+
+/* team registration */
+{const f=document.getElementById('regForm');if(f){
+ const q=s=>f.querySelector(s);
+ const add=q('#addMember');
+ add.addEventListener('click',()=>{const h=f.querySelector('.member[hidden]');if(h){h.hidden=false;h.querySelector('input').focus()}if(!f.querySelector('.member[hidden]'))add.hidden=true});
+ const money=n=>'$'+Math.round(n).toLocaleString();
+ const tot=()=>{const t=(+q('[name=purchase_price]').value||0)+(+q('[name=parts_cost]').value||0);q('#totalCost').value=money(t);q('#overBudget').hidden=t<=1250};
+ ['purchase_price','parts_cost'].forEach(n=>q(`[name=${n}]`).addEventListener('input',tot));
+ const own=q('#ownedBox'),proof=q('[name=proof_of_purchase]'),vd=q('#valueDetails');
+ const ownSet=()=>{vd.hidden=!own.checked;proof.required=!own.checked;vd.querySelector('textarea').required=own.checked};
+ own.addEventListener('change',ownSet);ownSet();
+ const dt=q('[name=signed_date]');if(!dt.value){const d=new Date();dt.value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+ const shrink=async file=>{
+  if(!file||!file.size||!/^image\//.test(file.type)||file.size<350e3)return file;
+  try{
+   let src;try{src=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(_){src=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file)})}
+   const w=src.width,h=src.height,k=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');
+   c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+   const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));
+   return b&&b.size<file.size?new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file
+  }catch(_){return file}};
+ const err=q('#regError'),btn=q('#regSubmit'),label=btn.textContent;
+ f.addEventListener('submit',async ev=>{
+  ev.preventDefault();err.hidden=true;btn.disabled=true;btn.textContent='Sending…';
+  try{
+   const fd=new FormData(f);let bytes=0;
+   for(const inp of f.querySelectorAll('input[type=file]')){const file=inp.files[0];if(!file){fd.delete(inp.name);continue}const s=await shrink(file);fd.set(inp.name,s,s.name);bytes+=s.size}
+   if(bytes>7.5e6)throw new Error('Your files add up to more than 7.5 MB. Try a smaller receipt file or fewer photos.');
+   const r=await fetch('/',{method:'POST',body:fd});
+   if(!r.ok)throw new Error('Something went wrong sending your registration. Please try again, or use the Contact page.');
+   location.href='/enter/thanks/';
+  }catch(x){err.textContent=x.message;err.hidden=false;btn.disabled=false;btn.textContent=label}
+ });
+}}
+
