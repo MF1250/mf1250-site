@@ -377,3 +377,9 @@ footer.band{padding-block:28px 32px}
  .hero .copy{padding-top:clamp(92px,11vh,120px)}
 }
 @media(min-width:1701px){.nav .menu-btn{margin-left:auto}}
+/* Map/Event Plan button beside Menu */
+.nav .mapbtn{flex:none;min-height:42px;padding:0 18px;gap:8px;font-size:15px;color:#fff}
+.nav .mapbtn svg{width:18px;height:18px;flex:none}
+.nav .mapbtn .short{display:none}
+@media(min-width:1701px){.nav .menu-btn{margin-left:0}.nav .mapbtn{margin-left:auto}}
+@media(max-width:600px){.nav .date{display:none}.nav .mapbtn{margin-left:auto;padding:0 14px;font-size:14px}.nav .mapbtn .long{display:none}.nav .mapbtn .short{display:inline}}
