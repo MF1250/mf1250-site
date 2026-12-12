@@ -4,8 +4,7 @@ backend:
   repo: MF1250/mf1250-site
   branch: main
   commit_messages:
-    update: "Edit {{slug}} page"
-
+    update: Edit {{slug}} page
 site_url: https://mf1250.com
 display_url: https://mf1250.com
 logo_url: /assets/logo.webp
@@ -13,188 +12,551 @@ media_folder: static/assets/uploads
 public_folder: /assets/uploads
 editor:
   preview: false
-
 collections:
-  - name: pages
-    label: Pages
-    description: "Edit the words on each page, then press Publish. The live site updates about a minute later. The Map/Event Plan page is not edited here."
-    format: json
-    extension: json
-    delete: false
-    editor: { preview: false }
-    files:
-      - name: site
-        label: "Every page: top bar and footer"
-        file: content/site.json
+- name: pages
+  label: Pages
+  description: Edit the words on each page, then press Publish. The live site updates about a minute later. The Map/Event Plan is not edited here. Pages marked 'old page' are no longer in the menu.
+  format: json
+  extension: json
+  delete: false
+  editor:
+    preview: false
+  files:
+  - name: site
+    label: 'Every page: top bar and footer'
+    file: content/site.json
+    fields:
+    - name: nav_date
+      label: Date beside the logo
+      widget: string
+    - name: footer_closing
+      label: Footer big closing line
+      widget: text
+    - name: footer_date
+      label: Footer date line
+      widget: string
+    - name: footer_credits
+      label: Footer credits
+      widget: text
+    - name: footer_notice
+      label: Footer notice
+      widget: text
+    - name: share_title
+      label: Link preview title (when the site is shared in a text or post)
+      widget: string
+    - name: share_text
+      label: Link preview text
+      widget: string
+  - name: home
+    label: Home
+    file: content/home.json
+    fields:
+    - name: hero_headline
+      label: Big headline over the photo
+      widget: text
+    - name: hero_second_line
+      label: Second line of the headline (lighter)
+      widget: string
+    - name: hero_date
+      label: Date under the headline
+      widget: string
+    - name: label
+      label: Small label above the statement
+      widget: string
+    - name: statement
+      label: Statement
+      widget: string
+    - name: statement_highlight
+      label: Statement, highlighted ending
+      widget: string
+    - name: figures
+      label: Big numbers
+      widget: list
+      summary: '{{fields.prefix}}{{fields.number}} {{fields.caption}}'
+      fields:
+      - name: prefix
+        label: Small mark before the number (optional, like ~)
+        widget: string
+        required: false
+      - name: number
+        label: Number
+        widget: string
+      - name: caption
+        label: Caption
+        widget: string
+    - name: page_title
+      label: Browser tab title
+      widget: string
+    - name: page_description
+      label: Search engine description
+      widget: text
+  - name: whatis
+    label: What is the MF1250?
+    file: content/whatis.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: intro
+      label: Intro under the heading
+      widget: text
+      required: false
+    - name: sections
+      label: Sections
+      widget: list
+      summary: '{{fields.heading}}'
+      fields:
+      - name: heading
+        label: Heading
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+        hint: Leave a blank line between paragraphs. Start a line with "- " to make a bullet. Use **two stars** for bold, and [link text](address) for a link.
+      - name: show_prize_calculator
+        label: Show the prize pot slider under this section
+        widget: boolean
+        default: false
+        required: false
+    - &id001
+      name: page_title
+      label: Browser tab title
+      widget: string
+    - &id002
+      name: page_description
+      label: Search engine description
+      widget: text
+  - name: shop
+    label: Shop
+    file: content/shop.json
+    fields:
+    - name: under_construction
+      label: Show the Under construction tape
+      widget: boolean
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: text
+      label: Text
+      widget: text
+    - name: button_text
+      label: Button text (optional, for example Visit our store)
+      widget: string
+      required: false
+    - name: button_link
+      label: Button link (optional, for example your Shopify address)
+      widget: string
+      required: false
+    - *id001
+    - *id002
+  - name: route
+    label: Route
+    file: content/route.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: tool_title
+      label: Map box title
+      widget: string
+    - name: tool_text
+      label: Map box text
+      widget: text
+    - name: tool_button
+      label: Map box button
+      widget: string
+    - name: paragraph
+      label: Paragraph above the sketch map
+      widget: text
+    - name: map_note
+      label: Note under the sketch map
+      widget: string
+    - name: page_title
+      label: Browser tab title
+      widget: string
+    - name: page_description
+      label: Search engine description
+      widget: text
+  - name: scoring
+    label: Scoring Calculator
+    file: content/scoring.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: intro
+      label: Intro
+      widget: text
+    - name: table
+      label: Points table
+      hint: This changes the table only. The calculator's point values are built into the page; ask Claude to change those.
+      widget: list
+      summary: '{{fields.category}}'
+      fields:
+      - name: category
+        label: Category
+        widget: string
+      - name: four_wd
+        label: 4WD / AWD
+        widget: string
+      - name: two_wd
+        label: 2WD
+        widget: string
+      - name: how
+        label: How it works
+        widget: text
+    - name: note_lead
+      label: Note box, bold first words
+      widget: string
+    - name: note_text
+      label: Note box, rest of the text
+      widget: text
+    - name: detail_heading
+      label: Detail section heading
+      widget: string
+    - name: sections
+      label: Detail sections
+      widget: list
+      summary: '{{fields.heading}}'
+      fields:
+      - name: heading
+        label: Heading
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+        hint: Leave a blank line between paragraphs. Start a line with "- " to make a bullet. Use **two stars** for bold, and [link text](address) for a link.
+    - name: tips_heading
+      label: Tips heading
+      widget: string
+    - name: tips
+      label: Tips
+      widget: list
+      hint: Use **two stars** for the bold start of each tip.
+      field:
+        name: tip
+        label: Tip
+        widget: text
+    - *id001
+    - *id002
+  - name: rules
+    label: Rules and Regulations
+    file: content/rules.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: intro
+      label: Intro under the heading
+      widget: text
+      required: false
+    - name: sections
+      label: Rule sections
+      widget: list
+      summary: '{{fields.title}}'
+      fields:
+      - name: title
+        label: Section title
+        widget: string
+      - name: intro
+        label: Section intro (optional)
+        widget: text
+        required: false
+        hint: Leave a blank line between paragraphs. Start a line with "- " to make a bullet. Use **two stars** for bold, and [link text](address) for a link.
+      - name: rules
+        label: Numbered rules
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
         fields:
-          - { name: nav_date, label: "Date beside the logo", widget: string }
-          - { name: footer_closing, label: "Footer big closing line", widget: text }
-          - { name: footer_date, label: "Footer date line", widget: string }
-          - { name: footer_credits, label: "Footer credits", widget: text }
-          - { name: footer_notice, label: "Footer notice", widget: text }
-          - { name: share_title, label: "Link preview title (when the site is shared in a text or post)", widget: string }
-          - { name: share_text, label: "Link preview text", widget: string }
-
-      - name: home
-        label: "Home"
-        file: content/home.json
-        fields:
-          - { name: hero_headline, label: "Big headline over the photo", widget: text }
-          - { name: hero_second_line, label: "Second line of the headline (lighter)", widget: string }
-          - { name: hero_date, label: "Date under the headline", widget: string }
-          - { name: label, label: "Small label above the statement", widget: string }
-          - { name: statement, label: "Statement", widget: string }
-          - { name: statement_highlight, label: "Statement, highlighted ending", widget: string }
-          - name: figures
-            label: "Big numbers"
-            widget: list
-            summary: "{{fields.prefix}}{{fields.number}} {{fields.caption}}"
-            fields:
-              - { name: prefix, label: "Small mark before the number (optional, like ~)", widget: string, required: false }
-              - { name: number, label: "Number", widget: string }
-              - { name: caption, label: "Caption", widget: string }
-          - { name: page_title, label: "Browser tab title", widget: string }
-          - { name: page_description, label: "Search engine description", widget: text }
-
-      - name: about
-        label: "About"
-        file: content/about.json
-        fields:
-          - { name: label, label: "Small label", widget: string }
-          - { name: heading, label: "Heading", widget: string }
-          - { name: paragraph_1, label: "First paragraph", widget: text }
-          - { name: paragraph_2, label: "Second paragraph (lighter)", widget: text }
-          - { name: page_title, label: "Browser tab title", widget: string }
-          - { name: page_description, label: "Search engine description", widget: text }
-
-      - name: route
-        label: "Route"
-        file: content/route.json
-        fields:
-          - { name: label, label: "Small label", widget: string }
-          - { name: heading, label: "Heading", widget: string }
-          - { name: tool_title, label: "Map box title", widget: string }
-          - { name: tool_text, label: "Map box text", widget: text }
-          - { name: tool_button, label: "Map box button", widget: string }
-          - { name: paragraph, label: "Paragraph above the sketch map", widget: text }
-          - { name: map_note, label: "Note under the sketch map", widget: string }
-          - { name: page_title, label: "Browser tab title", widget: string }
-          - { name: page_description, label: "Search engine description", widget: text }
-
-      - name: scoring
-        label: "Scoring"
-        file: content/scoring.json
-        fields:
-          - { name: label, label: "Small label", widget: string }
-          - { name: heading, label: "Heading", widget: string }
-          - { name: intro, label: "Intro", widget: text }
-          - name: table
-            label: "Points table"
-            hint: "This changes the table only. The calculator's point values are built into the page; ask Claude to change those."
-            widget: list
-            summary: "{{fields.category}}"
-            fields:
-              - { name: category, label: "Category", widget: string }
-              - { name: four_wd, label: "4WD / AWD", widget: string }
-              - { name: two_wd, label: "2WD", widget: string }
-              - { name: how, label: "How it works", widget: text }
-          - { name: note_lead, label: "Note box, bold first words", widget: string }
-          - { name: note_text, label: "Note box, rest of the text", widget: text }
-          - { name: page_title, label: "Browser tab title", widget: string }
-          - { name: page_description, label: "Search engine description", widget: text }
-
-      - name: schedule
-        label: "Schedule"
-        file: content/schedule.json
-        fields:
-          - { name: label, label: "Small label", widget: string }
-          - { name: heading, label: "Heading", widget: string }
-          - name: days
-            label: "Days"
-            widget: list
-            summary: "May {{fields.date}} · {{fields.title}}"
-            fields:
-              - { name: date, label: "Day of May (number)", widget: string }
-              - { name: weekday, label: "Weekday", widget: string }
-              - { name: label, label: "Small label (like Day 1 · Stage 1)", widget: string }
-              - { name: title, label: "Title", widget: string }
-              - { name: text, label: "What happens", widget: text }
-          - { name: note, label: "Note at the bottom", widget: text }
-          - { name: page_title, label: "Browser tab title", widget: string }
-          - { name: page_description, label: "Search engine description", widget: text }
-
-      - name: car
-        label: "The car"
-        file: content/car.json
-        fields:
-          - { name: label, label: "Small label", widget: string }
-          - { name: heading, label: "Heading", widget: string }
-          - { name: paragraph_1, label: "First paragraph", widget: text }
-          - { name: paragraph_2, label: "Second paragraph (lighter)", widget: text }
-          - name: budget
-            label: "Budget list"
-            widget: list
-            summary: "{{fields.item}}: {{fields.status}}"
-            fields:
-              - { name: item, label: "Item", widget: string }
-              - { name: status, label: "Right-hand word (Counts, Free, Exempt)", widget: string }
-              - { name: counts, label: "Counts toward the $1,250 (bright row)", widget: boolean, default: true }
-          - { name: gear_heading, label: "Equipment heading", widget: string }
-          - { name: gear, label: "Required equipment", widget: list, field: { name: item, label: Item, widget: string } }
-          - { name: page_title, label: "Browser tab title", widget: string }
-          - { name: page_description, label: "Search engine description", widget: text }
-
-      - name: prize
-        label: "Prize"
-        file: content/prize.json
-        fields:
-          - { name: label, label: "Small label", widget: string }
-          - { name: heading, label: "Heading", widget: string }
-          - { name: intro, label: "Intro", widget: text }
-          - name: facts
-            label: "Prize rules"
-            hint: "The slider multiplies by $200 per team; ask Claude to change that number."
-            widget: list
-            summary: "{{fields.lead}}"
-            fields:
-              - { name: lead, label: "Bold first words", widget: string }
-              - { name: text, label: "Rest of the line", widget: text }
-          - { name: page_title, label: "Browser tab title", widget: string }
-          - { name: page_description, label: "Search engine description", widget: text }
-
-      - name: entry
-        label: "Entry"
-        file: content/entry.json
-        fields:
-          - { name: under_construction, label: "Show the Under construction tape", widget: boolean }
-          - { name: label, label: "Small label", widget: string }
-          - { name: heading, label: "Heading", widget: string }
-          - { name: text, label: "Text", widget: text }
-          - { name: page_title, label: "Browser tab title", widget: string }
-          - { name: page_description, label: "Search engine description", widget: text }
-
-      - name: faq
-        label: "FAQ"
-        file: content/faq.json
-        fields:
-          - { name: label, label: "Small label", widget: string }
-          - { name: heading, label: "Heading", widget: string }
-          - name: questions
-            label: "Questions"
-            hint: "The first question shows open."
-            widget: list
-            summary: "{{fields.q}}"
-            fields:
-              - { name: q, label: "Question", widget: string }
-              - { name: a, label: "Answer", widget: text }
-          - { name: open_heading, label: "Open items heading", widget: string }
-          - { name: open_intro, label: "Open items intro", widget: text }
-          - name: open_items
-            label: "Open items"
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { name: title, label: "Title", widget: string }
-              - { name: text, label: "Text", widget: text }
-          - { name: page_title, label: "Browser tab title", widget: string }
-          - { name: page_description, label: "Search engine description", widget: text }
+        - name: title
+          label: Rule name
+          widget: string
+        - name: text
+          label: Rule text
+          widget: text
+    - name: pdf_title
+      label: PDF box title
+      widget: string
+    - name: pdf_text
+      label: PDF box text
+      widget: string
+    - name: pdf_button
+      label: PDF button text
+      widget: string
+    - name: pdf_file
+      label: PDF file
+      widget: file
+      hint: Upload a new PDF here when the rules change.
+    - *id001
+    - *id002
+  - name: entry
+    label: Enter a Team/Current Competitors
+    file: content/entry.json
+    fields:
+    - name: under_construction
+      label: Show the Under construction tape
+      widget: boolean
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: text
+      label: Text
+      widget: text
+    - name: page_title
+      label: Browser tab title
+      widget: string
+    - name: page_description
+      label: Search engine description
+      widget: text
+  - name: media
+    label: Media/Updates
+    file: content/media.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: fb_title
+      label: Facebook box title
+      widget: string
+    - name: fb_text
+      label: Facebook box text
+      widget: text
+    - name: fb_button
+      label: Facebook button text
+      widget: string
+    - name: fb_link
+      label: Facebook group link
+      widget: string
+    - *id001
+    - *id002
+  - name: contact
+    label: Contact
+    file: content/contact.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: intro
+      label: Intro under the heading
+      widget: text
+      required: false
+    - name: button
+      label: Send button text
+      widget: string
+    - name: thanks_heading
+      label: 'After sending: heading'
+      widget: string
+    - name: thanks_text
+      label: 'After sending: text'
+      widget: string
+    - *id001
+    - *id002
+  - name: about
+    label: About (old page, not in the menu)
+    file: content/about.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: paragraph_1
+      label: First paragraph
+      widget: text
+    - name: paragraph_2
+      label: Second paragraph (lighter)
+      widget: text
+    - name: page_title
+      label: Browser tab title
+      widget: string
+    - name: page_description
+      label: Search engine description
+      widget: text
+  - name: schedule
+    label: Schedule (old page, not in the menu)
+    file: content/schedule.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: days
+      label: Days
+      widget: list
+      summary: May {{fields.date}} · {{fields.title}}
+      fields:
+      - name: date
+        label: Day of May (number)
+        widget: string
+      - name: weekday
+        label: Weekday
+        widget: string
+      - name: label
+        label: Small label (like Day 1 · Stage 1)
+        widget: string
+      - name: title
+        label: Title
+        widget: string
+      - name: text
+        label: What happens
+        widget: text
+    - name: note
+      label: Note at the bottom
+      widget: text
+    - name: page_title
+      label: Browser tab title
+      widget: string
+    - name: page_description
+      label: Search engine description
+      widget: text
+  - name: car
+    label: The car (old page, not in the menu)
+    file: content/car.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: paragraph_1
+      label: First paragraph
+      widget: text
+    - name: paragraph_2
+      label: Second paragraph (lighter)
+      widget: text
+    - name: budget
+      label: Budget list
+      widget: list
+      summary: '{{fields.item}}: {{fields.status}}'
+      fields:
+      - name: item
+        label: Item
+        widget: string
+      - name: status
+        label: Right-hand word (Counts, Free, Exempt)
+        widget: string
+      - name: counts
+        label: Counts toward the $1,250 (bright row)
+        widget: boolean
+        default: true
+    - name: gear_heading
+      label: Equipment heading
+      widget: string
+    - name: gear
+      label: Required equipment
+      widget: list
+      field:
+        name: item
+        label: Item
+        widget: string
+    - name: page_title
+      label: Browser tab title
+      widget: string
+    - name: page_description
+      label: Search engine description
+      widget: text
+  - name: prize
+    label: Prize (old page, not in the menu)
+    file: content/prize.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: intro
+      label: Intro
+      widget: text
+    - name: facts
+      label: Prize rules
+      hint: The slider multiplies by $200 per team; ask Claude to change that number.
+      widget: list
+      summary: '{{fields.lead}}'
+      fields:
+      - name: lead
+        label: Bold first words
+        widget: string
+      - name: text
+        label: Rest of the line
+        widget: text
+    - name: page_title
+      label: Browser tab title
+      widget: string
+    - name: page_description
+      label: Search engine description
+      widget: text
+  - name: faq
+    label: FAQ (old page, not in the menu)
+    file: content/faq.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: questions
+      label: Questions
+      hint: The first question shows open.
+      widget: list
+      summary: '{{fields.q}}'
+      fields:
+      - name: q
+        label: Question
+        widget: string
+      - name: a
+        label: Answer
+        widget: text
+    - name: open_heading
+      label: Open items heading
+      widget: string
+    - name: open_intro
+      label: Open items intro
+      widget: text
+    - name: open_items
+      label: Open items
+      widget: list
+      summary: '{{fields.title}}'
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+    - name: page_title
+      label: Browser tab title
+      widget: string
+    - name: page_description
+      label: Search engine description
+      widget: text

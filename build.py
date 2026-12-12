@@ -5,7 +5,7 @@
 # static/ is copied as-is, so the Map/Event Plan (static/planner/) is untouched.
 #
 # Run locally with:  python3 build.py
-import html, json, os, shutil
+import html, json, os, re, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '_site')
@@ -24,26 +24,62 @@ def a(s):
 
 SITE = load('site')
 
+def inline(t):
+    """**bold** and [link text](address) inside escaped text."""
+    t = e(t)
+    t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+    def link(m):
+        href = m.group(2).strip()
+        if not re.match(r'^(https?://|mailto:|\.\./|/|#)', href):
+            return m.group(0)
+        ext = ' target="_blank" rel="noopener"' if href.startswith('http') else ''
+        return f'<a href="{a(href)}"{ext}>{m.group(1)}</a>'
+    return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, t)
+
+def blocks(t):
+    """Paragraphs split by a blank line; lines starting with "- " become a bullet list."""
+    out = []
+    for chunk in re.split(r'\n\s*\n', (t or '').strip()):
+        lines = [l.strip() for l in chunk.split('\n') if l.strip()]
+        if not lines:
+            continue
+        if all(l.startswith('- ') for l in lines):
+            out.append('<ul class="bul">' + ''.join(f'<li>{inline(l[2:])}</li>' for l in lines) + '</ul>')
+        else:
+            out.append('<p>' + '<br>'.join(inline(l) for l in lines) + '</p>')
+    return ''.join(out)
+
 # (folder, nav label, content file). The nav order and labels are set here.
 PAGES = [
     ('', 'Home', 'home'),
-    ('about', 'About', 'about'),
+    ('what-is-the-mf1250', 'What is the MF1250?', 'whatis'),
+    ('shop', 'Shop', 'shop'),
     ('route', 'Route', 'route'),
-    ('planner', 'Map/Event Plan', None),
-    ('scoring', 'Scoring', 'scoring'),
-    ('schedule', 'Schedule', 'schedule'),
-    ('car', 'The car', 'car'),
-    ('prize', 'Prize', 'prize'),
-    ('enter', 'Entry', 'entry'),
-    ('faq', 'FAQ', 'faq'),
+    ('scoring', 'Scoring Calculator', 'scoring'),
+    ('rules', 'Rules and Regulations', 'rules'),
+    ('enter', 'Enter a Team/Current Competitors', 'entry'),
+    ('media', 'Media/Updates', 'media'),
+    ('contact', 'Contact', 'contact'),
+]
+# Built but not in the nav. The old pages stay reachable by their address until
+# Hall decides to remove them. planner/ is the Map/Event Plan (static, linked from Route).
+HIDDEN = [
+    ('contact/thanks', 'contact_thanks'),
+    ('about', 'about'),
+    ('schedule', 'schedule'),
+    ('car', 'car'),
+    ('prize', 'prize'),
+    ('faq', 'faq'),
 ]
 
+def upto(d):
+    return '../' * (d.count('/') + 1) if d else ''
+
 def rel(frm, to):
-    up = '' if frm == '' else '../'
-    return up + (to + '/' if to else '')
+    return upto(frm) + (to + '/' if to else '')
 
 def nav(cur):
-    up = '' if cur == '' else '../'
+    up = upto(cur)
     items = ''.join(
         f'<li><a href="{rel(cur, d) or "./"}"{" aria-current=\"page\"" if d == cur else ""}>{e(lab)}</a></li>'
         for d, lab, _ in PAGES)
@@ -54,21 +90,21 @@ def nav(cur):
 </nav>'''
 
 def footer(cur):
-    up = '' if cur == '' else '../'
+    up = upto(cur)
     return f'''<footer class="band">
-  <div class="wrap">
-    <div class="closing"><h2>{e(SITE['footer_closing'])}</h2>
-      <p class="mute" style="margin-top:24px">{e(SITE['footer_date'])}</p></div>
-    <div class="foot" style="margin-top:72px">
-      <div><p>{e(SITE['footer_credits'])}</p>
-      <p>{e(SITE['footer_notice'])}</p></div>
-      <img src="{up}assets/logo.webp" alt="Misfire 1250" loading="lazy">
+  <div class="wrap foot">
+    <div>
+      <p class="closing">{e(SITE['footer_closing'])}</p>
+      <p>{e(SITE['footer_date'])}</p>
+      <p>{e(SITE['footer_credits'])}</p>
+      <p>{e(SITE['footer_notice'])}</p>
     </div>
+    <img src="{up}assets/logo.webp" alt="Misfire 1250" loading="lazy">
   </div>
 </footer>'''
 
 def head(d, title, desc):
-    up = '' if d == '' else '../'
+    up = upto(d)
     search = '' if d else '\n<meta name="claude:search" content="Event website for the Misfire 1250, a four-day budget-car road rally in Montana scored on points, not speed. Separate pages for about, route, Map/Event Plan, scoring calculator, schedule, the car and gear, prize, entry and FAQ, reached from one row of navigation buttons. Cinematic, dark, luxury-brand style with large type and a dusty desert poster hero.">'
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -151,6 +187,22 @@ def route(c):
 </section>
 </main>'''
 
+def scoring_detail(c):
+    if not c.get('sections') and not c.get('tips'):
+        return ''
+    secs = ''.join(f'''
+      <section><h3>{e(x['heading'])}</h3><div class="body">{blocks(x['text'])}</div></section>''' for x in c.get('sections') or [])
+    tips = ''
+    if c.get('tips'):
+        lis = ''.join(f'<li>{inline(t)}</li>' for t in c['tips'])
+        tips = f'''
+      <section><h3>{e(c.get('tips_heading') or '')}</h3><div class="body"><ul class="bul">{lis}</ul></div></section>'''
+    return f'''    <div class="detail">
+    <h2>{e(c.get('detail_heading') or '')}</h2>
+    <div class="prose">{secs}{tips}
+    </div>
+    </div>'''
+
 def scoring(c):
     rows = ''.join(
         f'\n        <tr><td>{e(r["category"])}</td><td class="r">{e(r["four_wd"])}</td><td class="r">{e(r["two_wd"])}</td><td>{e(r["how"])}</td></tr>'
@@ -191,6 +243,7 @@ def scoring(c):
     </table>
     </div>
     <div class="flag"><p><b>{e(c['note_lead'])}</b> {e(c['note_text'])}</p></div>
+{scoring_detail(c)}
   </div>
 </section>
 </main>'''
@@ -256,19 +309,6 @@ def prize(c):
 </section>
 </main>'''
 
-def entry(c):
-    uc = c.get('under_construction')
-    tape = '\n    <span class="tape">Under construction</span>' if uc else ''
-    return f'''<main>
-<section class="band{' uc' if uc else ''}" id="enter">
-  <div class="wrap">{tape}
-    <div class="kicker">{e(c['label'])}</div>
-    <h2>{e(c['heading'])}</h2>
-    <p class="mute" style="margin-top:20px">{e(c['text'])}</p>
-  </div>
-</section>
-</main>'''
-
 def faq(c):
     qs = ''.join(
         f'<details{" open" if i == 0 else ""}><summary>{e(q["q"])}</summary><div class="a">{e(q["a"])}</div></details>'
@@ -288,24 +328,147 @@ def faq(c):
 </section>
 </main>'''
 
+
+POT = '''<div class="pot">
+        <div class="row"><label for="teams" style="font-weight:600">If <output id="teamsO"></output> teams enter</label><span class="num" id="potV"></span></div>
+        <input type="range" id="teams" min="5" max="60" value="20">
+      </div>'''
+
+def page_top(c, extra=''):
+    return f'''<div class="kicker">{e(c['label'])}</div>
+    <h2>{e(c['heading'])}</h2>{extra}'''
+
+def whatis(c):
+    secs = ''.join(
+        f'''
+      <section><h3>{e(x['heading'])}</h3><div class="body">{blocks(x['text'])}{POT if x.get('show_prize_calculator') else ''}</div></section>'''
+        for x in c['sections'])
+    return f'''<main>
+<section class="band" id="whatis">
+  <div class="wrap">
+    {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
+    <div class="prose">{secs}
+    </div>
+  </div>
+</section>
+</main>'''
+
+def construction(c, sid):
+    uc = c.get('under_construction')
+    tape = '\n    <span class="tape">Under construction</span>' if uc else ''
+    btn = (f'\n    <p style="margin-top:28px"><a class="btn" href="{a(c["button_link"])}">{e(c["button_text"])}</a></p>'
+           if c.get('button_text') and c.get('button_link') else '')
+    return f'''<main>
+<section class="band{' uc' if uc else ''}" id="{sid}">
+  <div class="wrap">{tape}
+    <div class="kicker">{e(c['label'])}</div>
+    <h2>{e(c['heading'])}</h2>
+    <p class="mute" style="margin-top:20px">{e(c['text'])}</p>{btn}
+  </div>
+</section>
+</main>'''
+
+def shop(c):
+    return construction(c, 'shop')
+
+def entry(c):
+    return construction(c, 'enter')
+
+def media(c):
+    return f'''<main>
+<section class="band" id="media">
+  <div class="wrap">
+    {page_top(c)}
+    <div class="fb">
+      <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></div>
+      <div>
+        <h3>{e(c['fb_title'])}</h3>
+        <p>{e(c['fb_text'])}</p>
+        <a class="btn" href="{a(c['fb_link'])}" target="_blank" rel="noopener">{e(c['fb_button'])}</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>'''
+
+def contact(c):
+    # Netlify Forms picks this form up at deploy time; submissions show in Netlify under Forms.
+    return f'''<main>
+<section class="band" id="contact">
+  <div class="wrap">
+    {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
+    <form class="form" name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+      <label>Message<textarea name="message" required></textarea></label>
+      <button class="btn" type="submit">{e(c['button'])}</button>
+    </form>
+  </div>
+</section>
+</main>'''
+
+def contact_thanks(c):
+    return f'''<main>
+<section class="band uc" id="thanks">
+  <div class="wrap">
+    <div class="kicker">{e(c['label'])}</div>
+    <h2>{e(c['thanks_heading'])}</h2>
+    <p class="mute" style="margin-top:20px">{e(c['thanks_text'])}</p>
+    <p style="margin-top:28px"><a class="btn ghost" href="../../">Back to home</a></p>
+  </div>
+</section>
+</main>'''
+
+def slug(t):
+    return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+
+def rules(c):
+    jump = ''.join(f'<a href="#{slug(x["title"])}">{e(x["title"])}</a>' for x in c['sections'])
+    secs = ''
+    for x in c['sections']:
+        items = ''.join(f'<li><b>{e(r["title"])}:</b> {inline(r["text"])}</li>' for r in x.get('rules') or [])
+        secs += f'''
+      <section id="{slug(x['title'])}"><h3>{e(x['title'])}</h3>{'<div class="intro">' + blocks(x['intro']) + '</div>' if x.get('intro') else ''}{'<ol>' + items + '</ol>' if items else ''}</section>'''
+    return f'''<main>
+<section class="band" id="rules">
+  <div class="wrap">
+    {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
+    <nav class="jump" aria-label="Rule sections">{jump}</nav>
+    <div class="rules">{secs}
+    </div>
+    <div class="pdf">
+      <p><b>{e(c['pdf_title'])}</b>{e(c['pdf_text'])}</p>
+      <a class="btn" href="{a(c['pdf_file'])}" download>{e(c['pdf_button'])}</a>
+    </div>
+  </div>
+</section>
+</main>'''
+
 BODY = {'home': home, 'about': about, 'route': route, 'scoring': scoring, 'schedule': schedule,
-        'car': car, 'prize': prize, 'entry': entry, 'faq': faq}
+        'car': car, 'prize': prize, 'entry': entry, 'faq': faq, 'whatis': whatis, 'shop': shop,
+        'media': media, 'contact': contact, 'contact_thanks': contact_thanks, 'rules': rules}
+
+def build(d, name):
+    c = load('contact' if name == 'contact_thanks' else name)
+    up = upto(d)
+    title = c['page_title'] if name != 'contact_thanks' else 'Message sent · Misfire 1250'
+    page = (head(d, title, c['page_description']) + '\n' + nav(d) + '\n\n' + BODY[name](c)
+            + '\n\n' + footer(d) + f'\n<script src="{up}assets/site.js"></script>\n</body>\n</html>\n')
+    os.makedirs(os.path.join(OUT, d), exist_ok=True)
+    with open(os.path.join(OUT, d, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(page)
+    print('built', d or 'home')
 
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     shutil.copytree(os.path.join(HERE, 'static'), OUT)
     for d, _, name in PAGES:
-        if name is None:
-            continue
-        c = load(name)
-        up = '' if d == '' else '../'
-        page = (head(d, c['page_title'], c['page_description']) + '\n' + nav(d) + '\n\n' + BODY[name](c)
-                + '\n\n' + footer(d) + f'\n<script src="{up}assets/site.js"></script>\n</body>\n</html>\n')
-        os.makedirs(os.path.join(OUT, d), exist_ok=True)
-        with open(os.path.join(OUT, d, 'index.html'), 'w', encoding='utf-8') as f:
-            f.write(page)
-        print('built', d or 'home')
+        build(d, name)
+    for d, name in HIDDEN:
+        build(d, name)
 
 if __name__ == '__main__':
     main()

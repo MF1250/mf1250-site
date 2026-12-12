@@ -1,7 +1,7 @@
 {
-  "page_title": "Scoring · Misfire 1250",
-  "page_description": "How points are earned, with a calculator.",
-  "label": "Scoring",
+  "page_title": "Scoring Calculator · Misfire 1250",
+  "page_description": "How Misfire 1250 scoring works in detail, how to maximize your points, and a stage calculator.",
+  "label": "Scoring Calculator",
   "heading": "Points for miles, dirt and nerve. None for speed.",
   "intro": "Five categories: paved miles, dirt miles, optional waypoints, stage completion and bonus awards. Two-wheel-drive cars earn more per mile. Try a stage below.",
   "table": [
@@ -43,5 +43,53 @@
     }
   ],
   "note_lead": "Provisional.",
-  "note_text": "Point values may change; final scoring is published at least seven days before the event. Loops, backtracking and towed miles don't count, and every stage must be GPS-tracked and submitted. The calculator counts dirt miles first when you pass the cap; the rule counts your first 300 miles in the order you drive them."
+  "note_text": "Point values may change; final scoring is published at least seven days before the event. Loops, backtracking and towed miles don't count, and every stage must be GPS-tracked and submitted. The calculator counts dirt miles first when you pass the cap; the rule counts your first 300 miles in the order you drive them.",
+  "detail_heading": "How scoring works, in detail.",
+  "sections": [
+    {
+      "heading": "Mileage points",
+      "text": "Every eligible mile earns points based on the road surface and your drivetrain.\n\n- **Dirt and gravel:** 1 point per mile for 4WD/AWD, 1.25 for 2WD.\n- **Paved:** 0.5 per mile for 4WD/AWD, 0.6 for 2WD.\n\nA 4WD stays classed as 4WD even when you drive it in 2WD. Drivetrain conversions need committee approval."
+    },
+    {
+      "heading": "The 300-mile cap",
+      "text": "Only your first 300 eligible miles in each stage earn mileage points, paved and dirt combined, counted in the order you drive them. After 300 miles you can still earn waypoint, stage completion and bonus points."
+    },
+    {
+      "heading": "What counts as a mile",
+      "text": "Miles count when they're driven in your entered car, during the active stage, on roads open to legal public travel. Driving toward the next Hideout, to waypoints, for fuel or for repairs all counts.\n\nThese don't count:\n\n- Repeated loops, deliberate backtracking or any driving mainly meant to pad miles.\n- Miles while your car is towed or trailered.\n- Miles you can't verify with your GPS track.\n- Anything driven in a replacement or support vehicle."
+    },
+    {
+      "heading": "Tracking and proof",
+      "text": "Record every stage with onX and submit your track by the daily deadline. Organizers use it to check your miles and road surfaces. Report any tracking failure right away and send whatever evidence you have. Unverifiable miles and late submissions may be thrown out."
+    },
+    {
+      "heading": "Waypoints",
+      "text": "Each stage has three optional waypoints worth 100, 200 and 300 points, by difficulty. You get the values and any special requirements before the stage starts. Each one scores once per team per stage. Unless told otherwise, proof is a photo clearly showing your car at the spot."
+    },
+    {
+      "heading": "Stage completion",
+      "text": "Complete the day and earn 500 points. If you fall behind, tell the organizers, fix the car and rejoin by highway. You keep scoring, but missed stage completion points don't come back."
+    },
+    {
+      "heading": "Bonus awards",
+      "text": "Bonus awards are a scoring category, but the awards and their values haven't been announced. Watch [Media/Updates](../media/) for news."
+    },
+    {
+      "heading": "The most you can score",
+      "text": "- **4WD/AWD:** 300 dirt miles (300) + all three waypoints (600) + completion (500) = **1,400 per stage**, or **5,600** over four stages.\n- **2WD:** 375 + 600 + 500 = **1,475 per stage**, or **5,900** over four stages.\n\nBonus awards come on top. Point values are provisional, and final scoring is published at least seven days before the event."
+    }
+  ],
+  "tips_heading": "How to maximize your points",
+  "tips": [
+    "**Finish every stage.** 500 points is more than a full day of dirt miles. Reliability wins this event.",
+    "**Chase the waypoints.** All three are worth 600 a day, double what a 4WD can earn from miles.",
+    "**Spend your 300 miles on dirt.** Paved miles early in the day use up the cap at half the value. Plan your dirt first.",
+    "**Know when miles stop paying.** Past 300 miles, only waypoints, completion and bonuses add points.",
+    "**Think about a 2WD.** It earns 25% more per mile, up to 75 extra points a stage and 300 over the event.",
+    "**Protect your track.** Mount the phone, keep it charged, and carry a backup battery. A lost track can cost you a day of miles.",
+    "**Take clear waypoint photos.** Get the whole car and the landmark in the frame.",
+    "**Submit on time, every night.** Late or unsupported submissions may be excluded.",
+    "**Don't pad miles.** Loops and backtracking don't count and can draw penalties.",
+    "**Broke down? Call it in.** Report early, repair, and rejoin. You lose that day's completion points, not your event."
+  ]
 }
