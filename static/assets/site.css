@@ -421,3 +421,20 @@ footer.band{padding-block:28px 32px}
 .teams li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
 .teams li span{color:var(--mute)}
 .competitors>p{padding-top:16px}
+/* current competitors: garage cards */
+.competitors.has{border-top:0}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.gcard{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--night2)}
+.gcard img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.gcard .b{padding:20px}
+.gcard .no{font-size:13px;color:var(--dust);font-weight:600;letter-spacing:.04em}
+.gcard h3{font-size:30px;font-weight:400;margin:4px 0 2px}
+.gcard .car{color:var(--mute);font-size:16px}
+.gcard .crew{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.gcard .crew span{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+.gcard .sg{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.gcard .sg div{padding:12px 0;border-bottom:1px solid var(--line)}
+.gcard .sg div:nth-child(odd){padding-right:10px;border-right:1px solid var(--line)}
+.gcard .sg div:nth-child(even){padding-left:14px}
+.gcard .sg small{display:block;font-size:12px;color:var(--mute)}
+.gcard .sg b{font-size:17px;font-weight:700}

@@ -5,5 +5,42 @@
   "heading": "The 2027 field.",
   "intro": "",
   "empty_text": "No teams yet. Yours could be the first.",
-  "competitors": []
+  "competitors": [
+    {
+      "team": "The Clintons",
+      "vehicle": "1999 GMC Suburban 1500",
+      "crew": [
+        "Hall",
+        "Antonio",
+        "Tommy"
+      ],
+      "photo": "/assets/teams/the-clintons.webp",
+      "stats": [
+        {
+          "label": "Engine",
+          "value": "5.7L Vortec V8"
+        },
+        {
+          "label": "Power",
+          "value": "255 hp · 330 lb-ft"
+        },
+        {
+          "label": "Odometer",
+          "value": "209,974 mi"
+        },
+        {
+          "label": "Weight",
+          "value": "~5,000 lb"
+        },
+        {
+          "label": "Fuel",
+          "value": "42 gal · ~14 mpg"
+        },
+        {
+          "label": "Bought in",
+          "value": "Belgrade, MT"
+        }
+      ]
+    }
+  ]
 }

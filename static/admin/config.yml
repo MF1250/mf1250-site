@@ -368,9 +368,33 @@ collections:
         label: Team name
         widget: string
       - name: vehicle
-        label: Vehicle (optional)
+        label: Vehicle (year, make, model)
         widget: string
+      - name: crew
+        label: Crew (first names)
+        widget: list
         required: false
+        field:
+          name: name
+          label: Name
+          widget: string
+      - name: photo
+        label: Car photo
+        widget: image
+        required: false
+        hint: A wide photo of the car works best.
+      - name: stats
+        label: Car stats
+        widget: list
+        required: false
+        summary: '{{fields.label}}: {{fields.value}}'
+        fields:
+        - name: label
+          label: Label (like Engine)
+          widget: string
+        - name: value
+          label: Value (like 5.7L V8)
+          widget: string
     - name: page_title
       label: Browser tab title
       widget: string

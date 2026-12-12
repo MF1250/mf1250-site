@@ -450,13 +450,17 @@ def entry(c):
 
 def competitors(c):
     comp = c.get('competitors') or []
-    rows = ''.join(f'<li><b>{e(t.get("team"))}</b><span>{e(t.get("vehicle"))}</span></li>' for t in comp)
-    body = f'<ul class="teams">{rows}</ul>' if comp else f'<p class="mute">{e(c.get("empty_text"))}</p>'
+    def card(i, t):
+        img = f'<img src="{a(t["photo"])}" alt="{a(t.get("team"))}: {a(t.get("vehicle"))}" loading="lazy">' if t.get('photo') else ''
+        crew = ''.join(f'<span>{e(n)}</span>' for n in t.get('crew') or [])
+        stats = ''.join(f'<div><small>{e(x.get("label"))}</small><b>{e(x.get("value"))}</b></div>' for x in t.get('stats') or [])
+        return f'''<article class="gcard">{img}<div class="b"><div class="no">TEAM {i:02d}</div><h3>{e(t.get('team'))}</h3><div class="car">{e(t.get('vehicle'))}</div>{'<div class="crew">' + crew + '</div>' if crew else ''}{'<div class="sg">' + stats + '</div>' if stats else ''}</div></article>'''
+    body = f'<div class="gcards">{"".join(card(i + 1, t) for i, t in enumerate(comp))}</div>' if comp else f'<p class="mute">{e(c.get("empty_text"))}</p>'
     return f'''<main>
 <section class="band" id="competitors">
   <div class="wrap">
     {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
-    <div class="competitors">{body}</div>
+    <div class="competitors{" has" if comp else ""}">{body}</div>
     <p style="margin-top:36px"><a class="btn" href="../enter/">Enter a team</a></p>
   </div>
 </section>
