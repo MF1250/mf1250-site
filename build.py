@@ -60,6 +60,7 @@ PAGES = [
     ('enter', 'Enter a Team/Current Competitors', 'entry'),
     ('media', 'Media/Updates', 'media'),
     ('contact', 'Contact', 'contact'),
+    ('legal', 'Legal', 'legal'),
 ]
 # Built but not in the nav. The old pages stay reachable by their address until
 # Hall decides to remove them. planner/ is the Map/Event Plan (static, linked from Route).
@@ -450,7 +451,7 @@ def rules(c):
 
 BODY = {'home': home, 'about': about, 'route': route, 'scoring': scoring, 'schedule': schedule,
         'car': car, 'prize': prize, 'entry': entry, 'faq': faq, 'whatis': whatis, 'shop': shop,
-        'media': media, 'contact': contact, 'contact_thanks': contact_thanks, 'rules': rules}
+        'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'rules': rules}
 
 def build(d, name):
     c = load('contact' if name == 'contact_thanks' else name)

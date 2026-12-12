@@ -376,6 +376,38 @@ collections:
       widget: string
     - *id001
     - *id002
+  - name: legal
+    label: Legal
+    file: content/legal.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: intro
+      label: Intro under the heading
+      widget: text
+      required: false
+    - name: sections
+      label: Sections
+      widget: list
+      summary: '{{fields.heading}}'
+      fields:
+      - name: heading
+        label: Heading
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+        hint: Leave a blank line between paragraphs. Start a line with "- " to make a bullet. Use **two stars** for bold, and [link text](address) for a link.
+    - name: page_title
+      label: Browser tab title
+      widget: string
+    - name: page_description
+      label: Search engine description
+      widget: text
   - name: about
     label: About (old page, not in the menu)
     file: content/about.json

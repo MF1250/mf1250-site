@@ -1,0 +1,61 @@
+{
+  "page_title": "Legal · Misfire 1250",
+  "page_description": "Legal information for the Misfire 1250: no affiliation with other events, not a race, legal compliance, assumption of risk, liability, prizes, privacy and media.",
+  "label": "Legal",
+  "heading": "The fine print.",
+  "intro": "Kept short and plain. Last updated December 12, 2026.",
+  "sections": [
+    {
+      "heading": "Who we are",
+      "text": "The Misfire 1250 is an independent event organized by Hall Matthews and Antonio Muniz. \"Misfire 1250\" and \"MF1250\" and their logos belong to the organizers."
+    },
+    {
+      "heading": "No affiliation",
+      "text": "The Misfire 1250 has no connection to the Gambler 500, the Dakar Rally or their organizers, sponsors or partners. They have not endorsed, sponsored or approved this event. We mention them only to describe what inspired us. Their names and trademarks belong to their owners."
+    },
+    {
+      "heading": "Not a race",
+      "text": "The Misfire 1250 is a points-based road trip, not a race or speed contest. No points or prizes are given for speed, elapsed time or finishing order. Every participant must obey all traffic laws, posted speed limits, road closures and access restrictions at all times."
+    },
+    {
+      "heading": "Following the law",
+      "text": "The event takes place only on public roads and trails open to legal motor-vehicle travel. Participants must follow all federal, state and local laws, plus the rules of every land manager whose roads they use, including the U.S. Forest Service, the Bureau of Land Management and the State of Montana. That includes Motor Vehicle Use Maps (MVUMs), seasonal closures, fire restrictions, camping limits and private property boundaries. The organizers will seek any permits the event requires. Breaking the law or these rules can lead to disqualification."
+    },
+    {
+      "heading": "Assumption of risk",
+      "text": "Driving old, cheap vehicles long distances on remote dirt and gravel roads is risky. Hazards include breakdowns, crashes, weather, wildlife, rough terrain, wildfire and areas with no cell service or quick emergency help. By taking part, participants accept these risks for themselves and their passengers. Participants may be required to sign a waiver and release of liability before the event."
+    },
+    {
+      "heading": "Vehicles and drivers",
+      "text": "Each team is responsible for its own vehicle, safety and conduct. Every vehicle must be street legal, registered, plated and insured, with a safe working condition and the required equipment. Every driver must hold a valid driver's license. Committee approval of a vehicle is not a safety inspection or a guarantee that the vehicle is safe."
+    },
+    {
+      "heading": "Limitation of liability",
+      "text": "To the fullest extent allowed by law, the organizers, volunteers and sponsors are not responsible for injury, death, loss, theft or damage to people, vehicles or property arising from the event or from use of this website, the Map/Event Plan or any route information. Maps and routes are for general planning only and may be out of date. Always confirm road status, closures and conditions yourself."
+    },
+    {
+      "heading": "Rules may change",
+      "text": "The rules, scoring, schedule and route can change before or during the event for safety, weather, closures or other reasons. The current rules on this website and the organizers' announcements control."
+    },
+    {
+      "heading": "Entry fees and prizes",
+      "text": "Entry is $250 per team. $200 of each entry goes to the prize pool, and $50 covers event costs. The prize is awarded for points earned through skill and effort under the published rules, not by chance. Entry fees are nonrefundable if a team withdraws, and are refunded if the organizers cancel the event before it starts. Prize winners are responsible for any taxes on their winnings. See the [Rules and Regulations](../rules/) for full details."
+    },
+    {
+      "heading": "Photos and media",
+      "text": "Organizers and other participants may photograph and film the event. By taking part, participants allow the organizers to use photos, video and team names from the event to promote the Misfire 1250. Photos and tracks submitted for scoring may also be used this way. Ask us if you'd like an image of you removed."
+    },
+    {
+      "heading": "Privacy",
+      "text": "When you use the contact form, we receive your name, email address and message. We use them only to reply to you and run the event. We don't sell or share them, except with the service providers that run this website. The site is hosted by Netlify, uses Google Fonts, links to Facebook, and the Map/Event Plan loads map data from outside providers. Those services may log basic technical information such as your IP address."
+    },
+    {
+      "heading": "Website content",
+      "text": "Text, logos, artwork and the Map/Event Plan on this website belong to the organizers or are used with permission. Please don't copy them for commercial use without asking. Map data comes from public and third-party sources under their own terms."
+    },
+    {
+      "heading": "Contact",
+      "text": "Questions about any of this? Use the [contact form](../contact/)."
+    }
+  ]
+}
