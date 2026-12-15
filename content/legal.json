@@ -47,7 +47,7 @@
     },
     {
       "heading": "Privacy",
-      "text": "When you use the contact form, we receive your name, email address and message. We use them only to reply to you and run the event. We don't sell or share them, except with the service providers that run this website. The site is hosted by Netlify, uses Google Fonts, links to Facebook, and the Map/Event Plan loads map data from outside providers. Those services may log basic technical information such as your IP address."
+      "text": "When you use the contact form, we receive your name, email address, phone number if you give one, and message. We use them only to reply to you and run the event. We don't sell or share them, except with the service providers that run this website. The site is hosted by Netlify, uses Google Fonts, links to Facebook, and the Map/Event Plan loads map data from outside providers. Those services may log basic technical information such as your IP address."
     },
     {
       "heading": "Website content",

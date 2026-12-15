@@ -506,6 +506,7 @@ def contact(c):
       <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
       <label>Name<input name="name" autocomplete="name" required></label>
       <label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+      <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" inputmode="tel"></label>
       <label>Message<textarea name="message" required></textarea></label>
       <button class="btn" type="submit">{e(c['button'])}</button>
     </form>
