@@ -552,10 +552,6 @@ def rules(c):
 <section class="band" id="rules">
   <div class="wrap">
     {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
-    <div class="pdf">
-      <p><b>{e(c['pdf_title'])}</b>{e(c['pdf_text'])}</p>
-      <a class="btn" href="{a(c['pdf_file'])}" download>{e(c['pdf_button'])}</a>
-    </div>
     <nav class="jump" aria-label="Rule sections">{jump}</nav>
     <div class="rules">{secs}
     </div>

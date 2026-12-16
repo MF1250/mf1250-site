@@ -1,6 +1,6 @@
 {
   "page_title": "Rules and Regulations · Misfire 1250",
-  "page_description": "The full 2027 Misfire 1250 rules and regulations, with a PDF download.",
+  "page_description": "The full 2027 Misfire 1250 rules and regulations.",
   "label": "Rules and Regulations",
   "heading": "Rules and Regulations: 2027",
   "intro": "All rules and notes are subject to change before the event. Read them before departure, and contact the organizers with any questions, comments or concerns.",
@@ -303,9 +303,5 @@
         }
       ]
     }
-  ],
-  "pdf_title": "Rules and Regulations 2027 (PDF)",
-  "pdf_text": "The official packet, to save or print.",
-  "pdf_button": "Download the PDF",
-  "pdf_file": "/assets/MF1250-Rules-and-Regulations-2027.pdf"
+  ]
 }

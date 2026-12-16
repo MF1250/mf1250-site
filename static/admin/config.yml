@@ -309,19 +309,6 @@ collections:
         - name: text
           label: Rule text
           widget: text
-    - name: pdf_title
-      label: PDF box title
-      widget: string
-    - name: pdf_text
-      label: PDF box text
-      widget: string
-    - name: pdf_button
-      label: PDF button text
-      widget: string
-    - name: pdf_file
-      label: PDF file
-      widget: file
-      hint: Upload a new PDF here when the rules change.
     - *id001
     - *id002
   - name: entry
