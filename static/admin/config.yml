@@ -155,6 +155,25 @@ collections:
       required: false
     - *id001
     - *id002
+  - name: notfound
+    label: Page not found (404)
+    file: content/notfound.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: text
+      label: Text
+      widget: text
+    - name: page_title
+      label: Browser tab title
+      widget: string
+    - name: page_description
+      label: Page description
+      widget: string
   - name: route
     label: Route
     file: content/route.json

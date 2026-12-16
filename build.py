@@ -376,6 +376,18 @@ def construction(c, sid):
 def shop(c):
     return construction(c, 'shop')
 
+def notfound(c):
+    return f'''<main>
+<section class="band uc" id="notfound">
+  <div class="wrap">
+    <div class="kicker">{e(c['label'])}</div>
+    <h2>{e(c['heading'])}</h2>
+    <p class="mute" style="margin-top:20px">{e(c['text'])}</p>
+    <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="./">Back to home</a><a class="btn ghost" href="route/">See the route</a><a class="btn ghost" href="contact/">Contact us</a></p>
+  </div>
+</section>
+</main>'''
+
 def entry(c):
     # Netlify Forms reads this form at deploy time. Every field it should keep has to be
     # in the HTML, so the roster has fixed slots (rows 2-6 stay hidden until "Add teammate").
@@ -553,7 +565,7 @@ def rules(c):
 
 BODY = {'home': home, 'about': about, 'route': route, 'scoring': scoring, 'schedule': schedule,
         'car': car, 'prize': prize, 'entry': entry, 'faq': faq, 'whatis': whatis, 'shop': shop,
-        'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'entry_thanks': entry_thanks, 'competitors': competitors, 'rules': rules}
+        'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'entry_thanks': entry_thanks, 'competitors': competitors, 'rules': rules, 'notfound': notfound}
 
 def build(d, name):
     c = load({'contact_thanks': 'contact', 'entry_thanks': 'entry'}.get(name, name))
@@ -566,6 +578,22 @@ def build(d, name):
         f.write(page)
     print('built', d or 'home')
 
+def build_404():
+    # Netlify serves /404.html for any missing address, at any depth, so every
+    # link on it must start at the site root instead of being relative.
+    c = load('notfound')
+    page = (head('', c['page_title'], c['page_description']) + '\n' + nav('') + '\n\n' + notfound(c)
+            + '\n\n' + footer('') + '\n<script src="assets/site.js"></script>\n</body>\n</html>\n')
+    page = page.replace('<meta property="og:url" content="https://mf1250.com/">\n', '')
+    page = page.replace('initial-scale=1">\n', 'initial-scale=1">\n<meta name="robots" content="noindex">\n', 1)
+    page = re.sub(r'\n<meta name="claude:search"[^>]*>', '', page)
+    page = page.replace(' aria-current="page"', '').replace('<body class="home">', '<body class="sub">', 1)
+    page = re.sub(r'(href|src)="(?!https?:|/|#|mailto:|tel:)([^"]*)"',
+                  lambda m: f'{m[1]}="/{"" if m[2] == "./" else m[2]}"', page)
+    with open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8') as f:
+        f.write(page)
+    print('built 404')
+
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -574,6 +602,7 @@ def main():
         build(d, name)
     for d, name in HIDDEN:
         build(d, name)
+    build_404()
 
 if __name__ == '__main__':
     main()
