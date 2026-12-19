@@ -41,6 +41,38 @@
           "value": "Belgrade, MT"
         }
       ]
+    },
+    {
+      "team": "Starrassic Racing",
+      "vehicle": "2000 Jeep Cherokee · 4WD",
+      "crew": [
+        "Korbin",
+        "Jessica",
+        "Bubba"
+      ],
+      "photo": "/assets/teams/starrassic-racing.webp",
+      "stats": [
+        {
+          "label": "Engine",
+          "value": "4.0L PowerTech I6"
+        },
+        {
+          "label": "Power",
+          "value": "190 hp · 225 lb-ft"
+        },
+        {
+          "label": "Odometer",
+          "value": "123,000 mi"
+        },
+        {
+          "label": "Weight",
+          "value": "~3,200 lb"
+        },
+        {
+          "label": "Fuel",
+          "value": "20 gal · ~16 mpg"
+        }
+      ]
     }
   ]
 }
