@@ -71,6 +71,10 @@
         {
           "label": "Fuel",
           "value": "20 gal · ~16 mpg"
+        },
+        {
+          "label": "Bought in",
+          "value": "Belgrade, MT"
         }
       ]
     }
