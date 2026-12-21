@@ -559,12 +559,21 @@ def live_map(c, organizer=False):
 <script src="{up}live/live.js" defer></script>'''
 
 def live(c):
+    # {delay} in the text always matches the delay the public map really uses.
+    fill = lambda t: t.replace('{delay}', str(c['delay_minutes']))
+    jump = ''.join(f'<a href="#{slug(x["heading"])}">{e(x["heading"])}</a>' for x in c['sections'])
+    secs = ''.join(f'''
+      <section id="{slug(x['heading'])}"><h3>{e(x['heading'])}</h3><div class="body">{blocks(fill(x['text']))}</div></section>'''
+        for x in c['sections'])
     return f'''<main>
 <section class="band live-page" id="live-tracking">
   <div class="wrap">
     {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
+    <nav class="jump" aria-label="About live tracking">{jump}</nav>
     {live_map(c)}
     <p class="note">{e(c['note'])}</p>
+    <div class="prose">{secs}
+    </div>
   </div>
 </section>
 </main>'''

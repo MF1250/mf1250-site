@@ -60,3 +60,9 @@
  #liveMap{height:58vh;min-height:340px}
  .live-teams{overflow:visible}
 }
+.live-page .prose section{scroll-margin-top:150px}
+@media(max-width:760px){
+ .live-page .jump{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+ .live-page .jump::-webkit-scrollbar{display:none}
+ .live-page .jump a{flex:none}
+}
