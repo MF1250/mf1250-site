@@ -110,6 +110,23 @@ test('test drives stay private and can be erased; event days cannot', async () =
   assert.equal((await organizerCall('2027-05-12', 'DELETE')).status, 409);
 });
 
+test('a team with nothing today stays at its last spot, and can be marked broken down', async () => {
+  setNow('2027-05-15T18:00:00Z');
+  const mark = (brokenDown, day = '2027-05-14') => organizer(new Request(`https://x/api/organizer?day=${day}`, {
+    method: 'POST', headers: { authorization: `Bearer ${process.env.LIVE_KEY}` }, body: JSON.stringify({ team: two.no, brokenDown }),
+  }), context);
+  const today = async (day = '2027-05-15') => (await publicView(day)).teams[1];
+  assert.equal((await today()).last.day, '2027-05-14');
+  assert.deepEqual((await today()).trail, []);
+  assert.equal((await today()).brokenDown, null);
+  assert.equal((await mark(true)).status, 200);
+  assert.equal((await today()).brokenDown, '2027-05-14');
+  assert.equal((await today('2027-05-13')).brokenDown, null);
+  assert.equal((await mark(true, '2027-01-10')).status, 409);
+  await mark(false);
+  assert.equal((await today()).brokenDown, null);
+});
+
 test('the organizer page needs the password', async () => {
   assert.equal((await organizerCall('2027-05-12', 'GET', 'guess')).status, 401);
 });

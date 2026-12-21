@@ -582,6 +582,9 @@ def live_organizer(c):
     </form>
     <div id="liveInside" hidden>
     {live_map(c, organizer=True)}
+    <h3 class="live-h">Breakdowns</h3>
+    <p class="mute">Pick the day above, then mark a team that broke down that day. Everyone will see it stopped at its last known spot.</p>
+    <div class="live-downs" id="liveDown"></div>
     <h3 class="live-h">Connect the teams</h3>
     <p class="mute">Each team scans its own code with the phone that stays in the car. Keep these private: anyone with a team's code can send a false location for that team.</p>
     <div class="live-codes" id="liveCodes"></div>

@@ -13,9 +13,12 @@
 .live-team b{font-size:17px;line-height:1.25}
 .live-team small{grid-column:2;font-size:14px;line-height:1.4;color:var(--mute)}
 .live-team .late{color:#f0b35a}
+.live-team .down{color:#ff8a80}
 .live-no{grid-row:1/span 3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:15px}
 .live-marker{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;border:3px solid #fff;background:var(--c);color:#fff;font:800 14px/1 Archivo,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer;z-index:3}
 .live-marker.late{opacity:.62}
+.live-marker.down{background:#4a4642;border-color:#ff5a4d;z-index:2}
+.live-marker.down::after{content:'\00d7';position:absolute;right:-9px;top:-9px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#d0342c;color:#fff;font:900 15px/1 Arial,sans-serif}
 .live-marker.on{width:42px;height:42px;font-size:17px;z-index:5}
 .live-place{cursor:pointer;line-height:0;filter:drop-shadow(0 2px 3px #0008)}
 .live-place text{font-family:inherit}
@@ -28,6 +31,7 @@
 .live-legend div{display:flex;flex-wrap:wrap;gap:4px 12px;padding-bottom:8px}
 .live-legend span{display:inline-flex;align-items:center;gap:5px}
 .live-legend i{width:10px;height:10px;border-radius:2px;box-shadow:0 0 0 1px #e9e1d399}
+.live-legend i.team.x{background:#4a4642;box-shadow:0 0 0 1.5px #ff5a4d}
 .live-legend i.team{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#c0392b;color:#fff;font:800 11px/1 Archivo,Arial,sans-serif}
 #live .maplibregl-popup-content{background:#fffdf8;color:#16130f;font-size:14px;line-height:1.4;border-radius:10px;padding:10px 30px 10px 12px;box-shadow:0 6px 24px #0006}
 #live .maplibregl-popup-content b{color:#000}
@@ -38,6 +42,8 @@
 #live .maplibregl-ctrl button{color:#1a1714}
 .live-h{margin:56px 0 12px;font-size:26px}
 .live-login{max-width:420px;margin-top:28px}
+.live-downs{display:flex;flex-wrap:wrap;gap:10px}
+.live-downs .btn:disabled{opacity:.45;cursor:default}
 .live-codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:20px}
 .live-code{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--night2)}
 .live-code svg{display:block;width:100%;height:auto;margin:12px 0;border-radius:8px;background:#fff}

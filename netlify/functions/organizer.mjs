@@ -1,5 +1,6 @@
 // Organizer view: no delay, any day including test drives, plus each team's private code.
-import { dayView, deleteDay, eventDays, isConfigured, isEventDay, isOrganizer, json, openStore, settings } from '../lib/live.mjs';
+// POST { team: number, brokenDown: true | false } marks a team as broken down, or back in.
+import { dayView, deleteDay, eventDays, isConfigured, isEventDay, isOrganizer, json, markBrokenDown, openStore, settings, teams } from '../lib/live.mjs';
 import { montanaDay } from '../lib/track-math.mjs';
 
 export default async (req, context) => {
@@ -17,8 +18,16 @@ export default async (req, context) => {
     await deleteDay(store, day);
     return json({ ok: true });
   }
+  if (req.method === 'POST') {
+    const body = await req.json().catch(() => ({}));
+    const team = teams.find((t) => t.no === body.team);
+    if (!team || typeof body.brokenDown !== 'boolean') return json({ error: 'Unknown team.' }, 400);
+    if (body.brokenDown && !isEventDay(day)) return json({ error: 'Pick the event day it broke down first.' }, 409);
+    await markBrokenDown(store, team, body.brokenDown ? day : null);
+    return json({ ok: true });
+  }
   const view = await dayView(store, day, now, { organizer: true });
   return json({ ...view, now, today, delay: 0, publicDelay: settings.delay_minutes, days: eventDays, started: true });
 };
 
-export const config = { path: '/api/organizer', method: ['GET', 'DELETE'] };
+export const config = { path: '/api/organizer', method: ['GET', 'POST', 'DELETE'] };

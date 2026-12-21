@@ -72,21 +72,55 @@ export const readTeamDay = (store, day, team) =>
 export const deleteDay = (store, day) =>
   Promise.all(teams.map((team) => store.delete(keyFor(day, team))));
 
+// Teams the organizers have marked as broken down: { slug: { day } }, the event day it happened.
+const OUT_KEY = 'broken-down';
+export const readBrokenDown = async (store) =>
+  (await store.get(OUT_KEY, { type: 'json', consistency: 'strong' })) ?? {};
+
+export async function markBrokenDown(store, team, day) {
+  const all = await readBrokenDown(store);
+  if (day) all[team.slug] = { day }; else delete all[team.slug];
+  await store.setJSON(OUT_KEY, all);
+}
+
+/**
+ * One team on one day, from that day's points. With nothing from that day, `earlier` (the team's
+ * latest earlier event day with points) gives its last known spot, so it stays on the map.
+ */
+export function teamView(team, points, { places = [], earlier = null, brokenDown = null } = {}) {
+  const segs = segments(clean(points));
+  const from = points.length ? points : earlier?.points ?? [];
+  const last = from[from.length - 1];
+  return {
+    no: team.no, team: team.team, vehicle: team.vehicle,
+    last: last ? { t: last[0], ll: [last[1], last[2]], ...(!points.length && { day: earlier.day }) } : null,
+    miles: Math.round(miles(segs)),
+    passed: passed(segs, places),
+    trail: segs.map((s) => simplify(s).map((p) => [p[1], p[2]])),
+    brokenDown,
+  };
+}
+
 /** Everything the map needs for one day. Points newer than `cutoff` are left out. */
 export async function dayView(store, day, cutoff, { organizer = false } = {}) {
   const number = eventDays.find((d) => d.date === day)?.number;
   const places = plan.waypoints.filter((w) => w.day === number);
+  const before = eventDays.filter((d) => number && d.number < number).reverse();
+  const out = await readBrokenDown(store);
+  const upTo = (record) => (record?.points ?? []).filter((p) => p[0] <= cutoff);
   const list = await Promise.all(teams.map(async (team) => {
     const record = await readTeamDay(store, day, team);
-    const points = (record?.points ?? []).filter((p) => p[0] <= cutoff);
-    const segs = segments(clean(points));
-    const last = points[points.length - 1];
+    const points = upTo(record);
+    let earlier = null;
+    if (!points.length) {
+      for (const d of before) {
+        const old = upTo(await readTeamDay(store, d.date, team));
+        if (old.length) { earlier = { day: d.date, points: old }; break; }
+      }
+    }
+    const down = out[team.slug]?.day;
     return {
-      no: team.no, team: team.team, vehicle: team.vehicle,
-      last: last ? { t: last[0], ll: [last[1], last[2]] } : null,
-      miles: Math.round(miles(segs)),
-      passed: passed(segs, places),
-      trail: segs.map((s) => simplify(s).map((p) => [p[1], p[2]])),
+      ...teamView(team, points, { places, earlier, brokenDown: down && down <= day ? down : null }),
       ...(organizer && { code: teamCode(team), received: record?.received ?? null, battery: record?.battery ?? null }),
     };
   }));

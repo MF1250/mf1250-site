@@ -19,7 +19,8 @@ If a change breaks the build, Netlify keeps the last good version live, and the 
 
 ## Live team tracking
 
-- `/live/` is the public map, `/live/organizer/` is the organizer view, and `/live/connect/` is where a team sets up its phone. `/live/?demo` shows the map with pretend teams.
+- `/live/` is the public map, `/live/organizer/` is the organizer view, and `/live/connect/` is where a team sets up its phone. `/live/?demo` shows an example with pretend teams (`static/live/demo.json`): the middle of Day 3, with three teams broken down on earlier days. Their routes follow real roads but are made up.
+- Organizers mark breakdowns on `/live/organizer/`. A team with nothing sent today stays on the map at its last known spot.
 - Phones run the free Traccar Client app, which sends locations to `/api/track`. The code is in `netlify/functions/` and `netlify/lib/`, and locations are kept in Netlify Blobs.
 - The teams come from `content/competitors.json`. The event days, the public delay and test drives are set in `content/live.json` (Live Tracking in the site editor).
 - The organizer password is the `LIVE_KEY` environment variable in Netlify (12 characters or more). Never put it in this repository. Team codes are calculated from it, so changing it means reconnecting every phone.

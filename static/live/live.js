@@ -14,9 +14,10 @@ const markers=new Map(),places=[];
 
 /* ---------- map ---------- */
 const LOOK=window.MF1250_MAP;
+/* `side` moves each team's line a few pixels over, so teams on the same road don't hide each other */
 const trailLayers=[
-  {id:'trail-case',type:'line',source:'trails',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':['case',['get','on'],9,6],'line-opacity':['case',['get','dim'],.15,.9]}},
-  {id:'trail',type:'line',source:'trails',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-width':['case',['get','on'],5.5,3.5],'line-opacity':['case',['get','dim'],.25,1]}}];
+  {id:'trail-case',type:'line',source:'trails',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-offset':['get','side'],'line-width':['case',['get','on'],9,6],'line-opacity':['case',['get','dim'],.15,.9]}},
+  {id:'trail',type:'line',source:'trails',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-offset':['get','side'],'line-width':['case',['get','on'],5.5,3.5],'line-opacity':['case',['get','dim'],.25,1]}}];
 
 function startMap(){
   if(map)return;
@@ -27,6 +28,7 @@ function startMap(){
   map=new maplibregl.Map({container:'liveMap',style,bounds:[[-116.05,44.36],[-110.6,48.3]],maxBounds:[[-118.6,43.2],[-101.5,50.2]],minZoom:5,attributionControl:{compact:true},cooperativeGestures:matchMedia('(pointer:coarse)').matches});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
   map.addControl(new maplibregl.FullscreenControl(),'top-left');
+  if(innerWidth<=900)map.once('idle',()=>$('liveMap').querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
   const key=el('details',{className:'live-legend',innerHTML:`<summary>Legend</summary>${LOOK.legend}`});
   $('liveMap').append(key);
   /* style.load, not load: teams must still show if the background map's service is down */
@@ -45,7 +47,7 @@ function drawPlaces(){
 function draw(){
   if(!data||!map||!ready)return;
   map.getSource('trails').setData({type:'FeatureCollection',features:data.teams.filter(t=>t.last).map(t=>({type:'Feature',
-    properties:{color:color(t.no),on:t.no===picked,dim:picked!=null&&t.no!==picked},
+    properties:{color:color(t.no),side:(t.no*3%5-2)*1.8,on:t.no===picked,dim:picked!=null&&t.no!==picked},
     geometry:{type:'MultiLineString',coordinates:t.trail.filter(s=>s.length>1)}}))});
   for(const t of data.teams){
     let m=markers.get(t.no);
@@ -56,13 +58,13 @@ function draw(){
       m=new maplibregl.Marker({element:n}).setLngLat(t.last.ll).addTo(map);markers.set(t.no,m);
     }
     const n=m.getElement();m.setLngLat(t.last.ll);
-    n.classList.toggle('late',isLate(t));n.classList.toggle('on',t.no===picked);
-    n.setAttribute('aria-label',`Team ${t.no}, ${t.team}`);
+    n.classList.toggle('late',isLate(t));n.classList.toggle('down',!!t.brokenDown);n.classList.toggle('on',t.no===picked);
+    n.setAttribute('aria-label',`Team ${t.no}, ${t.team}${t.brokenDown?', broken down':''}`);
   }
   drawPlaces();
   if(fitted!==data.day){
     const b=new maplibregl.LngLatBounds();
-    data.teams.forEach(t=>t.trail.flat().forEach(p=>b.extend(p)));
+    data.teams.forEach(t=>{t.trail.flat().forEach(p=>b.extend(p));if(t.last&&!t.trail.length)b.extend(t.last.ll)});
     if(b.isEmpty())plan?.waypoints.concat(LOOK.HQ).forEach(w=>b.extend(w.ll));
     if(!b.isEmpty()){fitted=data.day;map.fitBounds(b,{padding:{top:50,bottom:50,left:50,right:60},maxZoom:11,duration:0})}
   }
@@ -70,7 +72,13 @@ function draw(){
 
 /* ---------- list ---------- */
 const isToday=()=>data.day===data.today;
-const isLate=t=>isToday()&&data.asOf-t.last.t>LATE;
+const isLate=t=>!t.brokenDown&&(!!t.last.day||isToday()&&data.asOf-t.last.t>LATE);
+const dayName=d=>data.days.find(x=>x.date===d)?.label??d;
+/* "Last seen 2:14 PM", with the day in front when it was not the day on screen */
+function whenText(t){
+  const at=(t.last.day?dayName(t.last.day)+', ':'')+clock(t.last.t);
+  return t.brokenDown?`Broke down on ${dayName(t.brokenDown)} · last seen ${clock(t.last.t)}`:isLate(t)?`No signal since ${at}`:`Last seen ${at}`;
+}
 function pick(no){
   picked=picked===no?null:no;
   const t=data.teams.find(x=>x.no===picked);
@@ -78,17 +86,17 @@ function pick(no){
   list();draw();
 }
 function list(){
-  const seen=data.teams.filter(t=>t.last),rest=data.teams.filter(t=>!t.last);
+  const rank=t=>t.brokenDown?1:t.last?0:2;
   const focused=document.activeElement?.dataset?.no;
-  $('liveTeams').replaceChildren(...[...seen,...rest].map(t=>{
+  $('liveTeams').replaceChildren(...[...data.teams].sort((a,b)=>rank(a)-rank(b)||a.no-b.no).map(t=>{
     const badge=el('span',{className:'live-no',textContent:t.no});
     const n=el('button',{type:'button',className:'live-team'},badge,el('b',{textContent:t.team}),el('small',{textContent:t.vehicle}));
     n.dataset.no=t.no;badge.style.setProperty('--c',color(t.no));n.setAttribute('aria-pressed',t.no===picked);
     const info=el('small');
-    if(!t.last)info.textContent='No location yet';
+    if(!t.last)info.append(t.brokenDown?el('span',{className:'down',textContent:`Broke down on ${dayName(t.brokenDown)}`}):'No location yet');
     else{
-      info.append(el('span',{className:isLate(t)?'late':'',textContent:isLate(t)?`No signal since ${clock(t.last.t)}`:`Last seen ${clock(t.last.t)}`}),
-        ` · about ${t.miles} mi${t.passed.length?' · reached '+t.passed.join(', '):''}`);
+      info.append(el('span',{className:t.brokenDown?'down':isLate(t)?'late':'',textContent:whenText(t)}));
+      if(!t.last.day)info.append(` · about ${t.miles} mi${t.passed.length?' · reached '+t.passed.join(', ').replaceAll('-','\u2011'):''}`);
       if(t.battery!=null)info.append(` · phone ${t.battery}%`);
     }
     n.append(info);n.addEventListener('click',()=>pick(t.no));return n;
@@ -110,7 +118,7 @@ function choose(d){day=d;picked=null;load()}
 
 function status(){
   let s;
-  if(DEMO)s='Demo with pretend teams and made-up routes. None of this is real.';
+  if(DEMO)s=`Example with pretend teams on made-up routes: ${dayName(data.today)}, ${clock(data.asOf)}. None of this is real.`;
   else if(!data.started)s=box.dataset.before;
   else if(!isToday())s=`Showing ${data.days.find(d=>d.date===data.day)?.label??data.day}.`;
   else if(data.delay)s=`Positions as of ${clock(data.asOf)}, Montana time. The map runs ${data.delay} minutes behind.`;
@@ -121,7 +129,7 @@ function status(){
 
 /* ---------- loading ---------- */
 async function fetchData(){
-  if(DEMO)return window.MF1250_DEMO(day);
+  if(DEMO){const d=await (await fetch(ROOT+'live/demo.json')).json();return{...d,...d.views[day||d.today]}}
   const q=day?`?day=${encodeURIComponent(day)}`:'';
   const r=await fetch((ORG?'/api/organizer':'/api/live')+q,ORG?{headers:{authorization:`Bearer ${key}`}}:{});
   const d=await r.json().catch(()=>({}));
@@ -145,7 +153,18 @@ const keepUpdating=()=>{setInterval(()=>{if(!document.hidden)load()},30000);docu
 
 /* ---------- organizer extras ---------- */
 let shownCodes='';
+function breakdowns(){
+  const event=data.days.some(d=>d.date===data.day);
+  $('liveDown').replaceChildren(...data.teams.map(t=>{
+    const b=el('button',{type:'button',className:'btn ghost',disabled:!t.brokenDown&&!event,textContent:t.brokenDown?`${t.team}: back in`:`${t.team}: broke down`});
+    b.addEventListener('click',async()=>{
+      b.disabled=true;
+      const r=await fetch(`/api/organizer?day=${data.day}`,{method:'POST',headers:{authorization:`Bearer ${key}`},body:JSON.stringify({team:t.no,brokenDown:!t.brokenDown})}).catch(()=>null);
+      if(r?.ok)load();else{b.textContent='Did not save. Try again.';b.disabled=false}
+    });return b}));
+}
 function codes(){
+  breakdowns();
   const sig=data.teams.map(t=>t.code+t.team).join();if(sig===shownCodes)return;shownCodes=sig;
   $('liveCodes').replaceChildren(...data.teams.map(t=>{
     const link=`${location.origin}/live/connect/#${t.code}`,qr=qrcode(0,'M');qr.addData(link);qr.make();
@@ -180,6 +199,6 @@ function organizer(){
 }
 
 if(ORG)organizer();
-else if(DEMO){const s=el('script',{src:ROOT+'live/demo.js'});s.onload=load;document.body.append(s)}
+else if(DEMO)load();
 else{load();keepUpdating()}
 })();

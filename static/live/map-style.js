@@ -62,6 +62,6 @@ const HQ={name:'MF1250 Headquarters',sub:'Start and finish, Bozeman area',ll:[-1
 const mark=(shape)=>`<svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true">${shape} stroke="#111" stroke-width="1.5"/></svg>`;
 const legend=`<p>Roads</p><div>${[['#f6c86a','Highway (red edge)'],['#221d19','Paved road'],['#8a4512','Gravel / dirt'],['#5f5f5f','Surface not tagged']].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>
 <p>Event plan</p><div><span>${mark('<circle r="6.5" fill="#84d400"')}Easy (100)</span><span>${mark('<rect x="-6" y="-6" width="12" height="12" rx="2" fill="#ffd400"')}Medium (200)</span><span>${mark('<rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="#ff2a1a"')}Hard (300)</span><span>${mark('<path d="M0,-7 L7,6 L-7,6Z" fill="#fff"')}Hideout</span></div>
-<p>Teams</p><div><span><i class="team">1</i>Last known position and route driven</span></div>`;
+<p>Teams</p><div><span><i class="team">1</i>Last known position and route driven</span><span><i class="team x">×</i>Broken down</span></div>`;
 return {style,badge,popup,HQ,legend};
 })();
