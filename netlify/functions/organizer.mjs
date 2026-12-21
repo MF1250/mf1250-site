@@ -1,6 +1,6 @@
 // Organizer view: no delay, any day including test drives, plus each team's private code.
 // POST { team: number, brokenDown: true | false } marks a team as broken down, or back in.
-import { dayView, deleteDay, eventDays, isConfigured, isEventDay, isOrganizer, json, markBrokenDown, openStore, settings, teams } from '../lib/live.mjs';
+import { dayView, deleteDay, eventDays, isConfigured, isEventDay, isOrganizer, json, markBrokenDown, openStore, settings, teams, WHOLE_EVENT } from '../lib/live.mjs';
 import { montanaDay } from '../lib/track-math.mjs';
 
 export default async (req, context) => {
@@ -10,11 +10,11 @@ export default async (req, context) => {
   const now = Math.floor(Date.now() / 1000);
   const today = montanaDay(now);
   const day = new URL(req.url).searchParams.get('day') || today;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return json({ error: 'Bad date.' }, 400);
+  if (day !== WHOLE_EVENT && !/^\d{4}-\d{2}-\d{2}$/.test(day)) return json({ error: 'Bad date.' }, 400);
   const store = openStore(context);
 
   if (req.method === 'DELETE') {
-    if (isEventDay(day)) return json({ error: 'Event days cannot be erased here.' }, 409);
+    if (day === WHOLE_EVENT || isEventDay(day)) return json({ error: 'Event days cannot be erased here.' }, 409);
     await deleteDay(store, day);
     return json({ ok: true });
   }

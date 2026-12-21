@@ -71,8 +71,9 @@ function draw(){
 }
 
 /* ---------- list ---------- */
-const isToday=()=>data.day===data.today;
-const isLate=t=>!t.brokenDown&&(!!t.last.day||isToday()&&data.asOf-t.last.t>LATE);
+const ALL='all';
+const isToday=()=>data.day===data.today||data.day===ALL&&data.days.some(d=>d.date===data.today);
+const isLate=t=>!t.brokenDown&&((data.day!==ALL||isToday())&&!!t.last.day||isToday()&&data.asOf-t.last.t>LATE);
 const dayName=d=>data.days.find(x=>x.date===d)?.label??d;
 /* "Last seen 2:14 PM", with the day in front when it was not the day on screen */
 function whenText(t){
@@ -96,7 +97,10 @@ function list(){
     if(!t.last)info.append(t.brokenDown?el('span',{className:'down',textContent:`Broke down on ${dayName(t.brokenDown)}`}):'No location yet');
     else{
       info.append(el('span',{className:t.brokenDown?'down':isLate(t)?'late':'',textContent:whenText(t)}));
-      if(!t.last.day)info.append(` · about ${t.miles} mi${t.passed.length?' · reached '+t.passed.join(', ').replaceAll('-','\u2011'):''}`);
+      if(data.day===ALL){
+        const all=(plan?.waypoints??[]).filter(w=>w.kind==='bonus').map(w=>w.code),got=t.passed.filter(c=>all.includes(c)).length;
+        info.append(` · about ${t.miles.toLocaleString('en-US')} mi total${all.length?` · reached ${got} of ${all.length} waypoints`:''}`);
+      }else if(!t.last.day)info.append(` · about ${t.miles} mi${t.passed.length?' · reached '+t.passed.join(', ').replaceAll('-','\u2011'):''}`);
       if(t.battery!=null)info.append(` · phone ${t.battery}%`);
     }
     n.append(info);n.addEventListener('click',()=>pick(t.no));return n;
@@ -105,11 +109,11 @@ function list(){
 }
 
 function days(){
-  const kids=data.days.map(d=>{
+  const kids=[{date:ALL,label:'Whole event'},...data.days].map(d=>{
     const b=el('button',{type:'button',textContent:d.label});b.setAttribute('aria-pressed',d.date===data.day);
     b.addEventListener('click',()=>choose(d.date));return b});
   if(ORG){
-    const i=el('input',{type:'date',value:data.day});i.setAttribute('aria-label','Other date');
+    const i=el('input',{type:'date',value:data.day===ALL?'':data.day});i.setAttribute('aria-label','Other date');
     i.addEventListener('change',()=>{if(i.value)choose(i.value)});kids.push(i);
   }
   $('liveDays').replaceChildren(...kids);
@@ -118,9 +122,9 @@ function choose(d){day=d;picked=null;load()}
 
 function status(){
   let s;
-  if(DEMO)s=`Example with pretend teams on made-up routes: ${dayName(data.today)}, ${clock(data.asOf)}. None of this is real.`;
+  if(DEMO)s=`Example only: made-up teams and routes, as of ${dayName(data.today)} at ${clock(data.asOf)}.`;
   else if(!data.started)s=box.dataset.before;
-  else if(!isToday())s=`Showing ${data.days.find(d=>d.date===data.day)?.label??data.day}.`;
+  else if(!isToday())s=data.day===ALL?'Showing the whole event.':`Showing ${dayName(data.day)}.`;
   else if(data.delay)s=`Positions as of ${clock(data.asOf)}, Montana time. The map runs ${data.delay} minutes behind.`;
   else s=`Live. Updated ${clock(data.asOf)}, Montana time.`;
   if(ORG)s+=` The public map runs ${data.publicDelay} minutes behind.`;
@@ -129,7 +133,7 @@ function status(){
 
 /* ---------- loading ---------- */
 async function fetchData(){
-  if(DEMO){const d=await (await fetch(ROOT+'live/demo.json')).json();return{...d,...d.views[day||d.today]}}
+  if(DEMO){const d=await (await fetch(ROOT+'live/demo.json')).json();return{...d,...d.views[day||ALL]}}
   const q=day?`?day=${encodeURIComponent(day)}`:'';
   const r=await fetch((ORG?'/api/organizer':'/api/live')+q,ORG?{headers:{authorization:`Bearer ${key}`}}:{});
   const d=await r.json().catch(()=>({}));
@@ -148,7 +152,7 @@ async function load(){
     $('liveStatus').textContent=data?`Can't update right now. Showing what we had at ${clock(data.asOf)}.`:'Live tracking is not available right now. Try again in a minute.';
   }
 }
-const loadPlan=fetch(ROOT+'planner/event-plan.json').then(r=>r.json()).then(p=>{plan=p;draw()}).catch(()=>{});
+const loadPlan=fetch(ROOT+'planner/event-plan.json').then(r=>r.json()).then(p=>{plan=p;if(data)list();draw()}).catch(()=>{});
 const keepUpdating=()=>{setInterval(()=>{if(!document.hidden)load()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})};
 
 /* ---------- organizer extras ---------- */

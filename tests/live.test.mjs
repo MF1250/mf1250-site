@@ -47,7 +47,7 @@ test('the public map runs behind; organizers see everything', async () => {
   const now = setNow('2027-05-12T18:00:00Z');
   assert.equal((await send(code, now - 3600, 45.7, -111.2)).status, 200);
   assert.equal((await send(code, now - 60, 45.8, -111.9)).status, 200);
-  const seen = (await publicView()).teams[0];
+  const seen = (await publicView('2027-05-12')).teams[0];
   assert.deepEqual(seen.last, { t: now - 3600, ll: [-111.2, 45.7] });
   assert.ok(!('code' in seen) && !('battery' in seen));
   assert.ok(!JSON.stringify(await publicView()).includes('45.8'));
@@ -125,6 +125,20 @@ test('a team with nothing today stays at its last spot, and can be marked broken
   assert.equal((await mark(true, '2027-01-10')).status, 409);
   await mark(false);
   assert.equal((await today()).brokenDown, null);
+});
+
+test('the whole event joins every day, in order, and keeps the delay', async () => {
+  const now = setNow('2027-05-15T18:00:00Z');
+  await send(code, now - 60, 46.9, -112.5);
+  const all = await publicView();
+  assert.equal(all.day, 'all');
+  const team = all.teams[0];
+  assert.equal(team.last.day, '2027-05-13');
+  assert.ok(team.trail.length >= 2, 'days are not joined by a made-up straight line');
+  assert.ok(!JSON.stringify(all).includes('46.9'));
+  const mine = (await (await organizerCall('all')).json()).teams[0];
+  assert.equal(mine.last.t, now - 60);
+  assert.equal((await organizerCall('all', 'DELETE')).status, 409);
 });
 
 test('the organizer page needs the password', async () => {
