@@ -626,7 +626,7 @@ def live_connect(c):
       <li>Keep the phone plugged in, and don't swipe the app closed.</li>
       <li>No signal is fine. The phone saves your route and sends it when service comes back.</li>
       <li>Turn tracking off when you reach camp each night and when you finish, then back on in the morning.</li>
-      <li>This is only for the live map. You still need to record and submit your onX track for scoring.</li>
+      <li>Live tracking and onX are both mandatory, every day. This app is only for the live map. Your onX track is for scoring, so record and submit that too.</li>
       <li>This does not call for help. In an emergency call 911 or use a satellite SOS.</li>
     </ul>
   </div>
