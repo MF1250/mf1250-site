@@ -1,7 +1,3 @@
 [build]
   command = "python3 build.py"
   publish = "_site"
-
-[functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"
