@@ -227,11 +227,8 @@ collections:
       - name: category
         label: Category
         widget: string
-      - name: four_wd
-        label: 4WD / AWD
-        widget: string
-      - name: two_wd
-        label: 2WD
+      - name: points
+        label: Points
         widget: string
       - name: how
         label: How it works
