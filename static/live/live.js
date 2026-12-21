@@ -13,47 +13,33 @@ let key='',day='',picked=null,data=null,plan=null,map=null,ready=false,fitted=''
 const markers=new Map(),places=[];
 
 /* ---------- map ---------- */
-const lerp=stops=>['interpolate',['linear'],['zoom'],...stops];
-const roads=['motorway','trunk','primary'];
-const kind=list=>['in',['get','class'],['literal',list]];
-const line=(id,list,paint,minzoom=5)=>({id,type:'line',source:'omt','source-layer':'transportation',minzoom,filter:kind(list),layout:{'line-cap':'round','line-join':'round'},paint});
-const style={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
- sources:{
-  omt:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://openfreemap.org">OpenFreeMap</a>'},
-  dem:{type:'raster-dem',encoding:'terrarium',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],maxzoom:13,tileSize:256,attribution:'Terrain: AWS Terrain Tiles'},
-  trails:{type:'geojson',data:{type:'FeatureCollection',features:[]}}},
- layers:[
-  {id:'bg',type:'background',paint:{'background-color':'#d6c9ae'}},
-  {id:'wood',type:'fill',source:'omt','source-layer':'landcover',filter:['==',['get','class'],'wood'],paint:{'fill-color':'#a3b384','fill-opacity':.55}},
-  {id:'water',type:'fill',source:'omt','source-layer':'water',paint:{'fill-color':'#6e9bb2'}},
-  {id:'hill',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':.55,'hillshade-shadow-color':'#2e251c','hillshade-highlight-color':'#f6ecd8'}},
-  {id:'state',type:'line',source:'omt','source-layer':'boundary',filter:['all',['<=',['get','admin_level'],4],['!=',['get','maritime'],1]],paint:{'line-color':'#5a4a3a','line-width':1.4,'line-dasharray':[4,2]}},
-  line('minor',['minor','service','track'],{'line-color':'#8a6a48','line-width':lerp([10,.6,14,2.4]),'line-opacity':.8},10),
-  line('mid',['secondary','tertiary'],{'line-color':'#6b533c','line-width':lerp([7,.7,10,1.8,14,5])},7),
-  line('major-case',roads,{'line-color':'#7a5a3a','line-width':lerp([5,2,10,4.6,14,12])}),
-  line('major',roads,{'line-color':'#f3dfae','line-width':lerp([5,.9,10,2.6,14,9])}),
-  {id:'trail-case',type:'line',source:'trails',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':['case',['get','on'],8,5],'line-opacity':['case',['get','dim'],.15,.85]}},
-  {id:'trail',type:'line',source:'trails',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-width':['case',['get','on'],5,3],'line-opacity':['case',['get','dim'],.25,1]}},
-  {id:'towns',type:'symbol',source:'omt','source-layer':'place',filter:kind(['city','town','village']),layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':['match',['get','class'],'city',16,'town',14,12]},paint:{'text-color':'#1a1714','text-halo-color':'#f4ead6','text-halo-width':2}}]};
+const LOOK=window.MF1250_MAP;
+const trailLayers=[
+  {id:'trail-case',type:'line',source:'trails',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':['case',['get','on'],9,6],'line-opacity':['case',['get','dim'],.15,.9]}},
+  {id:'trail',type:'line',source:'trails',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-width':['case',['get','on'],5.5,3.5],'line-opacity':['case',['get','dim'],.25,1]}}];
 
 function startMap(){
   if(map)return;
   if(!window.maplibregl||!document.createElement('canvas').getContext('webgl2')){$('liveMap').textContent='This browser cannot show the map. The team list still works.';return}
-  map=new maplibregl.Map({container:'liveMap',style,bounds:[[-115.9,44.3],[-110.6,48.3]],maxBounds:[[-120,42],[-100,51.5]],minZoom:4.5,attributionControl:{compact:true},cooperativeGestures:matchMedia('(pointer:coarse)').matches});
+  const style=LOOK.style(maplibregl);
+  style.sources.trails={type:'geojson',data:{type:'FeatureCollection',features:[]}};
+  style.layers.push(...trailLayers);
+  map=new maplibregl.Map({container:'liveMap',style,bounds:[[-116.05,44.36],[-110.6,48.3]],maxBounds:[[-118.6,43.2],[-101.5,50.2]],minZoom:5,attributionControl:{compact:true},cooperativeGestures:matchMedia('(pointer:coarse)').matches});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
   map.addControl(new maplibregl.FullscreenControl(),'top-left');
+  const key=el('details',{className:'live-legend',innerHTML:`<summary>Legend</summary>${LOOK.legend}`});
+  $('liveMap').append(key);
   /* style.load, not load: teams must still show if the background map's service is down */
   map.on('style.load',()=>{ready=true;draw()});
 }
 
+/* Same badges, names and pop-ups as the Map/Event Plan. */
 function drawPlaces(){
-  places.splice(0).forEach(m=>m.remove());
-  const number=data.days.find(d=>d.date===data.day)?.number;
-  for(const w of plan?.waypoints??[]){
-    if(number&&w.day!==number&&!(w.kind==='hideout'&&w.day===number-1))continue;
-    const n=el('div',{className:'live-place',textContent:w.code,title:w.name});
-    places.push(new maplibregl.Marker({element:n}).setLngLat(w.ll).addTo(map));
-  }
+  if(places.length||!plan)return;
+  const add=(n,ll,html,opt)=>places.push(new maplibregl.Marker({element:n,...opt}).setLngLat(ll).setPopup(new maplibregl.Popup({offset:18}).setHTML(html)).addTo(map));
+  map.getSource('wpl').setData({type:'FeatureCollection',features:plan.waypoints.map(w=>({type:'Feature',properties:{name:w.name},geometry:{type:'Point',coordinates:w.ll}}))});
+  for(const w of plan.waypoints)add(el('div',{className:'live-place',innerHTML:LOOK.badge(w,30),title:w.name}),w.ll,LOOK.popup(w));
+  add(el('div',{className:'live-hq',innerHTML:'<i><span>HQ</span></i>',title:LOOK.HQ.name}),LOOK.HQ.ll,`<b>${LOOK.HQ.name}</b><br><small>${LOOK.HQ.sub}</small>`,{anchor:'bottom-left',offset:[-4,4]});
 }
 
 function draw(){
@@ -77,7 +63,8 @@ function draw(){
   if(fitted!==data.day){
     const b=new maplibregl.LngLatBounds();
     data.teams.forEach(t=>t.trail.flat().forEach(p=>b.extend(p)));
-    if(!b.isEmpty()){fitted=data.day;map.fitBounds(b,{padding:60,maxZoom:11,duration:0})}
+    if(b.isEmpty())plan?.waypoints.concat(LOOK.HQ).forEach(w=>b.extend(w.ll));
+    if(!b.isEmpty()){fitted=data.day;map.fitBounds(b,{padding:{top:50,bottom:50,left:50,right:60},maxZoom:11,duration:0})}
   }
 }
 

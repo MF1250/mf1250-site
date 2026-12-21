@@ -553,6 +553,8 @@ def live_map(c, organizer=False):
   </div>
 </div>
 <script src="{up}planner/vendor/maplibre-gl.js" defer></script>
+<script src="{up}planner/vendor/maplibre-contour.min.js" defer></script>
+<script src="{up}live/map-style.js" defer></script>
 {f'<script src="{up}live/vendor/qrcode.js" defer></script>' if organizer else ''}
 <script src="{up}live/live.js" defer></script>'''
 
