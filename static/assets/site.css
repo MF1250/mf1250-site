@@ -438,3 +438,9 @@ footer.band{padding-block:28px 32px}
 .gcard .sg div:nth-child(even){padding-left:14px}
 .gcard .sg small{display:block;font-size:12px;color:var(--mute)}
 .gcard .sg b{font-size:17px;font-weight:700}
+
+/* topo background on every page: Mission and Swan ranges, drawn from public elevation data.
+   The -ink lines sit on the cream top of the home page. */
+body::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:url(topo-lines.svg) 50% 50%/max(1500px,100vmax) auto,url(topo-terrain.webp) 50% 50%/max(1500px,100vmax) auto}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(topo-lines-ink.svg) 50% 0/1500px auto}
+@media print{body::before,.hero::before{display:none}}
