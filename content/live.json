@@ -1,0 +1,17 @@
+{
+  "page_title": "Live Tracking · Misfire 1250",
+  "page_description": "Follow every Misfire 1250 team across Montana on one live map.",
+  "label": "Live Tracking",
+  "heading": "Where is everyone?",
+  "intro": "",
+  "before_text": "Live tracking starts on Wednesday, May 12, 2027. Until then, the map shows the Hideouts and waypoints.",
+  "note": "Positions come from a phone in each car. Much of the route has no cell service, so a team can stop moving on the map and then catch up later. Miles and waypoints here are unofficial. Scoring uses each team's onX track.",
+  "delay_minutes": 30,
+  "keep_test_drives": true,
+  "tracking_days": [
+    { "date": "2027-05-12", "label": "Day 1" },
+    { "date": "2027-05-13", "label": "Day 2" },
+    { "date": "2027-05-14", "label": "Day 3" },
+    { "date": "2027-05-15", "label": "Day 4" }
+  ]
+}

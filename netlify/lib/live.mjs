@@ -1,0 +1,97 @@
+// Live team tracking: teams, team codes, storage, and what each viewer may see.
+import { createHmac, timingSafeEqual } from 'node:crypto';
+import { getStore } from '@netlify/blobs';
+import competitors from '../../content/competitors.json' with { type: 'json' };
+import settings from '../../content/live.json' with { type: 'json' };
+import plan from '../../static/planner/event-plan.json' with { type: 'json' };
+import { clean, miles, montanaDay, passed, segments, simplify } from './track-math.mjs';
+
+export { settings };
+
+const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+export const teams = (competitors.competitors ?? []).map((t, i) => ({
+  no: i + 1, slug: slug(t.team), team: t.team, vehicle: t.vehicle,
+}));
+
+// LIVE_KEY is the organizer password, set in Netlify and never in this public repository.
+// Every team's private code is calculated from it, so there is no list of codes to leak.
+const organizerKey = () => process.env.LIVE_KEY || '';
+export const isConfigured = () => organizerKey().length >= 12;
+
+export const teamCode = (team) =>
+  createHmac('sha256', organizerKey()).update(`team:${team.slug}`).digest('hex').slice(0, 16);
+
+function sameText(a, b) {
+  const digest = (s) => createHmac('sha256', 'compare').update(String(s)).digest();
+  return timingSafeEqual(digest(a), digest(b));
+}
+
+export const teamForCode = (code) =>
+  isConfigured() && code ? teams.find((t) => sameText(teamCode(t), code)) : undefined;
+
+export const isOrganizer = (req) =>
+  isConfigured() && sameText(req.headers.get('authorization') ?? '', `Bearer ${organizerKey()}`);
+
+export const eventDays = settings.tracking_days.map((d, i) => ({ ...d, number: i + 1 }));
+export const isEventDay = (day) => eventDays.some((d) => d.date === day);
+
+/** Previews get their own storage so a test there can never touch the real event. */
+export function openStore(context) {
+  const deploy = context?.deploy?.context ?? 'dev';
+  const name = deploy === 'production' ? 'live-tracking' : `live-tracking-${deploy}`;
+  return getStore({ name, consistency: 'strong' });
+}
+
+const keyFor = (day, team) => `${day}/${team.slug}`;
+
+/**
+ * Add one point to a team's day. Phones resend after lost signal, so points can arrive late,
+ * twice, or at the same moment; the ETag check makes sure none overwrites another.
+ */
+export async function addPoint(store, team, point, { battery, now }) {
+  const key = keyFor(montanaDay(point[0]), team);
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const found = await store.getWithMetadata(key, { type: 'json', consistency: 'strong' });
+    const record = found?.data ?? { points: [] };
+    if (record.points.some((p) => p[0] === point[0])) return true;
+    record.points.push(point);
+    record.points.sort((a, b) => a[0] - b[0]);
+    record.received = now;
+    if (battery != null) record.battery = battery;
+    const { modified } = await store.setJSON(key, record, found ? { onlyIfMatch: found.etag } : { onlyIfNew: true });
+    if (modified) return true;
+    await new Promise((done) => setTimeout(done, 30 + Math.random() * 120 * (attempt + 1)));
+  }
+  return false;
+}
+
+export const readTeamDay = (store, day, team) =>
+  store.get(keyFor(day, team), { type: 'json', consistency: 'strong' });
+
+export const deleteDay = (store, day) =>
+  Promise.all(teams.map((team) => store.delete(keyFor(day, team))));
+
+/** Everything the map needs for one day. Points newer than `cutoff` are left out. */
+export async function dayView(store, day, cutoff, { organizer = false } = {}) {
+  const number = eventDays.find((d) => d.date === day)?.number;
+  const places = plan.waypoints.filter((w) => w.day === number);
+  const list = await Promise.all(teams.map(async (team) => {
+    const record = await readTeamDay(store, day, team);
+    const points = (record?.points ?? []).filter((p) => p[0] <= cutoff);
+    const segs = segments(clean(points));
+    const last = points[points.length - 1];
+    return {
+      no: team.no, team: team.team, vehicle: team.vehicle,
+      last: last ? { t: last[0], ll: [last[1], last[2]] } : null,
+      miles: Math.round(miles(segs)),
+      passed: passed(segs, places),
+      trail: segs.map((s) => simplify(s).map((p) => [p[1], p[2]])),
+      ...(organizer && { code: teamCode(team), received: record?.received ?? null, battery: record?.battery ?? null }),
+    };
+  }));
+  return { day, asOf: cutoff, teams: list };
+}
+
+export const json = (body, status = 200, headers = {}) =>
+  Response.json(body, { status, headers: { 'cache-control': 'no-store', ...headers } });
