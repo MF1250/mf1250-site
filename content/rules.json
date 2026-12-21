@@ -21,11 +21,11 @@
       "rules": [
         {
           "title": "Paved Miles",
-          "text": "Teams earn points for eligible miles traveled on paved roads during each stage. 4WD/AWD: 0.5 points per mile. 2WD: 0.60 points per mile."
+          "text": "Teams earn points for eligible miles traveled on paved roads during each stage. 0.5 points per mile."
         },
         {
           "title": "Dirt Miles",
-          "text": "Teams earn points for eligible miles traveled on dirt, gravel, or other unpaved roads during each stage. 4WD/AWD: 1 point per mile. 2WD: 1.25 points per mile."
+          "text": "Teams earn points for eligible miles traveled on dirt, gravel, or other unpaved roads during each stage. 1 point per mile."
         },
         {
           "title": "Mileage Limit",
@@ -109,7 +109,7 @@
         },
         {
           "title": "Drivetrain",
-          "text": "Two-wheel-drive, four-wheel-drive, and all-wheel-drive vehicles are eligible. Two-wheel-drive vehicles receive additional points for dirt and paved miles under the event's scoring system. Four-wheel-drive vehicles remain classified as four-wheel drive even when operated in two-wheel drive. Any drivetrain conversion must be approved by the committee."
+          "text": "The event is built for four-wheel-drive and all-wheel-drive vehicles, and routes may include rough dirt and gravel roads. Two-wheel-drive vehicles are not banned, and four-wheel or all-wheel drive is not required to enter. All vehicles score the same way regardless of drivetrain."
         },
         {
           "title": "Appearance",

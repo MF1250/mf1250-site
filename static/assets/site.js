@@ -43,11 +43,11 @@ const vmapRO=new ResizeObserver(draw);vmapRO.observe(svg);
 }
 if($('paved')){
 /* calculator */
-const st={two:false,wp:new Set([100,200]),done:true};
+const st={wp:new Set([100,200]),done:true};
 const cols=['#8a8076','#003478','#a3896a','#e9e1d3'];
 const calc=()=>{const p=+$('paved').value,d=+$('dirt').value;$('pavedO').textContent=p+' mi';$('dirtO').textContent=d+' mi';
   const dc=Math.min(d,300),pc=Math.min(p,300-dc);
-  const pr=st.two?.6:.5,dr=st.two?1.25:1;
+  const pr=.5,dr=1;
   const parts=[['Paved miles',pc*pr],['Dirt miles',dc*dr],['Waypoints',[...st.wp].reduce((a,b)=>a+b,0)],['Stage completion',st.done?500:0]];
   const tot=parts.reduce((a,b)=>a+b[1],0);
   $('total').textContent=Math.round(tot).toLocaleString();$('four').textContent=Math.round(tot*4).toLocaleString();
@@ -55,8 +55,6 @@ const calc=()=>{const p=+$('paved').value,d=+$('dirt').value;$('pavedO').textCon
   $('bar').innerHTML=parts.map((x,i)=>`<i style="width:${tot?x[1]/tot*100:0}%;background:${cols[i]}"></i>`).join('');
   $('rows').innerHTML=parts.map((x,i)=>`<div><i style="background:${cols[i]}"></i><span>${x[0]}</span><b>${Math.round(x[1]).toLocaleString()}</b></div>`).join('')};
 ['paved','dirt'].forEach(id=>$(id).addEventListener('input',calc));
-$('d4').onclick=()=>{st.two=false;$('d4').setAttribute('aria-pressed',true);$('d2').setAttribute('aria-pressed',false);calc()};
-$('d2').onclick=()=>{st.two=true;$('d2').setAttribute('aria-pressed',true);$('d4').setAttribute('aria-pressed',false);calc()};
 $('wps').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=+b.dataset.v,on=!st.wp.has(v);on?st.wp.add(v):st.wp.delete(v);b.setAttribute('aria-pressed',on);calc()});
 $('done').onclick=()=>{st.done=!st.done;$('done').setAttribute('aria-pressed',st.done);calc()};
 calc();

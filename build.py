@@ -210,7 +210,7 @@ def scoring_detail(c):
 
 def scoring(c):
     rows = ''.join(
-        f'\n        <tr><td>{e(r["category"])}</td><td class="r">{e(r["four_wd"])}</td><td class="r">{e(r["two_wd"])}</td><td>{e(r["how"])}</td></tr>'
+        f'\n        <tr><td>{e(r["category"])}</td><td class="r">{e(r["points"])}</td><td>{e(r["how"])}</td></tr>'
         for r in c['table'])
     # The calculator's numbers are set in static/assets/site.js, not here.
     return f'''<main>
@@ -221,8 +221,6 @@ def scoring(c):
     <p class="mute" style="margin-top:20px">{e(c['intro'])}</p>
     <div class="calc">
       <div class="ctl">
-        <div><span class="lbl">Drivetrain</span>
-          <div class="seg" role="group" aria-label="Drivetrain"><button id="d4" aria-pressed="true">4WD / AWD</button><button id="d2" aria-pressed="false">2WD</button></div></div>
         <div class="rng"><label for="paved">Paved miles <output id="pavedO"></output></label><input type="range" id="paved" min="0" max="300" step="5" value="90"></div>
         <div class="rng"><label for="dirt">Dirt and gravel miles <output id="dirtO"></output></label><input type="range" id="dirt" min="0" max="300" step="5" value="160"></div>
         <div><span class="lbl">Optional waypoints reached</span>
@@ -242,7 +240,7 @@ def scoring(c):
 
     <div class="scroll">
     <table class="tbl">
-      <thead><tr><th>Category</th><th class="r">4WD / AWD</th><th class="r">2WD</th><th>How it works</th></tr></thead>
+      <thead><tr><th>Category</th><th class="r">Points</th><th>How it works</th></tr></thead>
       <tbody>{rows}
       </tbody>
     </table>
@@ -428,13 +426,13 @@ def entry(c):
         <div class="row2">{field('odometer', 'Current odometer mileage', 'number', extra=' min="0" step="1" inputmode="numeric"')}</div>
         <div class="lbl-group"><span class="lbl">Drivetrain</span>
           <div class="seg3" role="radiogroup" aria-label="Drivetrain">
-            <label><input type="radio" name="drivetrain" value="2WD" required><span>2WD</span></label>
-            <label><input type="radio" name="drivetrain" value="4WD"><span>4WD</span></label>
+            <label><input type="radio" name="drivetrain" value="4WD" required><span>4WD</span></label>
             <label><input type="radio" name="drivetrain" value="AWD"><span>AWD</span></label>
+            <label><input type="radio" name="drivetrain" value="2WD"><span>2WD</span></label>
           </div></div>
         <div class="row2">{field('purchase_price', 'Purchase price or proposed value ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}{field('parts_cost', 'Counted parts, modifications and paid labor ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}</div>
         <div class="total"><label>Total counted build cost ($1,250 max)<input type="text" name="total_cost" id="totalCost" readonly tabindex="-1" value="$0"></label><p class="warn" id="overBudget" hidden>That's over the $1,250 limit.</p></div>
-        <label>Requested safety-repair exemptions or drivetrain approvals (if any)<textarea name="exemptions" rows="3"></textarea></label>
+        <label>Requested safety-repair exemptions (if any)<textarea name="exemptions" rows="3"></textarea></label>
       </fieldset>
 
       <fieldset><legend><span>4</span>Photo and proof of purchase</legend>

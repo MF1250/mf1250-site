@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MI=1609.344, FT=3.28084;
 const fmt=(n,d=1)=>n==null||isNaN(n)?'–':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-const RATES={'4WD':{p:.5,d:1},'2WD':{p:.6,d:1.25}};
+const RATES={p:.5,d:1};
 const CAP=300, EVENT_DAYS=[512,513,514,515,516];
 const STAGE_COL=['#c0532b','#2a7f62','#6a4fb3','#b8860b'];
 const DEF_CAMPS={start:{name:'MF1250 Headquarters',tag:'HQ',sub:'Start and finish, Bozeman area (rules start point)',ll:[-111.1868,45.72657]}};
