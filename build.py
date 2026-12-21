@@ -177,7 +177,7 @@ def about(c):
 
 def route(c):
     return f'''<main>
-<section class="band" id="route" style="background:var(--night2)">
+<section class="band" id="route">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
     <h2>{e(c['heading'])}</h2>
