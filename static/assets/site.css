@@ -5,10 +5,10 @@
    COLOUR basalt night #12110f, poster cream #e9e1d3, Ford Blue #003478, dust #a3896a
    TYPE Archivo expanded (wide, light for display, heavy italic for numbers echoing the logo) throughout
    LAYOUT laptop: full-bleed hero, title in the sky; then alternating night and cream bands, map sticky beside stage list; phone: stacked */
-:root{color-scheme:dark;--night:#12110f;--night2:#1b1916;--cream:#e9e1d3;--paper:#f3eee5;--clay:#003478;--clay2:#3b7be0;--dust:#a3896a;--ink:#1a1714;--mute:#b7ad9d;--line:rgba(233,225,211,.16)}
+:root{color-scheme:dark;--night:#12110f;--night2:#1b1916;--cream:#e9e1d3;--paper:#f3eee5;--clay:#003478;--clay2:#3b7be0;--dust:#c9ab84;--ink:#1a1714;--mute:#d8cfc0;--line:rgba(233,225,211,.16)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--night);color:var(--cream);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--night);color:var(--cream);font:450 17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-weight:300;font-variation-settings:"wdth" 118;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
@@ -439,8 +439,8 @@ footer.band{padding-block:28px 32px}
 .gcard .sg small{display:block;font-size:12px;color:var(--mute)}
 .gcard .sg b{font-size:17px;font-weight:700}
 
-/* topo background on every page: Mission and Swan ranges, drawn from public elevation data.
+/* topo background on every page: the Bridger Range, drawn from public elevation data.
    The -ink lines sit on the cream top of the home page. */
-body::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:url(topo-lines.svg) 50% 50%/max(1500px,100vmax) auto,url(topo-terrain.webp) 50% 50%/max(1500px,100vmax) auto}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(topo-lines-ink.svg) 50% 0/1500px auto}
+body::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:url(bridger-lines.svg) 50% 50%/max(1500px,100vmax) auto,url(bridger-terrain.webp) 50% 50%/max(1500px,100vmax) auto}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(bridger-lines-ink.svg) 50% 0/1500px auto}
 @media print{body::before,.hero::before{display:none}}
