@@ -608,7 +608,7 @@ collections:
       widget: text
     - name: facts
       label: Prize rules
-      hint: The slider multiplies by $200 per team; ask Claude to change that number.
+      hint: The slider multiplies by $200 per team and splits it 60/25/15; ask Claude to change those numbers.
       widget: list
       summary: '{{fields.lead}}'
       fields:
