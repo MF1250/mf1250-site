@@ -1,0 +1,41 @@
+{
+  "page_title": "Glovebox Guide · Misfire 1250",
+  "page_description": "The one page to keep in the car: what to do in an emergency, GPS for every Hideout and waypoint, the daily routine and the points. Works with no signal.",
+  "label": "Glovebox Guide",
+  "heading": "The page for when there's no signal.",
+  "intro": "Open it once at home and it stays on your phone, even with no service. Print it too, and keep it in the glovebox.",
+  "emergency_heading": "If someone is hurt or in danger",
+  "emergency": [
+    "Call **911**, or set off a satellite SOS.",
+    "Say **where you are** (read out your GPS), **what happened** and **how many people** are involved.",
+    "Then tell the organizers when you can.",
+    "Don't assume help is coming until someone confirms it."
+  ],
+  "breakdown_heading": "If the car quits",
+  "breakdown": [
+    "Get it somewhere legal, clear of the road, where it isn't a hazard.",
+    "Tell the organizers where it is, what shape it's in and what your plan is.",
+    "Fix it and rejoin. Highways are fine. That day's completion points don't come back, but you keep scoring.",
+    "If you're done, tell the organizers before you leave. Sunday is for recovery."
+  ],
+  "contacts_heading": "Write these in",
+  "contacts_text": "The organizers hand these out before the event.",
+  "contacts": [
+    "Organizer phone 1",
+    "Organizer phone 2",
+    "Radio type and channel",
+    "Daily check-in deadline",
+    "Our emergency contact"
+  ],
+  "routine_heading": "Every day, in order",
+  "routine": [
+    "Send someone to the driver briefing.",
+    "Check in with the organizers.",
+    "Start your onX Offroad track before you roll.",
+    "Get a photo that clearly shows your car at every waypoint you reach.",
+    "Check in at the end of the stage.",
+    "Submit your track and photos before the deadline."
+  ],
+  "points_heading": "Hideouts and waypoints",
+  "points_text": "Coordinates come from the Map/Event Plan. Check road status and closures yourself before you go."
+}

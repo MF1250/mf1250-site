@@ -6,5 +6,27 @@
   "fb_title": "Join the Misfire 1250 Facebook group",
   "fb_text": "Quick updates as they happen, and the place to ask the hosts any questions.",
   "fb_button": "Join the group",
-  "fb_link": "https://www.facebook.com/share/g/1GAjreTruw/?mibextid=wwXIfr"
+  "fb_link": "https://www.facebook.com/share/g/1GAjreTruw/?mibextid=wwXIfr",
+  "posts": [
+    {
+      "date": "2026-12-22",
+      "title": "The pot now pays three teams",
+      "text": "First place takes 60% of the prize pot, second takes 25% and third takes 15%. Teams that tie combine the shares for the places they cover and split them equally. [Read the prize rules](../rules/#prize)."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Every car scores the same",
+      "text": "The bonus for two-wheel drive is gone. Every car earns the same points per mile, whatever its drivetrain. The event is built for 4WD and AWD, but 2WD is still welcome. [Plan your points](../scoring/)."
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Starrassic Racing is in",
+      "text": "Korbin, Jessica and Bubba are bringing a 2000 Jeep Cherokee. [Meet the field](../competitors/)."
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Registration is open",
+      "text": "One form per team. You don't pay anything until February or March 2027. [Enter a team](../enter/)."
+    }
+  ]
 }

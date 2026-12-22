@@ -15,4 +15,10 @@ Netlify builds and publishes this repository every time something changes on the
 - `static/admin/` is the site editor and its settings (`config.yml`).
 - `build.py` turns the content into pages. Netlify runs it (see `netlify.toml`).
 
+- `tools/` holds the script that drew the terrain map from public elevation data. Netlify doesn't use it.
+
+## Offline copy
+
+`static/sw.js` keeps the main pages on a visitor's phone so they open with no signal. The newest version always wins when there is service. To turn it off, follow the note at the top of that file; deleting the file is not enough.
+
 If a change breaks the build, Netlify keeps the last good version live, and the failed deploy shows in Netlify under Deploys.

@@ -1,65 +1,113 @@
 {
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* nav + hero motion */
 const nav=$('nav'),hi=$('heroImg'),hc=$('heroCopy'),SUB=document.body.classList.contains('sub');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let tick=false;
 const onScroll=()=>{tick=false;const y=scrollY,h=innerHeight;
-  nav.classList.toggle('solid',SUB||y>h*.55||innerWidth<=700&&y>40);if(!hi)return;
-  if(!reduce&&innerWidth>700&&y<h*1.2){const t=Math.min(y/h,1);hi.style.transform=`scale(${1+t*.12}) translateY(${t*6}%)`;hc.style.transform=`translateY(${-t*60}px)`;hc.style.opacity=1-t*1.3}};
+  nav.classList.toggle('solid',SUB||y>h*.55||innerWidth<=700&&y>40);if(!hi||reduce||innerWidth<=700||y>h*1.3)return;
+  const t=Math.min(y/h,1);hi.style.transform=`translateY(${t*5}%)`;hc.style.transform=`translateY(${t*70}px)`;hc.style.opacity=Math.max(0,1-t*1.5)};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 onScroll();
-/* on phones the page buttons scroll sideways: bring the current page's button into view */
-{const pg=$('pages'),c=pg&&pg.querySelector('[aria-current]');if(c&&pg.scrollWidth>pg.clientWidth){const l=c.parentElement.offsetLeft-16;pg.scrollLeft=Math.max(0,l)}}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('mf1250-'+k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem('mf1250-'+k,JSON.stringify(v))}catch(_){}},del(k){try{localStorage.removeItem('mf1250-'+k)}catch(_){}}};
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 
-if($('vmap')){
-/* route sketch: Montana outline + a heavily smoothed outline of the four days (deliberately loose) */
-const MT=[[-111.04427,45.00135],[-111.05621,44.9359],[-111.05563,44.93358],[-111.05689,44.86666],[-111.05549,44.66626],[-111.05521,44.62493],[-111.04897,44.47407],[-111.10657,44.48633],[-111.12265,44.49366],[-111.13138,44.49992],[-111.13945,44.51711],[-111.21924,44.62262],[-111.32367,44.72447],[-111.37768,44.75174],[-111.39481,44.75135],[-111.48154,44.70919],[-111.48901,44.70555],[-111.51659,44.64371],[-111.52576,44.60488],[-111.60125,44.55421],[-111.6175,44.55304],[-111.63151,44.55202],[-111.70422,44.56021],[-111.73719,44.54306],[-111.80653,44.51546],[-111.84329,44.52822],[-111.84929,44.53984],[-111.8705,44.56403],[-111.94794,44.55678],[-112.07847,44.53355],[-112.18712,44.53445],[-112.2217,44.54352],[-112.22948,44.54949],[-112.23586,44.55519],[-112.24666,44.56101],[-112.2583,44.56433],[-112.27408,44.56433],[-112.29901,44.55935],[-112.33972,44.53858],[-112.3472,44.5203],[-112.3566,44.49313],[-112.35893,44.48628],[-112.37129,44.47211],[-112.38708,44.46048],[-112.41035,44.46297],[-112.47321,44.48003],[-112.54422,44.48376],[-112.68816,44.49885],[-112.71911,44.50434],[-112.78129,44.48489],[-112.81209,44.45137],[-112.82205,44.43411],[-112.82205,44.42083],[-112.82337,44.40622],[-112.8247,44.39361],[-112.82925,44.38543],[-112.83134,44.38166],[-112.84927,44.37104],[-112.87582,44.37436],[-112.9703,44.42693],[-113.00354,44.45081],[-113.02715,44.49591],[-113.05677,44.61866],[-113.05353,44.62119],[-113.04935,44.62938],[-113.0515,44.63695],[-113.10108,44.71883],[-113.13462,44.76315],[-113.15821,44.78085],[-113.20788,44.80804],[-113.24717,44.82295],[-113.27838,44.81271],[-113.32949,44.78865],[-113.3417,44.78485],[-113.35363,44.7914],[-113.45507,44.86542],[-113.47584,44.89465],[-113.49874,44.94231],[-113.49445,44.9486],[-113.48084,44.95031],[-113.47271,44.94812],[-113.4472,44.97192],[-113.44591,44.97992],[-113.44575,45.01835],[-113.44935,45.04574],[-113.46396,45.06319],[-113.47377,45.0617],[-113.48528,45.06352],[-113.57645,45.13031],[-113.57636,45.13377],[-113.56618,45.14312],[-113.56598,45.14934],[-113.59951,45.19111],[-113.65006,45.23471],[-113.67441,45.24941],[-113.73873,45.32974],[-113.76092,45.4065],[-113.77416,45.46537],[-113.76576,45.48323],[-113.77291,45.51232],[-113.78627,45.52139],[-113.81012,45.53092],[-113.81346,45.55],[-113.80201,45.5791],[-113.80487,45.58911],[-113.81393,45.60056],[-113.8354,45.61296],[-113.89668,45.64145],[-113.93422,45.68223],[-113.9426,45.68636],[-113.97156,45.70064],[-113.98776,45.70525],[-114.01563,45.69613],[-114.01932,45.69294],[-114.02253,45.67962],[-114.03493,45.64797],[-114.13525,45.55747],[-114.18785,45.54215],[-114.24783,45.54549],[-114.30961,45.46943],[-114.35082,45.46854],[-114.36662,45.49162],[-114.46054,45.56128],[-114.47376,45.56328],[-114.5142,45.56473],[-114.55129,45.55901],[-114.56086,45.56457],[-114.56177,45.56511],[-114.56365,45.63741],[-114.56105,45.63991],[-114.55083,45.6426],[-114.54557,45.64293],[-114.54182,45.64131],[-114.51541,45.65284],[-114.50092,45.66672],[-114.49542,45.70332],[-114.49755,45.71068],[-114.50487,45.72218],[-114.52867,45.73164],[-114.54776,45.74331],[-114.56617,45.77386],[-114.5146,45.84078],[-114.5093,45.84553],[-114.49881,45.85068],[-114.44868,45.85889],[-114.39376,45.89402],[-114.40155,45.96319],[-114.41201,45.97806],[-114.42964,45.98664],[-114.46538,45.99608],[-114.48338,46.00805],[-114.49058,46.02287],[-114.4912,46.03406],[-114.4912,46.044],[-114.47628,46.06203],[-114.46758,46.08191],[-114.4682,46.09994],[-114.47628,46.11299],[-114.48312,46.12915],[-114.47264,46.1622],[-114.42688,46.28967],[-114.378,46.43537],[-114.3853,46.46716],[-114.34653,46.53579],[-114.33109,46.60765],[-114.33109,46.63025],[-114.33794,46.6412],[-114.34134,46.6428],[-114.34958,46.64668],[-114.37013,46.65422],[-114.42218,46.65216],[-114.44683,46.64531],[-114.46121,46.63915],[-114.48194,46.63199],[-114.59226,46.63286],[-114.59471,46.63356],[-114.61442,46.63919],[-114.63587,46.65951],[-114.64271,46.67314],[-114.64175,46.67929],[-114.64132,46.6864],[-114.64269,46.69462],[-114.64475,46.70215],[-114.6557,46.71174],[-114.66735,46.71928],[-114.67551,46.71952],[-114.69063,46.71996],[-114.71765,46.71399],[-114.73925,46.71517],[-114.76718,46.73883],[-114.82592,46.78195],[-114.85328,46.79979],[-114.88815,46.80857],[-114.92046,46.8277],[-114.92784,46.83599],[-114.93871,46.86902],[-114.93601,46.89976],[-114.97579,46.93286],[-115.07299,47.01376],[-115.09918,47.04813],[-115.19322,47.13303],[-115.20055,47.13915],[-115.26672,47.1811],[-115.29211,47.20986],[-115.29479,47.22091],[-115.32018,47.25572],[-115.3392,47.26162],[-115.42164,47.27174],[-115.47925,47.28209],[-115.52369,47.29892],[-115.55131,47.33386],[-115.56144,47.35189],[-115.57684,47.36682],[-115.66134,47.40266],[-115.69057,47.41506],[-115.72108,47.42235],[-115.72986,47.44729],[-115.72593,47.46693],[-115.71218,47.48855],[-115.72986,47.51802],[-115.73968,47.53766],[-115.73575,47.55535],[-115.72121,47.57632],[-115.71807,47.59267],[-115.70628,47.63786],[-115.72377,47.69667],[-115.72912,47.7031],[-115.91929,47.85741],[-116.00725,47.94497],[-116.04842,47.97682],[-116.04842,47.97713],[-116.04932,48.06664],[-116.04937,48.07213],[-116.0494,48.0754],[-116.04941,48.07722],[-116.04935,48.21546],[-116.04923,48.50206],[-116.04902,48.95795],[-116.04903,48.95835],[-116.04919,49.00091],[-115.25113,48.99956],[-114.72813,49.00062],[-114.67822,49.00073],[-114.6744,49.00068],[-114.43883,49.00108],[-114.06815,48.99936],[-113.69298,48.99763],[-113.11636,48.99846],[-113.11016,48.99855],[-113.10689,48.9985],[-113.10321,48.99853],[-113.09815,48.99849],[-113.09544,48.99853],[-113.09206,48.99854],[-113.08786,48.99856],[-113.08558,48.99858],[-113.01104,48.99864],[-113.0099,48.99862],[-112.19359,48.99823],[-111.85409,48.99807],[-111.85409,48.99804],[-111.76168,48.99761],[-111.76161,48.99765],[-111.2707,48.99789],[-110.88746,48.99809],[-110.88671,48.99812],[-110.74321,48.99836],[-110.21613,48.99924],[-110.21552,48.9992],[-110.17159,48.99926],[-109.99562,48.99964],[-109.48969,49.00027],[-109.38476,49.0004],[-109.38407,49.00037],[-109.06057,48.99967],[-109.06029,48.99962],[-109.00071,48.99923],[-108.99472,48.99924],[-108.54319,48.99938],[-108.48806,48.99937],[-108.2365,48.99941],[-107.17987,48.99956],[-106.6256,48.99964],[-106.61754,48.99958],[-106.5182,48.99956],[-106.50059,48.99976],[-106.37462,48.99962],[-106.36815,48.9995],[-106.27427,48.99931],[-106.24621,48.99926],[-106.24315,48.99937],[-106.23399,48.99942],[-106.11211,48.99928],[-106.05054,48.99921],[-105.9662,48.99945],[-105.83418,48.99971],[-105.77581,48.99964],[-105.65027,48.99944],[-105.61258,48.9997],[-105.60754,48.99962],[-105.57862,48.99967],[-105.52264,48.99959],[-105.41197,48.99958],[-105.40791,48.99948],[-105.39138,48.99947],[-105.38749,48.99938],[-105.35589,48.99936],[-105.27752,48.99946],[-105.26519,48.9995],[-105.05751,48.99945],[-104.64739,48.99934],[-104.54364,48.99954],[-104.04874,48.99988],[-104.04848,48.98701],[-104.04862,48.96674],[-104.04855,48.96377],[-104.0488,48.959],[-104.04863,48.95712],[-104.0487,48.95182],[-104.04887,48.94963],[-104.04877,48.9433],[-104.0487,48.94033],[-104.04881,48.93364],[-104.04874,48.91211],[-104.04875,48.90686],[-104.04864,48.90261],[-104.04872,48.87992],[-104.04889,48.87574],[-104.04888,48.87401],[-104.04882,48.86754],[-104.04865,48.86573],[-104.0489,48.84739],[-104.04857,48.79705],[-104.04854,48.78855],[-104.04855,48.75136],[-104.04834,48.74713],[-104.04788,48.66419],[-104.04785,48.66316],[-104.04786,48.65886],[-104.04787,48.65745],[-104.04789,48.64991],[-104.04782,48.64863],[-104.04758,48.63398],[-104.04758,48.63398],[-104.04762,48.62702],[-104.04759,48.62564],[-104.04793,48.62019],[-104.04821,48.59905],[-104.04797,48.59161],[-104.04781,48.56277],[-104.04778,48.53974],[-104.04765,48.53149],[-104.04788,48.5308],[-104.04751,48.52591],[-104.04767,48.51785],[-104.04756,48.49414],[-104.04739,48.46709],[-104.04726,48.45294],[-104.04729,48.45253],[-104.04719,48.44725],[-104.04709,48.4459],[-104.04696,48.42106],[-104.04713,48.41106],[-104.04697,48.39068],[-104.04691,48.38943],[-104.04691,48.38943],[-104.04665,48.37477],[-104.04637,48.37415],[-104.04633,48.34229],[-104.04604,48.25676],[-104.04586,48.2551],[-104.04564,48.24618],[-104.04573,48.24459],[-104.04569,48.24142],[-104.04556,48.19391],[-104.04542,48.19247],[-104.0455,48.17625],[-104.0454,48.16439],[-104.04412,47.99611],[-104.04416,47.99284],[-104.04393,47.97151],[-104.0435,47.95449],[-104.04333,47.94955],[-104.04223,47.89103],[-104.04166,47.86228],[-104.04187,47.8417],[-104.04257,47.80824],[-104.04243,47.80536],[-104.04238,47.80326],[-104.0432,47.74729],[-104.04324,47.74711],[-104.04462,47.45938],[-104.0448,47.43845],[-104.04507,47.39746],[-104.04533,47.34345],[-104.04531,47.33196],[-104.04531,47.33013],[-104.04512,47.27697],[-104.04515,47.27393],[-104.04509,47.27141],[-104.04506,47.26687],[-104.04509,47.26595],[-104.04516,47.26387],[-104.04508,47.09281],[-104.04502,47.0812],[-104.04535,47.07857],[-104.04526,47.0639],[-104.04523,47.0575],[-104.0452,47.05364],[-104.04505,47.04086],[-104.04508,47.03759],[-104.04557,46.94123],[-104.04554,46.93401],[-104.04554,46.93389],[-104.0454,46.72542],[-104.0454,46.72218],[-104.04537,46.72133],[-104.04557,46.71388],[-104.04547,46.70874],[-104.04527,46.64145],[-104.04527,46.64144],[-104.04533,46.54093],[-104.04546,46.3419],[-104.04547,46.32455],[-104.04563,46.28019],[-104.04667,46.0],[-104.04544,45.94531],[-104.04403,45.88197],[-104.04403,45.88197],[-104.04401,45.87197],[-104.04381,45.86839],[-104.04194,45.55792],[-104.04165,45.55069],[-104.04172,45.53912],[-104.04115,45.50337],[-104.04127,45.49999],[-104.04176,45.49079],[-104.04041,45.39347],[-104.04011,45.37421],[-104.04027,45.34536],[-104.04036,45.33595],[-104.04027,45.21289],[-104.04013,44.99999],[-104.0577,44.99743],[-104.47012,44.99845],[-104.47042,44.99845],[-104.66388,44.99887],[-104.66517,44.99862],[-104.75986,44.99907],[-104.76506,44.99918],[-105.01824,45.00044],[-105.01928,45.00033],[-105.02527,45.00029],[-105.0384,45.00035],[-105.07661,45.00035],[-105.84807,45.0004],[-105.91899,44.99777],[-105.92818,44.99365],[-106.02481,44.99369],[-106.26359,44.99379],[-106.88877,44.99589],[-106.89288,44.99595],[-107.08062,44.99679],[-107.13418,45.00011],[-107.60782,45.00093],[-107.60885,45.00086],[-107.9115,45.00095],[-108.12567,45.00101],[-108.24935,44.99946],[-108.56592,45.00058],[-108.57848,45.00048],[-108.62131,45.00041],[-109.06226,44.99962],[-109.08301,44.99961],[-109.10344,45.0059],[-109.26343,45.00534],[-109.26929,45.00528],[-109.79869,45.00219],[-110.02554,45.0036],[-110.02635,45.00366],[-110.1101,45.00391],[-110.22134,44.99618],[-110.54717,44.99246],[-110.55243,44.99224],[-110.70527,44.99232],[-110.75077,44.99795],[-110.87577,45.0021],[-111.04427,45.00135]];
-const DAYS=[[[-111.187,45.727],[-111.21,45.72],[-111.264,45.704],[-111.349,45.678],[-111.464,45.644],[-111.567,45.602],[-111.643,45.553],[-111.692,45.498],[-111.715,45.437],[-111.744,45.386],[-111.79,45.349],[-111.854,45.329],[-111.935,45.323],[-112.011,45.31],[-112.077,45.28],[-112.131,45.235],[-112.175,45.175],[-112.219,45.129],[-112.269,45.11],[-112.324,45.117],[-112.385,45.15],[-112.445,45.18],[-112.501,45.198],[-112.554,45.205],[-112.604,45.199],[-112.652,45.184],[-112.697,45.158],[-112.741,45.123],[-112.782,45.078],[-112.803,45.023],[-112.798,44.957],[-112.766,44.879],[-112.707,44.791],[-112.663,44.71],[-112.646,44.643],[-112.656,44.589],[-112.694,44.548],[-112.722,44.525],[-112.728,44.521],[-112.711,44.535],[-112.671,44.567],[-112.647,44.615],[-112.65,44.675],[-112.681,44.75],[-112.739,44.837],[-112.785,44.92],[-112.804,44.991],[-112.797,45.051],[-112.763,45.099],[-112.745,45.136],[-112.756,45.16],[-112.797,45.172],[-112.868,45.171],[-112.942,45.179],[-113.011,45.2],[-113.076,45.236],[-113.135,45.285],[-113.183,45.329],[-113.215,45.359],[-113.234,45.376],[-113.237,45.379]],[[-113.237,45.383],[-113.245,45.381],[-113.264,45.378],[-113.293,45.374],[-113.333,45.367],[-113.37,45.374],[-113.399,45.399],[-113.42,45.442],[-113.433,45.503],[-113.464,45.559],[-113.523,45.603],[-113.609,45.635],[-113.722,45.654],[-113.831,45.682],[-113.926,45.728],[-114.005,45.791],[-114.07,45.871],[-114.119,45.948],[-114.152,46.016],[-114.167,46.074],[-114.166,46.124],[-114.131,46.163],[-114.059,46.192],[-113.948,46.21],[-113.799,46.217],[-113.682,46.233],[-113.621,46.263],[-113.616,46.309],[-113.666,46.369],[-113.71,46.439],[-113.725,46.517],[-113.712,46.603],[-113.67,46.697],[-113.641,46.782],[-113.638,46.853],[-113.661,46.91],[-113.71,46.952],[-113.747,46.98],[-113.759,46.993],[-113.746,46.993],[-113.708,46.979],[-113.672,46.964],[-113.647,46.954],[-113.633,46.948],[-113.63,46.947]],[[-113.628,46.95],[-113.632,46.942],[-113.641,46.923],[-113.655,46.893],[-113.674,46.853],[-113.716,46.829],[-113.784,46.832],[-113.881,46.859],[-114.004,46.913],[-114.133,46.962],[-114.26,46.995],[-114.386,47.013],[-114.509,47.015],[-114.627,47.027],[-114.738,47.058],[-114.841,47.106],[-114.937,47.173],[-115.036,47.234],[-115.139,47.281],[-115.248,47.314],[-115.363,47.334],[-115.455,47.355],[-115.516,47.384],[-115.545,47.421],[-115.542,47.465],[-115.511,47.51],[-115.452,47.555],[-115.364,47.6],[-115.248,47.644],[-115.146,47.695],[-115.072,47.753],[-115.027,47.819],[-115.009,47.892],[-114.972,47.962],[-114.899,48.024],[-114.79,48.077],[-114.644,48.122],[-114.5,48.15],[-114.37,48.158],[-114.253,48.147],[-114.149,48.115],[-114.056,48.065],[-113.97,47.998],[-113.893,47.913],[-113.824,47.809],[-113.769,47.722],[-113.732,47.661],[-113.711,47.627],[-113.707,47.621]],[[-113.708,47.624],[-113.692,47.595],[-113.656,47.527],[-113.598,47.42],[-113.519,47.274],[-113.427,47.144],[-113.324,47.048],[-113.211,46.986],[-113.087,46.958],[-112.96,46.945],[-112.833,46.942],[-112.706,46.948],[-112.579,46.964],[-112.476,46.971],[-112.405,46.963],[-112.367,46.94],[-112.361,46.903],[-112.347,46.859],[-112.31,46.813],[-112.25,46.763],[-112.168,46.71],[-112.074,46.674],[-111.971,46.66],[-111.861,46.67],[-111.742,46.702],[-111.651,46.727],[-111.6,46.735],[-111.588,46.726],[-111.615,46.7],[-111.671,46.672],[-111.751,46.647],[-111.855,46.624],[-111.983,46.606],[-112.096,46.584],[-112.18,46.558],[-112.235,46.528],[-112.262,46.493],[-112.268,46.472],[-112.255,46.471],[-112.223,46.49],[-112.173,46.529],[-112.112,46.562],[-112.042,46.579],[-111.964,46.58],[-111.876,46.565],[-111.791,46.533],[-111.71,46.484],[-111.635,46.418],[-111.564,46.335],[-111.515,46.252],[-111.493,46.173],[-111.498,46.101],[-111.53,46.033],[-111.542,45.97],[-111.519,45.912],[-111.46,45.859],[-111.366,45.81],[-111.283,45.771],[-111.225,45.744],[-111.193,45.73],[-111.187,45.727]]];
-const towns=[['Missoula',46.872,-113.994],['Butte',46.003,-112.534],['Helena',46.589,-112.039],['Dillon',45.216,-112.638],['Kalispell',48.196,-114.313],['Bozeman',45.677,-111.043]];
-const svg=$('vmap');let drawn=false;
-const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
-  const phone=W<560,x0=-116.3,x1=phone?-110.4:-109.6,y0=44.25,y1=49.1,k=Math.cos(46.6*Math.PI/180),pad=phone?14:30;
-  const sc=Math.min((W-pad*2)/((x1-x0)*k),(H-pad*2)/(y1-y0)),ox=(W-(x1-x0)*k*sc)/2,oy=(H-(y1-y0)*sc)/2;
-  const P=([lon,lat])=>[(ox+(lon-x0)*k*sc).toFixed(1),(oy+(y1-lat)*sc).toFixed(1)];
-  const fs=phone?12:14;
-  const line=pts=>'M'+pts.map(p=>P(p).join(' ')).join('L');
-  let g=`<defs><linearGradient id="fade" x1="0" x2="1"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#141210" stop-opacity="1"/></linearGradient>
-  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="7" stroke="#26221d" stroke-width="2"/></pattern></defs>`;
-  g+=`<path d="${line(MT)}Z" fill="url(#hatch)" stroke="#6a5e50" stroke-width="1.3"/>`;
-  g+=`<rect x="0" y="0" width="${W}" height="${H}" fill="url(#fade)"/>`;
-  const [mx,my]=P([-111.2,48.55]);g+=`<text x="${mx}" y="${my}" fill="#776c5f" font-size="${fs+2}" letter-spacing="2">MONTANA</text>`;
-  const [ix,iy]=P([-115.9,44.7]);g+=`<text x="${ix}" y="${iy}" fill="#5f564b" font-size="${fs}">Idaho</text>`;
-  towns.forEach(([n,la,lo])=>{if(phone&&n==='Dillon')return;const [x,y]=P([lo,la]),cs=phone?15:22,left=phone&&n==='Bozeman';g+=`<circle cx="${x}" cy="${y}" r="${phone?3:4}" fill="#d9cfbf"/><text x="${left?+x-14:+x+(phone?7:10)}" y="${left?+y+28:+y+cs*.36}" text-anchor="${left?'middle':'start'}" fill="#e9e1d3" font-size="${cs}" font-weight="600" style="stroke-width:6px">${n}</text>`});
-  const all=DAYS.flat();
-  g+=`<path d="${line(all)}" fill="none" stroke="rgba(59,123,224,.22)" stroke-width="${phone?16:22}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  g+=`<path id="vline" d="${line(all)}" fill="none" stroke="var(--clay2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${drawn||reduce?0:1}"/>`;
-  const [hx,hy]=P(DAYS[0][0]);g+=`<circle cx="${hx}" cy="${hy}" r="8" fill="var(--clay2)" stroke="var(--cream)" stroke-width="2.5"/><text x="${+hx-12}" y="${+hy+(phone?46:26)}" fill="var(--cream)" font-size="${fs+1}" font-weight="600" text-anchor="middle">Start / finish</text>`;
-  svg.innerHTML=g;
-  const v=$('vline');if(!drawn&&!reduce){v.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:2200,easing:'cubic-bezier(.35,.5,.2,1)',fill:'forwards'})}drawn=true};
-const vmapRO=new ResizeObserver(draw);vmapRO.observe(svg);
-}
-if($('paved')){
-/* calculator */
-const st={wp:new Set([100,200]),done:true};
-const cols=['#8a8076','#003478','#a3896a','#e9e1d3'];
-const calc=()=>{const p=+$('paved').value,d=+$('dirt').value;$('pavedO').textContent=p+' mi';$('dirtO').textContent=d+' mi';
-  const dc=Math.min(d,300),pc=Math.min(p,300-dc);
-  const pr=.5,dr=1;
-  const parts=[['Paved miles',pc*pr],['Dirt miles',dc*dr],['Waypoints',[...st.wp].reduce((a,b)=>a+b,0)],['Stage completion',st.done?500:0]];
-  const tot=parts.reduce((a,b)=>a+b[1],0);
-  $('total').textContent=Math.round(tot).toLocaleString();$('four').textContent=Math.round(tot*4).toLocaleString();
-  $('capnote').textContent=p+d>300?`points · ${p+d-300} miles past the 300-mile cap earn nothing (dirt counts first)`:'points';
-  $('bar').innerHTML=parts.map((x,i)=>`<i style="width:${tot?x[1]/tot*100:0}%;background:${cols[i]}"></i>`).join('');
-  $('rows').innerHTML=parts.map((x,i)=>`<div><i style="background:${cols[i]}"></i><span>${x[0]}</span><b>${Math.round(x[1]).toLocaleString()}</b></div>`).join('')};
-['paved','dirt'].forEach(id=>$(id).addEventListener('input',calc));
-$('wps').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=+b.dataset.v,on=!st.wp.has(v);on?st.wp.add(v):st.wp.delete(v);b.setAttribute('aria-pressed',on);calc()});
-$('done').onclick=()=>{st.done=!st.done;$('done').setAttribute('aria-pressed',st.done);calc()};
+/* days to go, counted in Montana time */
+{const d=$('days');if(d){const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver'}).format(new Date()),n=Math.round((Date.parse(d.dataset.start)-Date.parse(today))/864e5);
+  if(n>0){d.textContent=n===1?'1 day to go':n+' days to go';d.hidden=false}}}
+
+/* terrain map: draws the loop as you scroll. Without this script the whole loop just shows. */
+document.querySelectorAll('.terrain').forEach(t=>{
+  const lines=[...t.querySelectorAll('.on path')],head=t.querySelector('.hd'),pins=[...t.querySelectorAll('.pin')],cards=[...document.querySelectorAll('.day')],byDay=t.dataset.draw==='days';
+  const show=(day,k)=>{ /* day 0-3, k 0-1 along it */
+    lines.forEach((l,i)=>{const f=i<day?1:i===day?k:0;l.style.strokeDashoffset=1-f;l.style.visibility=f?'visible':'hidden';l.classList.toggle('past',i<day)});
+    const l=lines[day],p=l.getPointAtLength(l.getTotalLength()*k);head.setAttribute('cx',p.x);head.setAttribute('cy',p.y);
+    if(byDay){pins.forEach(p=>p.classList.toggle('off',![day,day+1].includes(+p.dataset.d)&&!(day===3&&p.dataset.d==='0')));cards.forEach((c,i)=>c.classList.toggle('now',i===day))}};
+  if(reduce)return;(byDay?document.querySelector('.days'):t).classList.add('live');
+  const step=()=>{const h=innerHeight;
+    if(byDay){const line=innerWidth>860?h*.62:h*.8;let d=0;cards.forEach((c,i)=>{if(c.getBoundingClientRect().top<line)d=i});
+      const r=cards[d].getBoundingClientRect();show(d,Math.max(0,Math.min(1,(line-r.top)/(r.height*.7))))}
+    else{const r=t.getBoundingClientRect(),k=Math.max(0,Math.min(.9999,(h*.85-r.top)/(r.height*.55+h*.3)))*4;show(Math.floor(k),k%1)}};
+  let busy=false;const go=()=>{if(!busy){busy=true;requestAnimationFrame(()=>{busy=false;step()})}};
+  addEventListener('scroll',go,{passive:true});addEventListener('resize',go);step();
+});
+
+if($('calc')){
+/* scoring planner: four stages, remembered on this device. Point values live here. */
+const MAX=1400,st=[0,1,2,3].map(()=>({p:90,d:160,w:[100,200],f:true}));
+const old=store.get('plan',null);if(Array.isArray(old)&&old.length===4)old.forEach((x,i)=>{if(x&&Array.isArray(x.w))Object.assign(st[i],{p:+x.p||0,d:+x.d||0,w:x.w.filter(v=>[100,200,300].includes(v)),f:!!x.f})});
+const PRE={best:{p:0,d:300,w:[100,200,300],f:true},solid:{p:90,d:160,w:[100,200],f:true},road:{p:260,d:20,w:[100],f:true},broke:{p:60,d:70,w:[100],f:false}};
+const cols=['#8d6a45','#b9ab97','#5b92eb','#e9e1d3'],tabs=[...document.querySelectorAll('.tabs4 button')],wps=[...$('wps').children];let day=0;
+const parts=s=>{const dc=Math.min(s.d,300),pc=Math.min(s.p,300-dc);return[['Dirt miles',dc],['Paved miles',pc*.5],['Waypoints',s.w.reduce((a,b)=>a+b,0)],['Stage completion',s.f?500:0]]};
+const sum=s=>Math.round(parts(s).reduce((a,b)=>a+b[1],0));
+const calc=()=>{const s=st[day],ps=parts(s),tot=sum(s),all=st.reduce((a,b)=>a+sum(b),0),over=s.p+s.d-300;
+  $('paved').value=s.p;$('dirt').value=s.d;$('pavedO').textContent=s.p+' mi';$('dirtO').textContent=s.d+' mi';
+  wps.forEach(b=>b.setAttribute('aria-pressed',s.w.includes(+b.dataset.v)));$('done').setAttribute('aria-pressed',s.f);
+  $('which').textContent='Stage '+(day+1);$('total').textContent=tot.toLocaleString();$('four').textContent=all.toLocaleString();
+  $('capnote').textContent=over>0?`points. ${over} miles past the 300-mile cap earn nothing (dirt counts first).`:'points';
+  $('bar').innerHTML=ps.map((x,i)=>`<i style="width:${tot?x[1]/tot*100:0}%;background:${cols[i]}"></i>`).join('');
+  $('rows').innerHTML=ps.map((x,i)=>`<div><i style="background:${cols[i]}"></i><span>${x[0]}</span><b>${Math.round(x[1]).toLocaleString()}</b></div>`).join('');
+  $('wk').innerHTML=st.map((x,i)=>`<i class="${i===day?'on':''}" style="height:${sum(x)/MAX*100}%"></i>`).join('');
+  $('ofmax').textContent=`${Math.round(all/MAX/4*100)}% of the most you can score (${(MAX*4).toLocaleString()}), before bonus awards`;
+  tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',i===day);b.querySelector('b').textContent=sum(st[i]).toLocaleString()});store.set('plan',st)};
+tabs.forEach((b,i)=>b.addEventListener('click',()=>{day=i;calc()}));
+$('paved').addEventListener('input',e=>{st[day].p=+e.target.value;calc()});
+$('dirt').addEventListener('input',e=>{st[day].d=+e.target.value;calc()});
+$('wps').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=+b.dataset.v,s=st[day];s.w=s.w.includes(v)?s.w.filter(x=>x!==v):[...s.w,v];calc()});
+$('done').addEventListener('click',()=>{st[day].f=!st[day].f;calc()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st[day]=structuredClone(PRE[b.dataset.p]);calc()}});
+$('copyAll').addEventListener('click',()=>{for(let i=0;i<4;i++)st[i]=structuredClone(st[day]);calc();$('copyAll').textContent='Done. All four stages match.';setTimeout(()=>$('copyAll').textContent='Use this day for all four stages',2200)});
 calc();
-
 }
+
+if($('bud')){
+/* budget tool. Which costs count follows the Cars section of the rules. */
+const KIND=[['part','Upgrade or repair part',1],['paid','Paid labor',1],['safe','Safety repair: tires, brakes, belts, lights (needs approval)',0],['gear','Required safety gear',0],['reg','Registration or insurance',0]];
+const s=store.get('budget',null)||{};s.price=+s.price||0;s.items=Array.isArray(s.items)?s.items:[];const box=$('items');
+const calc=()=>{let used=s.price,free=0;s.items.forEach(i=>{const k=KIND.find(k=>k[0]===i.k)||KIND[0];k[2]?used+=+i.c||0:free+=+i.c||0});const left=1250-used,over=left<0;
+  $('left').textContent=money(Math.abs(left));$('leftNote').textContent=over?'over the $1,250 limit':'left to spend';$('bud').querySelector('.meter').classList.toggle('over',over);
+  $('gauge').style.width=Math.min(100,used/12.5)+'%';
+  $('budRows').innerHTML=[['Counts toward the $1,250',used],["Doesn't count",free]].map(r=>`<div><span>${r[0]}</span><b>${money(r[1])}</b></div>`).join('');store.set('budget',s)};
+const row=(it,focus)=>{const d=document.createElement('div');d.className='item';
+  d.innerHTML=`<input aria-label="What is it?" placeholder="What is it?" maxlength="60"><span class="dol"><input type="number" aria-label="Cost in dollars" placeholder="0" min="0" step="1" inputmode="numeric"></span><button type="button" class="x" aria-label="Remove">×</button><select aria-label="Kind of cost">${KIND.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('')}</select>`;
+  const [n,c]=d.querySelectorAll('input'),k=d.querySelector('select');n.value=it.n||'';c.value=it.c||'';k.value=it.k||'part';
+  n.addEventListener('input',()=>{it.n=n.value;calc()});c.addEventListener('input',()=>{it.c=Math.max(0,+c.value||0);calc()});k.addEventListener('change',()=>{it.k=k.value;calc()});
+  d.querySelector('.x').addEventListener('click',()=>{s.items.splice(s.items.indexOf(it),1);d.remove();calc()});box.append(d);if(focus)n.focus()};
+$('price').value=s.price||'';$('price').addEventListener('input',e=>{s.price=Math.max(0,+e.target.value||0);calc()});
+s.items.forEach(i=>row(i));$('addItem').addEventListener('click',()=>{const i={n:'',c:0,k:'part'};s.items.push(i);row(i,true);calc()});calc();
+/* gear checklist */
+const g=[...document.querySelectorAll('#gear input')],have=new Set(store.get('gear',[]));
+const count=()=>{const n=g.filter(x=>x.checked).length;$('gearCount').textContent=n===g.length?'All packed':`${n} of ${g.length} packed`};
+g.forEach(x=>{x.checked=have.has(x.dataset.g);x.addEventListener('change',()=>{store.set('gear',g.filter(y=>y.checked).map(y=>y.dataset.g));count()})});count();
+}
+
+if($('ruleQ')){
+/* rules: search, and light up the section you're reading */
+const q=$('ruleQ'),note=$('ruleN'),secs=[...document.querySelectorAll('.rules section')],jump=[...document.querySelectorAll('.jump a')];
+const bits=secs.flatMap(s=>[...s.querySelectorAll('.intro p,.intro li,ol li')]).map(el=>({el,html:el.innerHTML,txt:el.textContent.toLowerCase()}));
+const mark=(el,words)=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  const re=new RegExp('('+words.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  ns.forEach(n=>{const a=n.data.split(re);if(a.length<2)return;const f=document.createDocumentFragment();a.forEach((t,i)=>{if(i%2){const m=document.createElement('mark');m.textContent=t;f.append(m)}else f.append(t)});n.replaceWith(f)})};
+const run=()=>{const words=q.value.trim().toLowerCase().split(/\s+/).filter(x=>x.length>1);let n=0;
+  bits.forEach(b=>{b.el.innerHTML=b.html;const hit=words.every(w=>b.txt.includes(w));b.el.hidden=!hit;if(hit&&words.length){n++;mark(b.el,words)}});
+  secs.forEach(s=>s.hidden=words.length>0&&!s.querySelector('.intro p:not([hidden]),.intro li:not([hidden]),ol li:not([hidden])'));
+  note.hidden=!words.length;note.textContent=n?`${n} ${n===1?'match':'matches'}`:'Nothing in the rules matches that. Try another word, or ask the organizers.'};
+q.addEventListener('input',run);q.addEventListener('search',run);
+jump.forEach(a=>a.addEventListener('click',()=>{if(q.value){q.value='';run()}}));
+let cur=null;const here=()=>{let c=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=s});if(c===cur)return;cur=c;
+  jump.forEach(a=>{const on=c&&a.hash==='#'+c.id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on){const j=a.parentElement;j.scrollTo({left:a.offsetLeft-j.offsetLeft-20,behavior:reduce?'auto':'smooth'})}})};
+addEventListener('scroll',()=>requestAnimationFrame(here),{passive:true});here();
+}
+
+if($('glovebox')){
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(_){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy',1600)});
+$('printIt').addEventListener('click',()=>print());
+if('serviceWorker'in navigator&&'caches'in self)navigator.serviceWorker.ready.then(async()=>{if(await caches.match(location.pathname)){$('saved').textContent='Saved on this device. Works with no signal.';$('saved').hidden=false}}).catch(()=>{});
+}
+
+/* keep a copy on the phone for places with no signal */
+if('serviceWorker'in navigator&&/(^|\.)mf1250\.com$|netlify\.app$|^localhost$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 
 if($('teams')){
 /* pot */
@@ -70,7 +118,7 @@ $('teams').addEventListener('input',pot);pot();
 }
 }
 
-/* phone menu */
+/* menu */
 {const b=document.getElementById('menuBtn'),n=document.getElementById('nav');if(b&&n){
  const set=o=>{n.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)};
  b.addEventListener('click',()=>set(!n.classList.contains('menu-open')));
@@ -85,8 +133,18 @@ $('teams').addEventListener('input',pot);pot();
  const add=q('#addMember');
  add.addEventListener('click',()=>{const h=f.querySelector('.member[hidden]');if(h){h.hidden=false;h.querySelector('input').focus()}if(!f.querySelector('.member[hidden]'))add.hidden=true});
  const money=n=>'$'+Math.round(n).toLocaleString();
- const tot=()=>{const t=(+q('[name=purchase_price]').value||0)+(+q('[name=parts_cost]').value||0);q('#totalCost').value=money(t);q('#overBudget').hidden=t<=1250};
- ['purchase_price','parts_cost'].forEach(n=>q(`[name=${n}]`).addEventListener('input',tot));
+ /* unfinished answers stay on this device; files, signature and agreement don't */
+ const KEY='mf1250-entry',SKIP=['form-name','company','signature','signed_date','agree','total_cost'],keep=q('#keep');
+ const each=fn=>[...f.elements].forEach(x=>{if(x.name&&x.type!=='file'&&!SKIP.includes(x.name))fn(x)});
+ try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){each(x=>{if(!(x.name in d))return;if(x.type==='radio')x.checked=d[x.name]===x.value;else if(x.type==='checkbox')x.checked=!!d[x.name];else x.value=d[x.name]});keep.hidden=false;
+  f.querySelectorAll('.member[hidden]').forEach(m=>{if([...m.querySelectorAll('input')].some(i=>i.value))m.hidden=false})}}catch(_){}
+ const save=()=>{const d={};each(x=>{if(x.type==='radio'){if(x.checked)d[x.name]=x.value}else if(x.type==='checkbox'){if(x.checked)d[x.name]=1}else if(x.value)d[x.name]=x.value});try{localStorage.setItem(KEY,JSON.stringify(d));keep.hidden=false}catch(_){}};
+ const steps=()=>f.querySelectorAll('fieldset').forEach((s,i)=>{const b=s.querySelector('legend span'),need=[...s.querySelectorAll('[required]')],ok=need.length?need.every(x=>x.validity.valid):[...s.querySelectorAll('input')].some(x=>x.value);b.classList.toggle('ok',ok);b.textContent=ok?'✓':i+1});
+ f.addEventListener('input',()=>{save();steps()});f.addEventListener('change',()=>{save();steps()});
+ q('#wipe').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(_){}f.reset();location.reload()});
+ const pic=q('[name=vehicle_photo]'),prev=q('.prev');pic.addEventListener('change',()=>{const x=pic.files[0];if(prev.src)URL.revokeObjectURL(prev.src);prev.hidden=!x;if(x)prev.src=URL.createObjectURL(x)});prev.addEventListener('error',()=>prev.hidden=true);
+ const tot=()=>{const t=(+q('[name=purchase_price]').value||0)+(+q('[name=parts_cost]').value||0);q('#totalCost').value=money(t);q('#overBudget').hidden=t<=1250;const g=q('#regGauge');g.style.width=Math.min(100,t/12.5)+'%';g.classList.toggle('over',t>1250)};
+ ['purchase_price','parts_cost'].forEach(n=>q(`[name=${n}]`).addEventListener('input',tot));tot();
  const own=q('#ownedBox'),proof=q('[name=proof_of_purchase]'),vd=q('#valueDetails');
  const ownSet=()=>{vd.hidden=!own.checked;proof.required=!own.checked;vd.querySelector('textarea').required=own.checked};
  own.addEventListener('change',ownSet);ownSet();
@@ -100,6 +158,7 @@ $('teams').addEventListener('input',pot);pot();
    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));
    return b&&b.size<file.size?new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file
   }catch(_){return file}};
+ steps();
  const err=q('#regError'),btn=q('#regSubmit'),label=btn.textContent;
  f.addEventListener('submit',async ev=>{
   ev.preventDefault();err.hidden=true;btn.disabled=true;btn.textContent='Sending…';
@@ -109,8 +168,9 @@ $('teams').addEventListener('input',pot);pot();
    if(bytes>7.5e6)throw new Error('Your files add up to more than 7.5 MB. Try a smaller receipt file or fewer photos.');
    const r=await fetch('/',{method:'POST',body:fd});
    if(!r.ok)throw new Error('Something went wrong sending your registration. Please try again, or use the Contact page.');
+   try{localStorage.removeItem(KEY)}catch(_){}
    location.href='/enter/thanks/';
-  }catch(x){err.textContent=x.message;err.hidden=false;btn.disabled=false;btn.textContent=label}
+  }catch(x){err.textContent=x instanceof TypeError?"Couldn't reach the server. Your answers are still here. Check your signal and press the button again.":x.message;err.hidden=false;btn.disabled=false;btn.textContent=label}
  });
 }}
 

@@ -5,7 +5,7 @@
 # static/ is copied as-is, so the Map/Event Plan (static/planner/) is untouched.
 #
 # Run locally with:  python3 build.py
-import html, json, os, re, shutil
+import datetime, hashlib, html, json, math, os, re, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '_site')
@@ -57,6 +57,8 @@ PAGES = [
     ('route', 'Route', 'route'),
     ('scoring', 'Scoring Calculator', 'scoring'),
     ('rules', 'Rules and Regulations', 'rules'),
+    ('car', 'Car and Gear', 'car'),
+    ('glovebox', 'Glovebox Guide', 'glovebox'),
     ('enter', 'Enter a Team', 'entry'),
     ('competitors', 'Current Competitors', 'competitors'),
     ('media', 'Media/Updates', 'media'),
@@ -70,7 +72,6 @@ HIDDEN = [
     ('enter/thanks', 'entry_thanks'),
     ('about', 'about'),
     ('schedule', 'schedule'),
-    ('car', 'car'),
     ('prize', 'prize'),
     ('faq', 'faq'),
 ]
@@ -86,7 +87,8 @@ def nav(cur):
     items = ''.join(
         f'<li><a href="{rel(cur, d) or "./"}"{" aria-current=\"page\"" if d == cur else ""}>{e(lab)}</a></li>'
         for d, lab, _ in PAGES)
-    return f'''<nav class="nav" id="nav">
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" id="nav" aria-label="Main">
   <a href="{up or './'}" aria-label="Misfire 1250 home"><img class="logo" src="{up}assets/logo.webp" alt="Misfire 1250"></a>
   <span class="date">{e(SITE['nav_date'])}</span>
   <a class="btn mapbtn" href="{up}planner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span class="long">Map/Event Plan</span><span class="short">Map</span></a>
@@ -94,45 +96,121 @@ def nav(cur):
   <ul class="pages" id="pages">{items}</ul>
 </nav>'''
 
+FOOT_LINKS = [('what-is-the-mf1250', 'What is the MF1250?'), ('route', 'Route'), ('planner', 'Map/Event Plan'), ('rules', 'Rules'),
+              ('car', 'Car and Gear'), ('glovebox', 'Glovebox Guide'), ('enter', 'Enter a Team'), ('contact', 'Contact'), ('legal', 'Legal')]
+
 def footer(cur):
     up = upto(cur)
+    links = ''.join(f'<a href="{up}{d}/">{e(lab)}</a>' for d, lab in FOOT_LINKS)
+    fb = load('media')['fb_link']
     return f'''<footer class="band">
-  <div class="wrap foot">
+  <div class="wrap">
+    <nav class="flinks" aria-label="Footer">{links}<a href="{a(fb)}" target="_blank" rel="noopener">Facebook group</a></nav>
+    <div class="foot">
     <div>
       <p class="closing">{e(SITE['footer_closing'])}</p>
       <p>{e(SITE['footer_date'])}</p>
       <p>{e(SITE['footer_credits'])}</p>
       <p>{e(SITE['footer_notice'])}</p>
     </div>
-    <img src="{up}assets/logo.webp" alt="Misfire 1250" loading="lazy">
+    <img src="{up}assets/logo.webp" alt="Misfire 1250" width="900" height="450" loading="lazy">
+    </div>
   </div>
 </footer>'''
 
+BASE = 'https://mf1250.com/'
+
+def event_data():
+    """Tells Google this is an event, so searches can show the date and place."""
+    d = {'@context': 'https://schema.org', '@type': 'Event', 'name': 'Misfire 1250', 'startDate': '2027-05-12', 'endDate': '2027-05-16',
+         'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+         'description': load('home')['page_description'], 'image': BASE + 'assets/og.jpg', 'url': BASE,
+         'location': {'@type': 'Place', 'name': 'MF1250 Headquarters', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Bozeman', 'addressRegion': 'MT', 'addressCountry': 'US'}},
+         'organizer': {'@type': 'Organization', 'name': 'Misfire 1250', 'url': BASE},
+         'offers': {'@type': 'Offer', 'price': '250', 'priceCurrency': 'USD', 'url': BASE + 'enter/', 'availability': 'https://schema.org/InStock'}}
+    return '\n<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
+
+NOINDEX = {d for d, _ in HIDDEN}
+
 def head(d, title, desc):
     up = upto(d)
-    search = '' if d else '\n<meta name="claude:search" content="Event website for the Misfire 1250, a four-day budget-car road rally in Montana scored on points, not speed. Separate pages for about, route, Map/Event Plan, scoring calculator, schedule, the car and gear, prize, entry and FAQ, reached from one row of navigation buttons. Cinematic, dark, luxury-brand style with large type and a dusty desert poster hero.">'
+    url = BASE + (d + '/' if d else '')
+    search = '' if d else '\n<meta name="claude:search" content="Event website for the Misfire 1250, a four-day budget-car road rally in Montana scored on points, not speed. Pages for how it works, the route, a scoring planner, the rules, a car budget calculator, a glovebox guide, registration and the teams entered. Cinematic, dark, luxury-brand style with large type and a dusty desert poster hero.">'
+    robots = '\n<meta name="robots" content="noindex">' if d in NOINDEX else ''
+    share = title if d else SITE['share_title']
+    text = desc if d else SITE['share_text']
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>{search}
+<title>{e(title)}</title>{search}{robots}
 <meta name="description" content="{a(desc)}">
-<meta property="og:title" content="{a(SITE['share_title'])}">
-<meta property="og:description" content="{a(SITE['share_text'])}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Misfire 1250">
+<meta property="og:title" content="{a(share)}">
+<meta property="og:description" content="{a(text)}">
 <meta property="og:image" content="https://mf1250.com/assets/og.jpg">
-<meta property="og:url" content="https://mf1250.com/{d + '/' if d else ''}">
+<meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="{up}assets/icon-32.png">
 <link rel="apple-touch-icon" href="{up}assets/icon-180.png">
+<link rel="manifest" href="{up}manifest.webmanifest">
 <meta name="theme-color" content="#12110f">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,200..900;1,62..125,200..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="preload" href="{up}assets/fonts/archivo-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}assets/site.css">{'' if d else event_data()}
 </head>
 <body class="{'home' if d == '' else 'sub'}">
 '''
+
+# ---------- the terrain map ----------
+# static/assets/montana-relief.webp is drawn from public elevation data by tools/montana_relief.py.
+# These numbers are the edges of that picture; keep them in step with the script.
+MAP_W, MAP_E, MAP_S, MAP_N, MAP_PX, MAP_PY = -116.45, -110.3, 44.2, 49.1, 1400, 1626
+PLAN = json.load(open(os.path.join(HERE, 'static', 'planner', 'event-plan.json'), encoding='utf-8'))
+PLACES = [('Kalispell', -114.313, 48.196, 'tl'), ('Missoula', -113.994, 46.872, 'l'), ('Butte', -112.534, 46.003, 'l'),
+          ('Helena', -112.039, 46.589, 'tr'), ('Dillon', -112.638, 45.216, 'r')]
+
+def xy(lon, lat):
+    merc = lambda v: math.asinh(math.tan(math.radians(v)))
+    return ((lon - MAP_W) / (MAP_E - MAP_W) * MAP_PX, (merc(MAP_N) - merc(lat)) / (merc(MAP_N) - merc(MAP_S)) * MAP_PY)
+
+def curve(pts):
+    """A smooth line through the points."""
+    p = [xy(*q) for q in pts]
+    out = f'M{p[0][0]:.0f} {p[0][1]:.0f}'
+    for i in range(len(p) - 1):
+        a0, a1, a2, a3 = p[max(i - 1, 0)], p[i], p[i + 1], p[min(i + 2, len(p) - 1)]
+        c1 = (a1[0] + (a2[0] - a0[0]) / 6, a1[1] + (a2[1] - a0[1]) / 6)
+        c2 = (a2[0] - (a3[0] - a1[0]) / 6, a2[1] - (a3[1] - a1[1]) / 6)
+        out += f'C{c1[0]:.0f} {c1[1]:.0f} {c2[0]:.0f} {c2[1]:.0f} {a2[0]:.0f} {a2[1]:.0f}'
+    return out
+
+def terrain(up, how):
+    """The terrain picture with the loose four-day loop on top. how="days" draws a day at a time
+    beside the day cards, how="scroll" draws the whole loop as it passes up the screen."""
+    pct = lambda lon, lat: 'left:{:.2f}%;top:{:.2f}%'.format(xy(lon, lat)[0] / MAP_PX * 100, xy(lon, lat)[1] / MAP_PY * 100)
+    shape = load('route-shape')
+    lines = ''.join(f'<path class="ln" data-d="{i + 1}" pathLength="1" d="{curve(d)}"/>' for i, d in enumerate(shape))
+    towns = ''.join(f'<span class="tn {side}" style="{pct(lon, lat)}">{n}</span>' for n, lon, lat, side in PLACES)
+    hq = shape[0][0]
+    pins = f'<span class="pin hq" data-d="0" style="{pct(*hq)}"><b>HQ<em>, near Bozeman</em></b></span>' + ''.join(
+        f'<span class="pin{" left" if w["day"] == 1 else ""}" data-d="{w["day"]}" style="{pct(*w["ll"])}"><b>{e(w["name"])}</b></span>' for w in PLAN['waypoints'] if w['kind'] == 'hideout')
+    return f'''<div class="terrain" data-draw="{how}" role="img" aria-label="Terrain map of western Montana with the rough shape of the four-day loop: from near Bozeman southwest past Dillon, north to the Missoula and Kalispell area, and back past Helena">
+        <img src="{up}assets/montana-relief.webp" alt="" width="{MAP_PX}" height="{MAP_PY}" loading="lazy">
+        <svg viewBox="0 0 {MAP_PX} {MAP_PY}" aria-hidden="true"><g class="gh">{lines}</g><g class="on">{lines}</g><circle class="hd" r="17" cx="-99" cy="-99"/></svg>
+        <div aria-hidden="true">{towns}{pins}</div>
+      </div>'''
+
+def day_name(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f'{d:%B} {d.day}, {d.year}'
+
+def posts(c, up, n=None):
+    li = ''.join(f'''<li><time datetime="{a(p['date'])}">{day_name(p['date'])}</time><div><h3>{e(p['title'])}</h3>{blocks(p['text']).replace('href="../', f'href="{up or "./"}')}</div></li>'''
+                 for p in sorted(c.get('posts') or [], key=lambda p: p['date'], reverse=True)[:n])
+    return f'<ol class="posts">{li}</ol>' if li else ''
 
 # ---------- page bodies ----------
 
@@ -140,17 +218,18 @@ def home(c):
     figs = ''.join(
         f'\n      <div><span class="num">{"<small>" + e(f["prefix"]) + "</small>" if f.get("prefix") else ""}{e(f["number"])}</span><span>{e(f["caption"])}</span></div>'
         for f in c['figures'])
+    how = ''.join(f'<li><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></li>' for x in c['how'])
+    news = posts(load('media'), '', 2)
     return f'''<header class="hero" id="top">
-  <img class="bg" id="heroImg" src="assets/hero.webp" alt="Three old trucks and a yellow wagon airborne over red dirt in a cloud of dust">
-  <div class="veil"></div>
+  <img class="bg" id="heroImg" src="assets/hero.webp" width="2200" height="1762" fetchpriority="high" alt="Two old trucks and a yellow wagon airborne over red dirt in a cloud of dust">
   <div class="copy" id="heroCopy">
     <h1>{e(c['hero_headline'])} <span class="s2">{e(c['hero_second_line'])}</span></h1>
-    <div class="meta"><strong>{e(c['hero_date'])}</strong></div>
+    <div class="meta"><strong>{e(c['hero_date'])}</strong><span id="days" data-start="{a(c['countdown_date'])}" hidden></span></div>
+    <p class="cta"><a class="btn" href="enter/">{e(c['hero_button'])}</a><a class="btn ghost" href="#how">{e(c['hero_button_2'])}</a></p>
   </div>
-  <a class="cue" href="#concept">Scroll<i></i></a>
 </header>
 
-<main>
+<main id="main">
 <section class="band" id="concept">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
@@ -159,14 +238,64 @@ def home(c):
     </div>
   </div>
 </section>
+
+<section class="band tight" id="how">
+  <div class="wrap">
+    <h2>{e(c['how_heading'])}</h2>
+    <ol class="how">{how}</ol>
+  </div>
+</section>
+
+<section class="band tight" id="loop">
+  <div class="wrap loop">
+    <div class="txt">
+      <h2>{e(c['route_heading'])}</h2>
+      <p>{e(c['route_text'])}</p>
+      <p><a class="btn" href="route/">{e(c['route_button'])}</a></p>
+    </div>
+    {terrain('', 'scroll')}
+  </div>
+</section>
+
+<section class="band tight" id="points">
+  <div class="wrap">
+    <div class="ptop"><h2>{e(c['points_heading'])}</h2><span class="num">1,400</span></div>
+    <div class="pbar grow"><div style="flex:500"><b>500</b><span>Finish the stage</span></div><div style="flex:600"><b>600</b><span>All three waypoints</span></div><div style="flex:300"><b>300</b><span>300 dirt miles</span></div></div>
+    <p class="mute">{e(c['points_text'])}</p>
+    <p><a class="btn ghost" href="scoring/">{e(c['points_button'])}</a></p>
+  </div>
+</section>
+
+<section class="band tight" id="field">
+  <div class="wrap">
+    <h2>{e(c['field_heading'])}</h2>
+    {team_cards('', compact=True)}
+  </div>
+</section>
+
+<section class="band tight" id="news">
+  <div class="wrap">
+    <h2>{e(c['news_heading'])}</h2>
+    {news}
+    <p style="margin-top:28px"><a class="btn ghost" href="media/">All updates</a></p>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <h2>{e(c['end_heading'])}</h2>
+    <p class="lead">{e(c['end_text'])}</p>
+    <p class="cta"><a class="btn" href="enter/">{e(c['end_button'])}</a><a class="btn ghost" href="contact/">Ask us something</a></p>
+  </div>
+</section>
 </main>'''
 
 def about(c):
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band" id="about">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
-    <h2>{e(c['heading'])}</h2>
+    <h1>{e(c['heading'])}</h1>
     <div class="about">
       <p>{e(c['paragraph_1'])}</p>
       <p class="mute">{e(c['paragraph_2'])}</p>
@@ -175,19 +304,44 @@ def about(c):
 </section>
 </main>'''
 
+def day_cards():
+    out = ''
+    for d in PLAN['days']:
+        n = d['day']
+        pts = [w for w in PLAN['waypoints'] if w['day'] == n]
+        end = next((w for w in pts if w['kind'] == 'hideout'), None)
+        start = 'HQ' if n == 1 else f'Hideout {n - 1}'
+        rows = ''.join(f'<li><i class="mk {w["difficulty"].lower()}"></i><span><b>{e(w["difficulty"])}</b><small>{e(w["near"])} · {w["ele_ft"]:,} ft</small></span><span class="num">{w["points"]}</span></li>'
+                       for w in pts if w['kind'] == 'bonus')
+        fin = (f'<li><i class="mk hide"></i><span><b>{e(end["name"])}</b><small>{e(end["near"])} · {end["ele_ft"]:,} ft</small></span><span class="num">500</span></li>' if end
+               else '<li><i class="mk hide"></i><span><b>Back to HQ</b><small>Finish, near Bozeman</small></span><span class="num">500</span></li>')
+        cap = ' Only 300 of them earn mileage points.' if d['est_mi'] > 300 else ''
+        out += f'''
+      <article class="day" data-d="{n}" id="day-{n}">
+        <div class="kicker">{e(d['date'])}</div>
+        <h2>Day {n}: {start.replace(' ', '&nbsp;')} to {e(end['name']).replace(' ', '&nbsp;') if end else 'HQ'}</h2>
+        <p>About {round(d['est_mi'])} miles if you go for all three waypoints.{cap}</p>
+        <ul class="stops">{rows}{fin}</ul>
+      </article>'''
+    return out
+
 def route(c):
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band" id="route">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
-    <h2>{e(c['heading'])}</h2>
+    <h1>{e(c['heading'])}</h1>
+    <p class="lead">{e(c['paragraph'])}</p>
+    <div class="days">
+      <div class="stick">{terrain('../', 'days')}</div>
+      <div class="cards">{day_cards()}
+      </div>
+    </div>
+    <p class="note">{e(c['map_note'])}</p>
     <div class="tool">
       <p><b>{e(c['tool_title'])}</b>{e(c['tool_text'])}</p>
       <a class="btn" href="../planner/">{e(c['tool_button'])}</a>
     </div>
-    <p class="mute" style="margin-top:28px">{e(c['paragraph'])}</p>
-    <div class="vmap"><svg id="vmap" role="img" aria-label="Sketch map of western Montana showing the general shape of the four-day loop from the start near Bozeman and back"></svg></div>
-    <p class="note">{e(c['map_note'])}</p>
   </div>
 </section>
 </main>'''
@@ -213,28 +367,34 @@ def scoring(c):
         f'\n        <tr><td>{e(r["category"])}</td><td class="r">{e(r["points"])}</td><td>{e(r["how"])}</td></tr>'
         for r in c['table'])
     # The calculator's numbers are set in static/assets/site.js, not here.
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band" id="scoring">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
-    <h2>{e(c['heading'])}</h2>
+    <h1>{e(c['heading'])}</h1>
     <p class="mute" style="margin-top:20px">{e(c['intro'])}</p>
-    <div class="calc">
+    <div class="calc" id="calc">
       <div class="ctl">
-        <div class="rng"><label for="paved">Paved miles <output id="pavedO"></output></label><input type="range" id="paved" min="0" max="300" step="5" value="90"></div>
-        <div class="rng"><label for="dirt">Dirt and gravel miles <output id="dirtO"></output></label><input type="range" id="dirt" min="0" max="300" step="5" value="160"></div>
-        <div><span class="lbl">Optional waypoints reached</span>
-          <div class="chips" id="wps"><button class="chip" data-v="100" aria-pressed="true">Easy · 100</button><button class="chip" data-v="200" aria-pressed="true">Medium · 200</button><button class="chip" data-v="300" aria-pressed="false">Hard · 300</button></div></div>
-        <div><span class="lbl">Stage</span>
-          <div class="chips"><button class="chip" id="done" aria-pressed="true">Reached camp · 500</button></div></div>
+        <div class="tabs4" role="group" aria-label="Which stage">{''.join(f'<button type="button" data-day="{i}" aria-pressed="{"true" if i == 0 else "false"}"><small>{w}</small>Stage {i + 1}<b></b></button>' for i, w in enumerate(['Wed', 'Thu', 'Fri', 'Sat']))}</div>
+        <div><span class="lbl">Start from a day like this</span>
+          <div class="chips" id="presets"><button type="button" class="chip" data-p="best">Perfect day</button><button type="button" class="chip" data-p="solid">Solid day</button><button type="button" class="chip" data-p="road">Stayed on pavement</button><button type="button" class="chip" data-p="broke">Broke down</button></div></div>
+        <div class="rng"><label for="dirt">Dirt and gravel miles <output id="dirtO"></output></label><input type="range" id="dirt" min="0" max="400" step="5" value="160"></div>
+        <div class="rng"><label for="paved">Paved miles <output id="pavedO"></output></label><input type="range" id="paved" min="0" max="400" step="5" value="90"></div>
+        <div><span class="lbl">Waypoints reached</span>
+          <div class="chips" id="wps"><button type="button" class="chip" data-v="100" aria-pressed="true">Easy · 100</button><button type="button" class="chip" data-v="200" aria-pressed="true">Medium · 200</button><button type="button" class="chip" data-v="300" aria-pressed="false">Hard · 300</button></div></div>
+        <div><span class="lbl">Finish</span>
+          <div class="chips"><button type="button" class="chip" id="done" aria-pressed="true">Completed the stage · 500</button></div></div>
+        <div class="chips"><button type="button" class="link" id="copyAll">Use this day for all four stages</button></div>
       </div>
-      <div class="result" aria-live="polite">
-        <div class="kicker" style="color:var(--dust)">One stage</div>
-        <span class="big num" id="total">0</span>
+      <div class="result">
+        <div class="kicker" id="which">Stage 1</div>
+        <span class="big num" id="total" aria-live="polite">0</span>
         <div class="sub" id="capnote">points</div>
         <div class="bar" id="bar"></div>
         <div class="rows" id="rows"></div>
-        <div class="event"><span class="mute" style="font-size:15px">Four stages like this</span><span class="num" id="four">0</span></div>
+        <div class="event"><span>All four stages</span><span class="num" id="four">0</span></div>
+        <div class="wk" id="wk" aria-hidden="true"></div>
+        <div class="sub" id="ofmax"></div>
       </div>
     </div>
 
@@ -255,11 +415,11 @@ def schedule(c):
     days = ''.join(
         f'<li><span class="d num">{e(s["date"])}<small>{e(s["weekday"])}, May</small></span><div><div class="kicker" style="margin:0 0 6px">{e(s["label"])}</div><h3>{e(s["title"])}</h3></div><p>{e(s["text"])}</p></li>'
         for s in c['days'])
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band" id="schedule">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
-    <h2>{e(c['heading'])}</h2>
+    <h1>{e(c['heading'])}</h1>
     <ol class="sched" id="sched">{days}</ol>
     <p class="note">{e(c['note'])}</p>
   </div>
@@ -270,22 +430,77 @@ def car(c):
     ledger = ''.join(
         f'\n        <div class="{"y" if r.get("counts") else "n"}"><span>{e(r["item"])}</span><span>{e(r["status"])}</span></div>'
         for r in c['budget'])
-    gear = ''.join(f'<li>{e(g)}</li>' for g in c['gear'])
-    return f'''<main>
+    gear = ''.join(f'<li><label><input type="checkbox" data-g="{a(slug(g))}"><span>{e(g)}</span></label></li>' for g in c['gear'])
+    # The budget tool's categories follow the Cars section of the rules; they are set in static/assets/site.js.
+    return f'''<main id="main">
 <section class="band" id="car">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
-    <h2>{e(c['heading'])}</h2>
+    <h1>{e(c['heading'])}</h1>
     <div class="two">
       <div>
         <p>{e(c['paragraph_1'])}</p>
         <p class="mute">{e(c['paragraph_2'])}</p>
+        <p><a href="../rules/#cars">Read the full car rules</a></p>
       </div>
       <div class="ledger">{ledger}
       </div>
     </div>
-    <h3 style="font-size:28px;font-weight:400;margin-top:80px">{e(c['gear_heading'])}</h3>
-    <ul class="gearlist" id="gear">{gear}</ul>
+
+    <h2 class="h2b" id="budget">{e(c['tool_heading'])}</h2>
+    <p class="mute">{e(c['tool_text'])}</p>
+    <div class="bud" id="bud">
+      <div>
+        <label class="price">What you paid for the car, or what it's worth<span class="dol"><input type="number" id="price" min="0" step="1" inputmode="numeric" placeholder="0"></span></label>
+        <div id="items"></div>
+        <button type="button" class="btn ghost" id="addItem">+ Add a part or cost</button>
+      </div>
+      <div class="meter">
+        <span class="big num" id="left">$1,250</span>
+        <div class="sub" id="leftNote">left to spend</div>
+        <div class="gauge"><i id="gauge"></i></div>
+        <div class="rows" id="budRows"></div>
+      </div>
+    </div>
+    <p class="note">{e(c['tool_note'])}</p>
+
+    <h2 class="h2b" id="gear-list">{e(c['gear_heading'])} <span class="cnt" id="gearCount"></span></h2>
+    <p class="mute">{e(c['gear_text'])}</p>
+    <ul class="gearlist tick" id="gear">{gear}</ul>
+  </div>
+</section>
+</main>'''
+
+def glovebox(c):
+    ol = lambda k: '<ol class="do">' + ''.join(f'<li>{inline(x)}</li>' for x in c[k]) + '</ol>'
+    def spot(w, name, pts):
+        lon, lat = w['ll']
+        gps = f'{lat:.5f}, {lon:.5f}'
+        where = f'{w["near"]} · {w["ele_ft"]:,} ft' if w.get('near') else 'Start and finish, near Bozeman'
+        kind = 'hq' if not w.get('kind') else 'hide' if w['kind'] == 'hideout' else w['difficulty'].lower()
+        return f'<li><i class="mk {kind}"></i><div><b>{e(name)}</b> <span class="p">{pts}</span><small>{e(where)}</small><span class="gps">{gps}</span></div><span class="act"><button type="button" class="mini" data-copy="{gps}">Copy</button><a class="mini" href="https://www.google.com/maps/search/?api=1&amp;query={lat}%2C{lon}" target="_blank" rel="noopener">Map</a></span></li>'
+    hq = {'ll': [-111.1868, 45.72657]}
+    days = f'<section class="gd"><h3>HQ</h3><ul class="spots">{spot(hq, "MF1250 Headquarters", "")}</ul></section>'
+    for d in PLAN['days']:
+        pts = [w for w in PLAN['waypoints'] if w['day'] == d['day']]
+        li = ''.join(spot(w, w['difficulty'], f'{w["points"]} pts') if w['kind'] == 'bonus' else spot(w, w['name'], '500 pts') for w in pts)
+        days += f'<section class="gd"><h3>Day {d["day"]} <small>{e(d["date"])}</small></h3><ul class="spots">{li}</ul></section>'
+    blanks = ''.join(f'<li><span>{e(x)}</span></li>' for x in c['contacts'])
+    return f'''<main id="main">
+<section class="band" id="glovebox">
+  <div class="wrap">
+    {page_top(c, f'<p class="lead">{e(c["intro"])}</p>')}
+    <div class="gtools"><span class="saved" id="saved" hidden></span><button type="button" class="btn ghost" id="printIt">Print it</button></div>
+    <div class="gcols">
+      <section class="sos"><h2>{e(c['emergency_heading'])}</h2>{ol('emergency')}</section>
+      <section><h2>{e(c['breakdown_heading'])}</h2>{ol('breakdown')}</section>
+      <section><h2>{e(c['routine_heading'])}</h2>{ol('routine')}</section>
+      <section class="wr"><h2>{e(c['contacts_heading'])}</h2><p>{e(c['contacts_text'])}</p><ul class="blanks">{blanks}</ul></section>
+    </div>
+    <h2 class="h2b">{e(c['points_heading'])}</h2>
+    <p class="mute">{e(c['points_text'])}</p>
+    <div class="gdays">{days}</div>
+    <p style="margin-top:32px"><a class="btn ghost" href="../car/#gear-list">Gear checklist</a></p>
   </div>
 </section>
 </main>'''
@@ -293,13 +508,13 @@ def car(c):
 def prize(c):
     facts = ''.join(f'\n        <li><b>{e(f["lead"])}</b> {e(f["text"])}</li>' for f in c['facts'])
     # The pot slider multiplies by $200 and splits it 60/25/15; those numbers are in static/assets/site.js.
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band" id="prize">
   <div class="wrap entry">
     <img src="../assets/poster.webp" alt="Misfire 1250 poster: May 12–16 2027, $1250 budget, 1250 miles" loading="lazy">
     <div>
       <div class="kicker">{e(c['label'])}</div>
-      <h2>{e(c['heading'])}</h2>
+      <h1>{e(c['heading'])}</h1>
       <p class="mute" style="margin-top:20px">{e(c['intro'])}</p>
       <div class="pot">
         <div class="row"><label for="teams" style="font-weight:600">If <output id="teamsO"></output> teams enter</label><span class="num" id="potV"></span></div>
@@ -318,11 +533,11 @@ def faq(c):
         f'<details{" open" if i == 0 else ""}><summary>{e(q["q"])}</summary><div class="a">{e(q["a"])}</div></details>'
         for i, q in enumerate(c['questions']))
     items = ''.join(f'\n      <div><b>{e(o["title"])}</b>{e(o["text"])}</div>' for o in c['open_items'])
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band" id="faq">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
-    <h2>{e(c['heading'])}</h2>
+    <h1>{e(c['heading'])}</h1>
     <div class="faq" id="faqList">{qs}</div>
     <h3 style="margin-top:64px;font-size:26px;font-weight:400">{e(c['open_heading'])}</h3>
     <p class="mute" style="margin-top:8px">{e(c['open_intro'])}</p>
@@ -341,14 +556,14 @@ POT = '''<div class="pot">
 
 def page_top(c, extra=''):
     return f'''<div class="kicker">{e(c['label'])}</div>
-    <h2>{e(c['heading'])}</h2>{extra}'''
+    <h1>{e(c['heading'])}</h1>{extra}'''
 
 def whatis(c):
     secs = ''.join(
         f'''
-      <section><h3>{e(x['heading'])}</h3><div class="body">{blocks(x['text'])}{POT if x.get('show_prize_calculator') else ''}</div></section>'''
+      <section><h2>{e(x['heading'])}</h2><div class="body">{blocks(x['text'])}{POT if x.get('show_prize_calculator') else ''}</div></section>'''
         for x in c['sections'])
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band" id="whatis">
   <div class="wrap">
     {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
@@ -363,11 +578,11 @@ def construction(c, sid):
     tape = '\n    <span class="tape">Under construction</span>' if uc else ''
     btn = (f'\n    <p style="margin-top:28px"><a class="btn" href="{a(c["button_link"])}">{e(c["button_text"])}</a></p>'
            if c.get('button_text') and c.get('button_link') else '')
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band{' uc' if uc else ''}" id="{sid}">
   <div class="wrap">{tape}
     <div class="kicker">{e(c['label'])}</div>
-    <h2>{e(c['heading'])}</h2>
+    <h1>{e(c['heading'])}</h1>
     <p class="mute" style="margin-top:20px">{e(c['text'])}</p>{btn}
   </div>
 </section>
@@ -377,11 +592,11 @@ def shop(c):
     return construction(c, 'shop')
 
 def notfound(c):
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band uc" id="notfound">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
-    <h2>{e(c['heading'])}</h2>
+    <h1>{e(c['heading'])}</h1>
     <p class="mute" style="margin-top:20px">{e(c['text'])}</p>
     <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="./">Back to home</a><a class="btn ghost" href="route/">See the route</a><a class="btn ghost" href="contact/">Contact us</a></p>
   </div>
@@ -401,13 +616,14 @@ def entry(c):
           {field(f'member_{i}_phone', 'Mobile phone', 'tel', req=False, extra=' inputmode="tel"')}
         </div>''' for i in range(1, 7))
     photos = ''.join(
-        f'<label class="file">{e(lab)}<input type="file" name="{n}" accept="image/*"{" required" if req else ""}></label>'
+        f'<label class="file">{e(lab)}<input type="file" name="{n}" accept="image/*"{" required" if req else ""}><img class="prev" alt="" hidden></label>'
         for n, lab, req in [('vehicle_photo', 'Vehicle photo', True)])
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band" id="enter">
   <div class="wrap">
     {page_top(c, f'<p class="lead">{e(c["intro"])}</p>')}
     <div class="flag fee"><p>{inline(c['fee_note'])}</p></div>
+    <p class="need"><b>Have these handy:</b> license plate, odometer reading, what you paid, a photo of the car, and the bill of sale or receipt.</p>
     <form class="form reg" id="regForm" name="registration" method="POST" action="/enter/thanks/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company">
       <input type="hidden" name="form-name" value="registration">
       <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
@@ -433,7 +649,7 @@ def entry(c):
             <label><input type="radio" name="drivetrain" value="2WD"><span>2WD</span></label>
           </div></div>
         <div class="row2">{field('purchase_price', 'Purchase price or proposed value ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}{field('parts_cost', 'Counted parts, modifications and paid labor ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}</div>
-        <div class="total"><label>Total counted build cost ($1,250 max)<input type="text" name="total_cost" id="totalCost" readonly tabindex="-1" value="$0"></label><p class="warn" id="overBudget" hidden>That's over the $1,250 limit.</p></div>
+        <div class="total"><label>Total counted build cost ($1,250 max)<input type="text" name="total_cost" id="totalCost" readonly tabindex="-1" value="$0"></label><div class="gauge"><i id="regGauge"></i></div><p class="warn" id="overBudget" hidden>That's over the $1,250 limit.</p></div>
         <label>Requested safety-repair exemptions (if any)<textarea name="exemptions" rows="3"></textarea></label>
       </fieldset>
 
@@ -453,45 +669,49 @@ def entry(c):
       </fieldset>
 
       <button class="btn" type="submit" id="regSubmit">{e(c['button'])}</button>
-      <p class="warn" id="regError" hidden></p>
+      <p class="warn" id="regError" role="alert" hidden></p>
+      <p class="help keep" id="keep" hidden>Your answers are saved on this device until you send the form. Photos, your signature and the agreement aren't saved. <button type="button" class="link" id="wipe">Clear the form</button></p>
     </form>
 
   </div>
 </section>
 </main>'''
 
-def competitors(c):
-    comp = c.get('competitors') or []
+def team_cards(up, compact=False):
+    comp = load('competitors').get('competitors') or []
     def card(i, t):
-        img = f'<img src="{a(t["photo"])}" alt="{a(t.get("team"))}: {a(t.get("vehicle"))}" loading="lazy">' if t.get('photo') else ''
+        img = f'<img src="{up}{a(t["photo"].lstrip("/"))}" alt="{a(t.get("team"))}: {a(t.get("vehicle"))}" width="1200" height="576" loading="lazy">' if t.get('photo') else ''
         crew = ''.join(f'<span>{e(n)}</span>' for n in t.get('crew') or [])
-        stats = ''.join(f'<div><small>{e(x.get("label"))}</small><b>{e(x.get("value"))}</b></div>' for x in t.get('stats') or [])
-        return f'''<article class="gcard">{img}<div class="b"><div class="no">TEAM {i:02d}</div><h3>{e(t.get('team'))}</h3><div class="car">{e(t.get('vehicle'))}</div>{'<div class="crew">' + crew + '</div>' if crew else ''}{'<div class="sg">' + stats + '</div>' if stats else ''}</div></article>'''
-    body = f'<div class="gcards">{"".join(card(i + 1, t) for i, t in enumerate(comp))}</div>' if comp else f'<p class="mute">{e(c.get("empty_text"))}</p>'
-    return f'''<main>
+        stats = '' if compact else ''.join(f'<div><small>{e(x.get("label"))}</small><b>{e(x.get("value"))}</b></div>' for x in t.get('stats') or [])
+        return f'''<article class="gcard" id="{a(slug(t.get('team') or ''))}">{img}<div class="b"><div class="no">TEAM {i:02d}</div><h3>{e(t.get('team'))}</h3><div class="car">{e(t.get('vehicle'))}</div>{'<div class="crew">' + crew + '</div>' if crew else ''}{'<div class="sg">' + stats + '</div>' if stats else ''}</div></article>'''
+    n = len(comp) + 1
+    free = f'''<a class="gcard free" href="{up}enter/"><div class="b"><div class="no">TEAM {n:02d}</div><h3>This spot is open.</h3><div class="car">Your car, your crew, your bad idea.</div><span class="btn">Enter a team</span></div></a>'''
+    return f'<div class="gcards{" row" if compact else ""}">{"".join(card(i + 1, t) for i, t in enumerate(comp))}{free}</div>'
+
+def competitors(c):
+    return f'''<main id="main">
 <section class="band" id="competitors">
   <div class="wrap">
     {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
-    <div class="competitors{" has" if comp else ""}">{body}</div>
-    <p style="margin-top:36px"><a class="btn" href="../enter/">Enter a team</a></p>
+    <div class="competitors has">{team_cards('../')}</div>
   </div>
 </section>
 </main>'''
 
 def entry_thanks(c):
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band uc" id="thanks">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
-    <h2>{e(c['thanks_heading'])}</h2>
+    <h1>{e(c['thanks_heading'])}</h1>
     <p class="mute" style="margin-top:20px">{e(c['thanks_text'])}</p>
-    <p style="margin-top:28px"><a class="btn ghost" href="../../">Back to home</a></p>
+    <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="../../misfire-1250.ics">Add it to your calendar</a><a class="btn ghost" href="../../car/">Check your gear</a><a class="btn ghost" href="../../">Back to home</a></p>
   </div>
 </section>
 </main>'''
 
 def media(c):
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band" id="media">
   <div class="wrap">
     {page_top(c)}
@@ -503,13 +723,14 @@ def media(c):
         <a class="btn" href="{a(c['fb_link'])}" target="_blank" rel="noopener">{e(c['fb_button'])}</a>
       </div>
     </div>
+    {posts(c, '../')}
   </div>
 </section>
 </main>'''
 
 def contact(c):
     # Netlify Forms picks this form up at deploy time; submissions show in Netlify under Forms.
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band" id="contact">
   <div class="wrap">
     {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
@@ -527,11 +748,11 @@ def contact(c):
 </main>'''
 
 def contact_thanks(c):
-    return f'''<main>
+    return f'''<main id="main">
 <section class="band uc" id="thanks">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
-    <h2>{e(c['thanks_heading'])}</h2>
+    <h1>{e(c['thanks_heading'])}</h1>
     <p class="mute" style="margin-top:20px">{e(c['thanks_text'])}</p>
     <p style="margin-top:28px"><a class="btn ghost" href="../../">Back to home</a></p>
   </div>
@@ -545,15 +766,21 @@ def rules(c):
     jump = ''.join(f'<a href="#{slug(x["title"])}">{e(x["title"])}</a>' for x in c['sections'])
     secs = ''
     for x in c['sections']:
-        items = ''.join(f'<li><b>{e(r["title"])}:</b> {inline(r["text"])}</li>' for r in x.get('rules') or [])
+        sid = slug(x['title'])
+        items = ''.join(f'<li id="{sid}-{i}"><b>{e(r["title"])}:</b> {inline(r["text"])}</li>' for i, r in enumerate(x.get('rules') or [], 1))
         secs += f'''
-      <section id="{slug(x['title'])}"><h3>{e(x['title'])}</h3>{'<div class="intro">' + blocks(x['intro']) + '</div>' if x.get('intro') else ''}{'<ol>' + items + '</ol>' if items else ''}</section>'''
-    return f'''<main>
+      <section id="{slug(x['title'])}"><h2>{e(x['title'])}</h2>{'<div class="intro">' + blocks(x['intro']) + '</div>' if x.get('intro') else ''}{'<ol>' + items + '</ol>' if items else ''}</section>'''
+    return f'''<main id="main">
 <section class="band" id="rules">
   <div class="wrap">
     {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
-    <nav class="jump" aria-label="Rule sections">{jump}</nav>
+    <div class="rgrid">
+    <div class="rbar"><label class="find"><span class="vh">Search the rules</span><input type="search" id="ruleQ" placeholder="Try tires, towing or ties" autocomplete="off"></label><nav class="jump" aria-label="Rule sections">{jump}</nav></div>
+    <div>
+    <p class="note" id="ruleN" role="status" hidden></p>
     <div class="rules">{secs}
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -561,7 +788,7 @@ def rules(c):
 
 BODY = {'home': home, 'about': about, 'route': route, 'scoring': scoring, 'schedule': schedule,
         'car': car, 'prize': prize, 'entry': entry, 'faq': faq, 'whatis': whatis, 'shop': shop,
-        'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'entry_thanks': entry_thanks, 'competitors': competitors, 'rules': rules, 'notfound': notfound}
+        'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'entry_thanks': entry_thanks, 'competitors': competitors, 'glovebox': glovebox, 'rules': rules, 'notfound': notfound}
 
 def build(d, name):
     c = load({'contact_thanks': 'contact', 'entry_thanks': 'entry'}.get(name, name))
@@ -580,7 +807,8 @@ def build_404():
     c = load('notfound')
     page = (head('', c['page_title'], c['page_description']) + '\n' + nav('') + '\n\n' + notfound(c)
             + '\n\n' + footer('') + '\n<script src="assets/site.js"></script>\n</body>\n</html>\n')
-    page = page.replace('<meta property="og:url" content="https://mf1250.com/">\n', '')
+    page = page.replace('<meta property="og:url" content="https://mf1250.com/">\n', '').replace('<link rel="canonical" href="https://mf1250.com/">\n', '')
+    page = re.sub(r'\n<script type="application/ld\+json">.*?</script>', '', page)
     page = page.replace('initial-scale=1">\n', 'initial-scale=1">\n<meta name="robots" content="noindex">\n', 1)
     page = re.sub(r'\n<meta name="claude:search"[^>]*>', '', page)
     page = page.replace(' aria-current="page"', '').replace('<body class="home">', '<body class="sub">', 1)
@@ -589,6 +817,37 @@ def build_404():
     with open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8') as f:
         f.write(page)
     print('built 404')
+
+OFFLINE = ['', 'glovebox', 'rules', 'car', 'route', 'scoring', 'what-is-the-mf1250']
+
+def write(path, text):
+    with open(os.path.join(OUT, path), 'w', encoding='utf-8') as f:
+        f.write(text)
+
+def extras():
+    """Search engine files, the calendar file, the phone icon settings and the offline copy."""
+    write('robots.txt', f'User-agent: *\nDisallow: /admin/\nSitemap: {BASE}sitemap.xml\n')
+    urls = [d for d, _, _ in PAGES] + ['planner']
+    write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+          + ''.join(f'<url><loc>{BASE}{d + "/" if d else ""}</loc></url>' for d in urls) + '</urlset>\n')
+    write('misfire-1250.ics', '\r\n'.join([
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Misfire 1250//mf1250.com//EN', 'BEGIN:VEVENT', 'UID:misfire-1250-2027@mf1250.com',
+        'DTSTAMP:20261222T000000Z', 'DTSTART;VALUE=DATE:20270512', 'DTEND;VALUE=DATE:20270517', 'SUMMARY:Misfire 1250',
+        'LOCATION:Near Bozeman\\, Montana', 'DESCRIPTION:Stages Wednesday to Saturday. Sunday is for recovery.\\nhttps://mf1250.com/glovebox/',
+        'URL:https://mf1250.com/', 'END:VEVENT', 'END:VCALENDAR', '']))
+    write('manifest.webmanifest', json.dumps({
+        'name': 'Misfire 1250', 'short_name': 'MF1250', 'start_url': './', 'display': 'standalone', 'background_color': '#12110f', 'theme_color': '#12110f',
+        'icons': [{'src': f'assets/icon-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png'} for n in (192, 512)]}))
+    keep = [d + '/' if d else './' for d in OFFLINE] + ['assets/' + f for f in (
+        'site.css', 'site.js', 'logo.webp', 'montana-relief.webp', 'hero.webp', 'bridger-lines.svg', 'bridger-terrain.webp',
+        'icon-32.png', 'fonts/archivo-roman.woff2', 'fonts/archivo-italic.woff2')]
+    h = hashlib.sha1()
+    for k in keep:
+        p = os.path.join(OUT, k)
+        h.update(open(os.path.join(p, 'index.html') if k.endswith('/') else p, 'rb').read())
+    with open(os.path.join(HERE, 'static', 'sw.js'), encoding='utf-8') as f:
+        write('sw.js', f.read().replace('__VERSION__', h.hexdigest()[:10]).replace('__KEEP__', json.dumps(keep)))
+    print('built extras')
 
 def main():
     if os.path.exists(OUT):
@@ -599,6 +858,7 @@ def main():
     for d, name in HIDDEN:
         build(d, name)
     build_404()
+    extras()
 
 if __name__ == '__main__':
     main()
