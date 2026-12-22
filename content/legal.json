@@ -3,7 +3,7 @@
   "page_description": "Legal information for the Misfire 1250: no affiliation with other events, not a race, legal compliance, assumption of risk, liability, prizes, privacy and media.",
   "label": "Legal",
   "heading": "The fine print.",
-  "intro": "Kept short and plain. Last updated December 12, 2026.",
+  "intro": "Kept short and plain. Last updated December 22, 2026.",
   "sections": [
     {
       "heading": "Who we are",
@@ -47,7 +47,7 @@
     },
     {
       "heading": "Privacy",
-      "text": "When you use the contact form, we receive your name, email address, phone number if you give one, and message. We use them only to reply to you and run the event. We don't sell or share them, except with the service providers that run this website. The site is hosted by Netlify, uses Google Fonts, links to Facebook, and the Map/Event Plan loads map data from outside providers. Those services may log basic technical information such as your IP address."
+      "text": "When you use the contact form, we receive your name, email address, phone number if you give one, and message. When you register a team, we receive the captain's name, email address and phone number, an emergency contact, your teammates' names and phone numbers, and your car's details, license plate, photo and proof of purchase. We use all of this only to reply to you, review your entry and run the event. If you enter, we show your team name, car, car photo and crew first names on the Current Competitors page. We don't sell or share the rest, except with the service providers that run this website.\n\nYour scoring plan, budget, gear checklist and unfinished registration are saved only in your own browser. The site is hosted by Netlify and links to Facebook. The Map/Event Plan uses Google Fonts and loads map data from outside providers. Those services may log basic technical information such as your IP address."
     },
     {
       "heading": "Website content",

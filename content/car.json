@@ -1,10 +1,10 @@
 {
-  "page_title": "The car · Misfire 1250",
-  "page_description": "The $1,250 vehicle budget and the required equipment.",
-  "label": "The car",
+  "page_title": "Car and Gear · Misfire 1250",
+  "page_description": "Will your car make the $1,250 budget? A budget calculator and the required equipment checklist for the Misfire 1250.",
+  "label": "Car and Gear",
   "heading": "Twelve hundred and fifty dollars. Every part counts.",
   "paragraph_1": "Purchase price, modifications and non-exempt repair parts, before and during the event, all count toward $1,250. The event is built for 4WD and AWD cars, but 2WD cars aren't banned, and 4WD or AWD isn't required to enter.",
-  "paragraph_2": "Keep it insured, registered, plated and street legal. Safe tires, working brakes, lights, horn, wipers and a seat belt for everyone aboard. Paint it, theme it, decorate it; just no racing numbers, and nothing that blocks lights, plates or your view.",
+  "paragraph_2": "Keep it insured, registered, plated and street legal. It needs safe tires, working brakes, lights, horn, wipers and a seat belt for everyone aboard. Paint it, theme it, decorate it. Just no racing numbers, and nothing that blocks lights, plates or your view.",
   "budget": [
     {
       "item": "Purchase price or agreed value",
@@ -59,5 +59,9 @@
     "Duct tape, electrical tape, zip ties",
     "Trash bags",
     "Two-way radio on the organizers' channel"
-  ]
+  ],
+  "tool_heading": "Does it make budget?",
+  "tool_text": "Add what you paid and what you've put into it. We'll sort what counts.",
+  "tool_note": "This is an estimate, saved only on this device. The committee has the final say on what counts and what a car or part is worth.",
+  "gear_text": "Tap each item as you pack it. Your list is saved on this device."
 }

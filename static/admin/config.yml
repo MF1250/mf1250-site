@@ -84,6 +84,64 @@ collections:
       - name: caption
         label: Caption
         widget: string
+    - name: hero_button
+      label: 'Button 1 over the photo (goes to Enter a Team)'
+      widget: string
+    - name: hero_button_2
+      label: 'Button 2 over the photo (jumps to How it works)'
+      widget: string
+    - name: countdown_date
+      label: 'First day, for the days-to-go count (year-month-day)'
+      widget: string
+      hint: 'Like 2027-05-12'
+    - name: how_heading
+      label: 'How it works: heading'
+      widget: string
+    - name: how
+      label: 'How it works: steps'
+      widget: list
+      summary: '{{fields.title}}'
+      fields:
+      - name: title
+        label: 'Step'
+        widget: string
+      - name: text
+        label: 'Text'
+        widget: text
+    - name: route_heading
+      label: 'Route section: heading'
+      widget: string
+    - name: route_text
+      label: 'Route section: text'
+      widget: text
+    - name: route_button
+      label: 'Route section: button'
+      widget: string
+    - name: points_heading
+      label: 'Points section: heading'
+      widget: string
+    - name: points_text
+      label: 'Points section: text'
+      widget: text
+      hint: 'The 1,400 total and its bar are built into the page; ask Claude to change those.'
+    - name: points_button
+      label: 'Points section: button'
+      widget: string
+    - name: field_heading
+      label: 'Teams section: heading'
+      widget: string
+    - name: news_heading
+      label: 'Latest section: heading (posts come from the Media/Updates page)'
+      widget: string
+    - name: end_heading
+      label: 'Bottom section: heading'
+      widget: string
+    - name: end_text
+      label: 'Bottom section: text'
+      widget: text
+    - name: end_button
+      label: 'Bottom section: button'
+      widget: string
     - name: page_title
       label: Browser tab title
       widget: string
@@ -426,6 +484,23 @@ collections:
     - name: fb_link
       label: Facebook group link
       widget: string
+    - name: posts
+      label: 'Updates (the newest two also show on the home page)'
+      widget: list
+      summary: '{{fields.date}} {{fields.title}}'
+      fields:
+      - name: date
+        label: 'Date (year-month-day)'
+        widget: string
+        hint: 'Like 2026-12-22'
+        pattern: ['^\d{4}-\d{2}-\d{2}$', 'Write it like 2026-12-22']
+      - name: title
+        label: 'Title'
+        widget: string
+      - name: text
+        label: 'Text'
+        widget: text
+        hint: 'Leave a blank line between paragraphs. Use **two stars** for bold, and [link text](address) for a link.'
     - *id001
     - *id002
   - name: contact
@@ -484,6 +559,75 @@ collections:
       widget: string
     - name: page_description
       label: Search engine description
+      widget: text
+  - name: glovebox
+    label: Glovebox Guide
+    file: content/glovebox.json
+    description: GPS points come from the Map/Event Plan. Ask Claude to change those.
+    fields:
+    - name: label
+      label: 'Small label'
+      widget: string
+    - name: heading
+      label: 'Heading'
+      widget: string
+    - name: intro
+      label: 'Intro'
+      widget: text
+    - name: emergency_heading
+      label: 'Emergency: heading'
+      widget: string
+    - name: emergency
+      label: 'Emergency: steps'
+      widget: list
+      field:
+        name: item
+        label: Step
+        widget: text
+    - name: breakdown_heading
+      label: 'Breakdown: heading'
+      widget: string
+    - name: breakdown
+      label: 'Breakdown: steps'
+      widget: list
+      field:
+        name: item
+        label: Step
+        widget: text
+    - name: routine_heading
+      label: 'Daily routine: heading'
+      widget: string
+    - name: routine
+      label: 'Daily routine: steps'
+      widget: list
+      field:
+        name: item
+        label: Step
+        widget: text
+    - name: contacts_heading
+      label: 'Write-in box: heading'
+      widget: string
+    - name: contacts_text
+      label: 'Write-in box: text'
+      widget: text
+    - name: contacts
+      label: 'Write-in box: lines'
+      widget: list
+      field:
+        name: item
+        label: Line
+        widget: text
+    - name: points_heading
+      label: 'GPS list: heading'
+      widget: string
+    - name: points_text
+      label: 'GPS list: text'
+      widget: text
+    - name: page_title
+      label: 'Browser tab title'
+      widget: string
+    - name: page_description
+      label: 'Search engine description'
       widget: text
   - name: about
     label: About (old page, not in the menu)
@@ -547,7 +691,7 @@ collections:
       label: Search engine description
       widget: text
   - name: car
-    label: The car (old page, not in the menu)
+    label: Car and Gear
     file: content/car.json
     fields:
     - name: label
@@ -587,6 +731,18 @@ collections:
         name: item
         label: Item
         widget: string
+    - name: tool_heading
+      label: 'Budget calculator: heading'
+      widget: string
+    - name: tool_text
+      label: 'Budget calculator: text'
+      widget: text
+    - name: tool_note
+      label: 'Budget calculator: note underneath'
+      widget: text
+    - name: gear_text
+      label: 'Text under the equipment heading'
+      widget: text
     - name: page_title
       label: Browser tab title
       widget: string
