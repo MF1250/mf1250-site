@@ -37,11 +37,11 @@
         },
         {
           "title": "Mileage Verification",
-          "text": "Teams must record each stage using the GPS tracking method designated by the organizers and submit their track after the stage. Organizers will use the recorded route to verify mileage and road surfaces. Teams must report tracking failures promptly and provide supporting evidence; unverifiable mileage may be excluded."
+          "text": "Teams must record each stage using onX Offroad and submit their track after the stage. Organizers will use the recorded route to verify mileage and road surfaces. Teams must report tracking failures promptly and provide supporting evidence; unverifiable mileage may be excluded."
         },
         {
           "title": "Optional Waypoints",
-          "text": "Each stage includes three optional waypoints worth 100, 200, and 300 points, based on difficulty. Waypoint values and any special requirements will be provided before the stage begins. Each waypoint may be scored once per team per stage. Unless otherwise specified, proof must include a photo clearly showing the entered vehicle at the designated location."
+          "text": "Each stage includes three optional waypoints worth 100, 200, and 300 points, based on difficulty. Waypoint values are on the Map/Event Plan. Any special requirements will be provided before the stage begins. Each waypoint may be scored once per team per stage. Unless otherwise specified, proof must include a photo clearly showing the entered vehicle at the designated location."
         },
         {
           "title": "Stage Completion",
@@ -83,7 +83,7 @@
         },
         {
           "title": "Withdrawals and Cancellation",
-          "text": "Entry fees are nonrefundable if a team withdraws. If organizers cancel the event before it begins, entry fees will be refunded in full. If the event is stopped early, standings from the last scoring checkpoint completed by all remaining teams will determine the winners. If no such checkpoint exists, no prize will be awarded and entry fees will be refunded in full."
+          "text": "Entry fees are nonrefundable if a team withdraws. If organizers cancel the event before it begins, entry fees will be refunded in full. If the event ends early, final standings will use scores through the last fully concluded stage, including verified partial-stage scores for teams that did not finish that stage. Scores from a stage interrupted by organizers will be excluded. If no stage has concluded, no prize will be awarded and all entry fees will be refunded, except those forfeited by disqualified teams."
         }
       ]
     },
@@ -213,19 +213,19 @@
       "rules": [
         {
           "title": "Daily Travel",
-          "text": "Teams should expect to travel approximately 250 miles per day, with the goal of following legal dirt and gravel routes as much as possible. Competition is based on points, not speed."
+          "text": "Teams should expect to travel about 285 to 365 miles per day if they go for every waypoint, with the goal of following legal dirt and gravel routes as much as possible. Competition is based on points, not speed."
         },
         {
           "title": "Required Route Tracking",
-          "text": "Teams must record their entire drive each day using OnX Maps and submit the recorded track to organizers for scoring. Any tracking failure must be reported promptly. Missing or incomplete tracks will be reviewed by the committee and may affect the team's score."
+          "text": "Teams must record their entire drive each day using onX Offroad and submit the recorded track to organizers for scoring. Any tracking failure must be reported promptly. Missing or incomplete tracks will be reviewed by the committee and may affect the team's score."
         },
         {
           "title": "Other Scoring Categories",
-          "text": "Optional Waypoints, Stage Completion, and Bonus Awards remain separate opportunities to earn points. This route-point system replaces the previous Paved Miles and Dirt Miles scoring categories."
+          "text": "Optional Waypoints, Stage Completion, and Bonus Awards remain separate opportunities to earn points."
         },
         {
           "title": "Delays and Rejoining",
-          "text": "Teams that fall behind or cannot reach the next camp must notify organizers as soon as practical. After repairs, teams may use highways to rejoin the event, subject to the normal mileage deductions. Rejoining does not restore missed stage completion points, and teams must obey all speed limits regardless of delays."
+          "text": "Teams that fall behind or cannot reach the next camp must notify organizers as soon as practical. After repairs, teams may use highways to rejoin the event. Rejoining does not restore missed stage completion points, and teams must obey all speed limits regardless of delays."
         },
         {
           "title": "Sunday Recovery",
@@ -263,7 +263,7 @@
         },
         {
           "title": "Tracking and Scoring Submissions",
-          "text": "Organizers will identify the required onX app and submission method before the event. Teams must record their entire stage and submit GPS tracks, waypoint photos, and bonus-award evidence by the announced daily deadline. Tracking failures must be reported promptly. Unsupported or late submissions may be excluded from scoring."
+          "text": "Organizers will announce the submission method before the event. Teams must record their entire stage using onX Offroad and submit GPS tracks, waypoint photos, and bonus-award evidence by the announced daily deadline. Tracking failures must be reported promptly. Unsupported or late submissions may be excluded from scoring."
         },
         {
           "title": "Outside Assistance",
@@ -299,7 +299,7 @@
         },
         {
           "title": "Early Termination and Prize Eligibility",
-          "text": "If the event ends early, final standings will use scores through the last fully concluded stage, including verified partial-stage scores for teams that did not finish that stage. Scores from a stage interrupted by organizers will be excluded. If no stage has concluded, or no team is eligible for a prize, no prize will be awarded and all entry fees will be refunded."
+          "text": "If the event ends early, final standings will use scores through the last fully concluded stage, including verified partial-stage scores for teams that did not finish that stage. Scores from a stage interrupted by organizers will be excluded. If no stage has concluded, or no team is eligible for a prize, no prize will be awarded and all entry fees will be refunded, except those forfeited by disqualified teams."
         }
       ]
     }
