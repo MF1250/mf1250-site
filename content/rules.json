@@ -55,19 +55,19 @@
       "rules": [
         {
           "title": "Winning Team",
-          "text": "The eligible team with the most points after scores are finalized will be crowned the MF1250 champions. Teams must complete the event and remain in good standing to qualify for the prize."
+          "text": "The eligible team with the most points after scores are finalized will be crowned the MF1250 champions. Teams must complete the event and remain in good standing to qualify for a prize."
         },
         {
           "title": "Prize Pool",
-          "text": "The winning team will receive 80% of all entry fees collected and not refunded. Each team's $250 entry fee contributes $200 to the prize pool."
+          "text": "The prize pool is 80% of all entry fees collected and not refunded. Each team's $250 entry fee contributes $200 to the prize pool. The winning team will receive 60% of the prize pool, 2nd place will receive 25%, and 3rd place will receive 15%."
         },
         {
           "title": "Organizer Share",
-          "text": "The remaining 20%, or $50 per paid entry, is retained by the organizers to cover event expenses. This share is fixed and is not adjusted based on actual expenses."
+          "text": "The remaining 20% of entry fees, or $50 per paid entry, is retained by the organizers to cover event expenses. This share is fixed and is not adjusted based on actual expenses."
         },
         {
           "title": "Ties",
-          "text": "If two or more eligible teams tie for the highest final score, they will be declared joint winners and split the prize pool equally."
+          "text": "If two or more eligible teams tie for the highest final score, they will be declared joint winners. Teams tied for any paid place will combine the prize shares for the places they cover and split them equally. For example, two teams tied for 1st will split the combined 1st and 2nd place shares, and the next team will receive the 3rd place share."
         },
         {
           "title": "Final Results",
@@ -75,7 +75,7 @@
         },
         {
           "title": "Payment",
-          "text": "Prize money will be paid within seven days after results become final. Payment will be made to each winning team's designated captain, who is responsible for distributing it among teammates."
+          "text": "Prize money will be paid within seven days after results become final. Payment will be made to each prize-winning team's designated captain, who is responsible for distributing it among teammates."
         },
         {
           "title": "Disqualification",
@@ -299,7 +299,7 @@
         },
         {
           "title": "Early Termination and Prize Eligibility",
-          "text": "If the event ends early, final standings will use scores through the last fully concluded stage, including verified partial-stage scores for teams that did not finish that stage. Scores from a stage interrupted by organizers will be excluded. If no stage has concluded, or no team is eligible for the prize, no prize will be awarded and all entry fees will be refunded."
+          "text": "If the event ends early, final standings will use scores through the last fully concluded stage, including verified partial-stage scores for teams that did not finish that stage. Scores from a stage interrupted by organizers will be excluded. If no stage has concluded, or no team is eligible for a prize, no prize will be awarded and all entry fees will be refunded."
         }
       ]
     }

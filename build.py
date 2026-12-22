@@ -292,7 +292,7 @@ def car(c):
 
 def prize(c):
     facts = ''.join(f'\n        <li><b>{e(f["lead"])}</b> {e(f["text"])}</li>' for f in c['facts'])
-    # The pot slider multiplies by $200; that number is in static/assets/site.js.
+    # The pot slider multiplies by $200 and splits it 60/25/15; those numbers are in static/assets/site.js.
     return f'''<main>
 <section class="band" id="prize">
   <div class="wrap entry">
@@ -304,6 +304,7 @@ def prize(c):
       <div class="pot">
         <div class="row"><label for="teams" style="font-weight:600">If <output id="teamsO"></output> teams enter</label><span class="num" id="potV"></span></div>
         <input type="range" id="teams" min="5" max="60" value="20">
+        <ul class="split"><li>1st place, 60%<b id="pot1"></b></li><li>2nd place, 25%<b id="pot2"></b></li><li>3rd place, 15%<b id="pot3"></b></li></ul>
       </div>
       <ul class="facts">{facts}
       </ul>
@@ -335,6 +336,7 @@ def faq(c):
 POT = '''<div class="pot">
         <div class="row"><label for="teams" style="font-weight:600">If <output id="teamsO"></output> teams enter</label><span class="num" id="potV"></span></div>
         <input type="range" id="teams" min="5" max="60" value="20">
+        <ul class="split"><li>1st place, 60%<b id="pot1"></b></li><li>2nd place, 25%<b id="pot2"></b></li><li>3rd place, 15%<b id="pot3"></b></li></ul>
       </div>'''
 
 def page_top(c, extra=''):

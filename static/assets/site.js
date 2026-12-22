@@ -63,7 +63,8 @@ calc();
 
 if($('teams')){
 /* pot */
-const pot=()=>{const n=+$('teams').value;$('teamsO').textContent=n;$('potV').textContent='$'+(n*200).toLocaleString()};
+const pot=()=>{const n=+$('teams').value;$('teamsO').textContent=n;$('potV').textContent='$'+(n*200).toLocaleString();
+[60,25,15].forEach((p,i)=>{$('pot'+(i+1)).textContent='$'+(n*2*p).toLocaleString()})};
 $('teams').addEventListener('input',pot);pot();
 
 }
