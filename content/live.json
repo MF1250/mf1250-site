@@ -1,0 +1,47 @@
+{
+  "page_title": "Live Tracking · Misfire 1250",
+  "page_description": "Follow every Misfire 1250 team across Montana on one live map.",
+  "label": "Live Tracking",
+  "heading": "Where is everyone?",
+  "intro": "Follow every team across Montana, every day of the event. Live tracking and onX are both mandatory for teams: onX is for scoring, and live tracking is for this map.",
+  "before_text": "Live tracking starts on Wednesday, May 12, 2027. Until then, the map shows the Hideouts and waypoints.",
+  "note": "Positions come from a phone in each car. Much of the route has no cell service, so a team can stop moving on the map and then catch up later. Miles and waypoints here are unofficial. Scoring uses only each team's onX track.",
+  "sections": [
+    {
+      "heading": "Mandatory: onX and live tracking",
+      "text": "Every team must run two kinds of tracking, every day of the event. One does not replace the other.\n\n- **onX is for scoring.** Record your whole drive in onX each day and submit the track. It is the only track used for your score.\n- **Live tracking is for following the teams.** The Traccar Client app sends your location to this map each day, so everyone can see where each team is. It is never used for scoring."
+    },
+    {
+      "heading": "How it works",
+      "text": "One phone rides in each car, running a free app called Traccar Client. While the team drives, the app saves the car's GPS location about every 30 seconds and sends it to this website. The map above turns those locations into each team's position and the track it has driven since the start.\n\nMuch of the route has no cell service. The phone's GPS still works there, so the app keeps saving the route and sends it once service comes back. A team may look stopped for a while, then jump ahead as its track fills in."
+    },
+    {
+      "heading": "For spectators",
+      "text": "You don't need an app or an account. Open this page on any phone or computer during the event.\n\n- **Whole event** shows every team's full track since the start. The day buttons show one day at a time.\n- Tap a team to see its car, its approximate miles and the waypoints it has reached.\n- A team marked \"No signal\" is usually just out of cell service.\n- A gray marker with a red X is a team that has broken down.\n- The map runs {delay} minutes behind, so nobody can use it to chase another team."
+    },
+    {
+      "heading": "For other teams",
+      "text": "Every team sees the same map as the spectators, with the same {delay}-minute delay. Use it to see how far along everyone is and who has broken down. Only the organizers see positions without the delay.\n\nThe miles and waypoints shown here are unofficial. Only the onX track you submit counts for scoring."
+    },
+    {
+      "heading": "What each team needs",
+      "text": "Live tracking is mandatory, so every team needs all of these. They are in addition to onX, which you need for scoring.\n\n- **One phone that stays in the car.** An iPhone or Android phone with a cell plan. It can be the same phone that records your onX track.\n- **The free Traccar Client app.** Get it for [iPhone](https://apps.apple.com/us/app/traccar-client/id843156974) or [Android](https://play.google.com/store/apps/details?id=org.traccar.client).\n- **Your team's private code.** The organizers give each team its own code to scan. It fills in the app's settings for you. Don't share it.\n- **A car charger and a phone mount.** GPS runs all day and drains the battery.\n- **Location set to Always.** The app has to keep working while the screen is off."
+    },
+    {
+      "heading": "What teams do each day",
+      "text": "- Before you leave in the morning, turn on live tracking and start your onX track. Both are mandatory.\n- Keep the phone plugged in, and don't swipe the app closed.\n- When you reach the Hideout each night, and when you finish, turn off live tracking and stop your onX track.\n- Submit your onX track for scoring by the daily deadline. Live tracking sends itself."
+    },
+    {
+      "heading": "Privacy and safety",
+      "text": "While tracking is on during the event, anyone can see your car's position and track on this page after the delay. The map shows your team name, number and car. It never shows speed.\n\nLive tracking does not call for help, and nobody is watching it for emergencies. In an emergency, call 911 or use a satellite SOS."
+    }
+  ],
+  "delay_minutes": 30,
+  "keep_test_drives": true,
+  "tracking_days": [
+    { "date": "2027-05-12", "label": "Day 1" },
+    { "date": "2027-05-13", "label": "Day 2" },
+    { "date": "2027-05-14", "label": "Day 3" },
+    { "date": "2027-05-15", "label": "Day 4" }
+  ]
+}
