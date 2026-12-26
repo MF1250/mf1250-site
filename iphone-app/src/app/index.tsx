@@ -1,4 +1,5 @@
 import { Redirect, router } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { Image, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MOCKUP } from '../lib/mockup';
@@ -15,6 +16,7 @@ export default function Welcome() {
   if (signedIn) return <Redirect href="/today" />;
   return (
     <ScrollView style={{ backgroundColor: C.ink }} contentContainerStyle={{ flexGrow: 1 }} bounces={false}>
+      <StatusBar style="dark" />
       <View style={{ backgroundColor: C.paper, paddingTop: top + 20, paddingHorizontal: 24, gap: 16, flexGrow: 1 }}>
         <Image source={require('../../assets/images/logo.png')} accessibilityLabel="Misfire 1250" style={{ width: 152, height: 76 }} />
         <T k="h1" style={{ color: C.dark, fontSize: 36, lineHeight: 40 }}>1,250 miles in a car you don’t trust.</T>
