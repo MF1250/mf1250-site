@@ -72,7 +72,7 @@ export function Badge({ place, size = 36 }: { place: Place; size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="-15 -15 30 30">
       <Path d={d} fill={fill} stroke="#111" strokeWidth={1.6} />
-      <SvgText y={y} textAnchor="middle" fontSize={8.5} fontWeight="800" fill={ink}>{place.code}</SvgText>
+      <SvgText y={y} textAnchor="middle" fontSize={8.5} fontFamily={F.bold} fill={ink}>{place.code}</SvgText>
     </Svg>
   );
 }

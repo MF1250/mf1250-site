@@ -13,7 +13,7 @@ import { C, F } from '../ui/theme';
 
 void SplashScreen.preventAutoHideAsync();
 const theme = { ...DarkTheme, colors: { ...DarkTheme.colors, background: C.ink, card: C.ink, text: C.cream, primary: C.sky, border: C.edge } };
-const sheet = { presentation: 'modal' } as const;
+const sheet = { presentation: 'modal', headerBackVisible: false, headerLeft: () => null } as const;
 
 export default function Root() {
   const [ready, failed] = useFonts({

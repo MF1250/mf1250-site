@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# What the iPhone test leaves behind
+/e2e/shots/
+/e2e/server.log
+/xcode.log

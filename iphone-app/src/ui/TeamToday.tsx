@@ -46,7 +46,7 @@ function RecordCard({ day }: { day: string }) {
       {rec.permission === 'none' ? <View><T style={{ color: '#ffa79d' }}>Location is off for this app, so it can’t record.</T><LinkBtn onPress={() => void Linking.openSettings()}>Open iPhone Settings</LinkBtn></View> : null}
       {rec.on && rec.permission === 'while' ? <View><T style={{ color: '#ffe2b8' }}>Set Location to Always, or iOS may stop recording when the app is in the background.</T><LinkBtn color="#fff" onPress={() => void Linking.openSettings()}>Open iPhone Settings</LinkBtn></View> : null}
       {rec.on
-        ? <View style={{ flexDirection: 'row', gap: 10 }}><Btn tone="cream" style={{ flex: 1 }} onPress={() => router.push('/map')}>See it on the map</Btn><Btn tone="ghost" onPress={() => router.push('/recording')}>Stop</Btn></View>
+        ? <View style={{ flexDirection: 'row', gap: 10 }}><Btn tone="cream" style={{ flex: 1 }} onPress={() => router.push('/map')}>See the map</Btn><Btn tone="ghost" onPress={() => router.push('/recording')}>Stop</Btn></View>
         : <Btn tone="cream" busy={busy} onPress={() => void start()}>Start recording</Btn>}
     </View>
   );
@@ -60,19 +60,19 @@ function TroubleCard() {
     <Card style={{ backgroundColor: C.redDeep, borderColor: '#9c342c' }}>
       <T k="h2">{trouble.sent ? 'The organizers know you’ve got car trouble.' : 'Car trouble, not sent yet.'}</T>
       <T>{TOLD[trouble.report.plan]} {trouble.sent ? `They have your spot from ${when(trouble.report.t, now)}.` : 'It sends by itself when there’s signal. If you need help now, use the radio or your satellite SOS.'}</T>
-      <Btn tone="cream" onPress={() => { queueMessage({ action: 'rolling', t: Math.floor(Date.now() / 1000) }); update({ trouble: null }); buzz('Success'); }}>We’re rolling again</Btn>
+      <Btn tone="cream" onPress={() => { queueMessage({ action: 'rolling', t: Math.max(Math.floor(Date.now() / 1000), trouble.report.t + 1) }); update({ trouble: null }); buzz('Success'); }}>We’re rolling again</Btn>
     </Card>
   );
 }
 
 export function TeamToday() {
-  const now = useNow(), content = useApp((s) => s.content), feed = useApp((s) => s.feed), team = useApp((s) => s.session?.team), done = useApp((s) => s.done), practice = useApp((s) => !!s.session?.practice);
+  const now = useNow(), content = useApp((s) => s.content), feed = useApp((s) => s.feed), team = useApp((s) => s.session?.team), done = useApp((s) => s.done), trouble = useApp((s) => s.trouble?.report.t), practice = useApp((s) => !!s.session?.practice), recording = useApp((s) => s.recorder.on);
   const today = montanaDay(now), phase = phaseOf(now, content.days), event = phase.kind === 'during' ? phase.day : null;
   const spots = content.places.filter((p) => event && p.day === event.number), home = spots.find((p) => p.kind === 'hideout'), reached = useReached(today);
   const mine = feed && lastStage(feed) ? rank(feed).find((r) => r.slug === team?.slug) : null;
   const check = (key: string) => update({ done: { ...app().done, [key]: !app().done[key] } });
   return (
-    <Page hills>
+    <Page hills top={trouble}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
         <View style={{ flex: 1 }}>
           <T k="big">{event ? event.label : phase.kind === 'before' ? `${phase.days} ${phase.days === 1 ? 'day' : 'days'}` : 'That’s a wrap'}</T>
@@ -82,7 +82,7 @@ export function TeamToday() {
       </View>
       {content.notice ? <Card><Rich text={content.notice} /></Card> : null}
       <TroubleCard />
-      <RecordCard day={today} />
+      {phase.kind !== 'after' || recording || practice ? <RecordCard day={today} /> : <Btn onPress={() => router.push('/map')}>See your route on the map</Btn>}
       {practice ? <Card><T k="strong">This is a practice drive.</T><T k="soft">Your route stays on this phone. When you get your team code, sign out in Settings and join your team.</T></Card> : null}
       {event ? (
         <Group title="Today’s stops">

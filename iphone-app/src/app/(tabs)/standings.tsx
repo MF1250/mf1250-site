@@ -16,7 +16,7 @@ export default function Standings() {
     <Page hills>
       <View style={{ gap: 6 }}>
         <T k="h1">Standings</T>
-        <T k="soft">{!feed ? 'Standings load once you have signal.' : !through ? 'No scores yet. The organizers post them here after each stage.' : feed.standings.final ? 'Final results.' : `Scored through Day ${through}, posted ${when(feed.standings.updated ?? now, now)}. Unofficial until the event is over and disputes are settled.`}</T>
+        <T k="soft">{!feed ? 'Standings load once you have signal.' : !through ? 'No scores yet. The organizers post them here after each stage.' : feed.standings.final ? 'Final results.' : `Scored through Day ${through}, posted ${when(feed.standings.updated ?? now, now).replace('Yesterday', 'yesterday')}. Unofficial until the event is over and disputes are settled.`}</T>
       </View>
       {feed && through ? (
         <>

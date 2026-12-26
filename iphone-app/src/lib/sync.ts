@@ -47,7 +47,8 @@ export const sendMessages = single(async () => {
     for (let box = db.get<Message[]>('outbox', []); box.length; box = db.get<Message[]>('outbox', [])) {
       const next = box[0]!;
       await api.tell(code, next);
-      db.set('outbox', db.get<Message[]>('outbox', []).slice(1));
+      // A newer message can take this one's place while it is being sent. That one still has to go.
+      db.set('outbox', db.get<Message[]>('outbox', []).filter((m) => m.action !== next.action || m.t !== next.t));
       const { trouble } = app();
       if (next.action === 'trouble' && trouble?.report.t === next.t) update({ trouble: { ...trouble, sent: true } });
     }

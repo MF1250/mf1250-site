@@ -41,10 +41,11 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      "./plugins/no-push",
       ["expo-router", { "root": "./src/app" }],
       "expo-font",
       "expo-sqlite",
-      "expo-secure-store",
+      ["expo-secure-store", { "faceIDPermission": false }],
       "expo-notifications",
       [
         "expo-splash-screen",
@@ -55,6 +56,9 @@
         {
           "locationWhenInUsePermission": "Misfire 1250 uses your location to record your team's route, show your car on the map and read out your exact spot if you need help.",
           "locationAlwaysAndWhenInUsePermission": "Choose Always so Misfire 1250 can keep recording your team's route while the screen is off. It only records after you press Start, until you press Stop.",
+          "locationAlwaysPermission": "Choose Always so Misfire 1250 can keep recording your team's route while the screen is off. It only records after you press Start, until you press Stop.",
+          "locationFullAccuracyPermission": "Your route and your GPS spot need your exact location.",
+          "motionUsagePermission": false,
           "isIosBackgroundLocationEnabled": true,
           "isAndroidBackgroundLocationEnabled": true,
           "isAndroidForegroundServiceEnabled": true

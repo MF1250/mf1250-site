@@ -16,7 +16,9 @@ export default function Welcome() {
         <Image source={require('../../assets/images/logo.png')} accessibilityLabel="Misfire 1250" style={{ width: 152, height: 76 }} />
         <T k="h1" style={{ color: C.dark, fontSize: 36, lineHeight: 40 }}>1,250 miles in a car you don’t trust.</T>
         <T k="num" style={{ color: C.dark, fontSize: 21 }}>{dates}</T>
-        <Image source={require('../../assets/images/hero.jpg')} accessibilityLabel="Three old trucks in the air over red dirt" resizeMode="cover" style={{ flexGrow: 1, minHeight: Math.max(150, height * 0.26), marginHorizontal: -24, width: 'auto' }} />
+        <View style={{ flexGrow: 1, minHeight: Math.max(150, height * 0.26), marginHorizontal: -24, overflow: 'hidden' }}>
+          <Image source={require('../../assets/images/hero.jpg')} accessibilityLabel="Three old trucks in the air over red dirt" resizeMode="cover" style={{ position: 'absolute', width: '100%', height: '100%' }} />
+        </View>
       </View>
       <View style={{ padding: 20, paddingBottom: bottom + 12, gap: 11 }}>
         <Btn onPress={() => router.push('/code')}>I’m on a team</Btn>

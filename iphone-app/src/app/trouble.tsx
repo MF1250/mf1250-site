@@ -18,8 +18,11 @@ export default function CarTrouble() {
   async function send() {
     setBusy(true);
     const { session, recorder, online } = app(), last = recorder.last;
-    const fix = session?.demo ? null : await Promise.race([whereAmI().catch(() => null), new Promise<null>((d) => setTimeout(() => d(null), 8000))]);
-    const ll: LonLat | null = fix ? [fix.lon, fix.lat] : last && now() - last[0] < 1800 ? [last[1], last[2]] : null;
+    // The recorder's latest spot is instant. Without one, wait a few seconds for GPS, then go without.
+    const fresh = (seconds: number): LonLat | null => (last && now() - last[0] < seconds ? [last[1], last[2]] : null);
+    const wait = new Promise<null>((done) => setTimeout(() => done(null), 8000));
+    const fix = session?.demo || fresh(60) ? null : await Promise.race([whereAmI().catch(() => null), wait]);
+    const ll = fix ? [fix.lon, fix.lat] as LonLat : fresh(1800);
     const report: Trouble = { t: Math.floor(now()), plan, note: note.trim(), ll };
     update({ trouble: { report, sent: !!session?.demo && online } });
     queueMessage({ action: 'trouble', ...report });

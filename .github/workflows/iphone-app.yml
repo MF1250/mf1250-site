@@ -1,0 +1,53 @@
+# Builds the iPhone app and tries it on a simulated iPhone. It publishes nothing.
+name: iPhone app
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-qzeoex]
+    paths: [iphone-app/**, .github/workflows/iphone-app.yml]
+permissions:
+  contents: read
+concurrency:
+  group: iphone-app-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      EXPO_PUBLIC_SERVER: http://localhost:4100
+      MAESTRO_CLI_NO_ANALYTICS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm ci && npm run check && npm test
+        working-directory: iphone-app
+      - name: Make the Xcode project
+        working-directory: iphone-app
+        run: npx expo prebuild -p ios --no-install && cd ios && pod install
+      - name: Build
+        working-directory: iphone-app/ios
+        run: |
+          xcodebuild -version
+          set -o pipefail
+          xcodebuild -workspace *.xcworkspace -scheme "$(basename *.xcworkspace .xcworkspace)" -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 \
+            > ../xcode.log 2>&1 || { grep -E "error:|\*\* BUILD" ../xcode.log | head -40; tail -30 ../xcode.log; exit 1; }
+      - name: Start an iPhone
+        run: |
+          id=$(xcrun simctl list devices available -j | node -e 'const d=Object.entries(JSON.parse(require("fs").readFileSync(0)).devices).filter(([k])=>k.includes("iOS")).sort(([a],[b])=>a.localeCompare(b,"en",{numeric:true})).at(-1)[1];console.log((d.find(x=>/^iPhone \d+$/.test(x.name))??d.find(x=>/iPhone/.test(x.name))).udid)')
+          xcrun simctl boot "$id" && xcrun simctl bootstatus "$id"
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Try it
+        run: iphone-app/e2e/run.sh iphone-app/ios/build/Build/Products/Release-iphonesimulator/*.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-test
+          path: |
+            iphone-app/e2e/shots
+            iphone-app/e2e/server.log
+            iphone-app/xcode.log

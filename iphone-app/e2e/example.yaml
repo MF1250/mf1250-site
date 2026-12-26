@@ -1,0 +1,21 @@
+# Walks through the example day and takes a picture of every main screen.
+appId: com.mf1250.app
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+    permissions: { location: always, notifications: allow }
+- extendedWaitUntil: { visible: "See an example day", timeout: 60000 }
+- tapOn: "See an example day"
+- extendedWaitUntil: { visible: "Recording your route", timeout: 20000 }
+- takeScreenshot: shots/11-today
+- tapOn: "Map.*"
+- waitForAnimationToEnd: { timeout: 8000 }
+- takeScreenshot: shots/12-map
+- tapOn: "Standings.*"
+- takeScreenshot: shots/13-standings
+- tapOn: "Guide.*"
+- takeScreenshot: shots/14-guide
+- tapOn: "Someone’s hurt.*"
+- waitForAnimationToEnd: { timeout: 4000 }
+- takeScreenshot: shots/15-emergency
