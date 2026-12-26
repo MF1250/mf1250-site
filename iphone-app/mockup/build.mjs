@@ -17,11 +17,15 @@ for (const { name, parentPath } of readdirSync(made, { recursive: true, withFile
   const file = path.join(parentPath, name);
   if (!/^\/(_expo|assets)\//.test(file.slice(made.length))) continue;
   if (name.endsWith('.js')) writeFileSync(path.join(out, plain(file)), links(readFileSync(file, 'utf8')));
-  else cpSync(file, path.join(out, plain(file)));
+  else if (!name.endsWith('.pack')) cpSync(file, path.join(out, plain(file)));
 }
+// The saved map, cut into text files. The app fetches the ones it needs.
+const map = readFileSync(path.join(here, '../assets/map/basemap.pack')), size = 1_500_000;
+for (let n = 0; n * size < map.length; n++) writeFileSync(path.join(out, `files/map-${n}.json`), JSON.stringify([map.subarray(n * size, (n + 1) * size).toString('base64')]));
 
 const start = `<script>
   var here = new URL('.', location.href).href;
+  var mapParts = { size: ${size}, of: (n) => here + 'files/map-' + n + '.json' };
   // Some viewers don't let a page change its address. The app works without that.
   for (const name of ['pushState', 'replaceState']) {
     const change = history[name];
@@ -31,7 +35,8 @@ const start = `<script>
   }
   document.head.append(Object.assign(document.createElement('base'), { href: here }));
   history.replaceState(null, '', '/');
-</script>`;
+</script>
+<style>* { scrollbar-width: none; } *::-webkit-scrollbar { display: none; }</style>`;
 const page = readFileSync(path.join(made, 'index.html'), 'utf8')
   .replace('<head>', `<head>${start}`).replace(/<link rel="icon"[^>]*>/, '')
   .replace(/src="(\/_expo\/[^"]+)"/g, (_, file) => `src="${plain(file)}"`);
