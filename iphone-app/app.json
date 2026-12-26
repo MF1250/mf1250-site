@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "Misfire 1250",
+    "slug": "misfire-1250",
+    "scheme": "misfire1250",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#12110f",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "bundleIdentifier": "com.mf1250.app",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyCollectedDataTypes": [
+          {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypePreciseLocation",
+            "NSPrivacyCollectedDataTypeLinked": true,
+            "NSPrivacyCollectedDataTypeTracking": false,
+            "NSPrivacyCollectedDataTypePurposes": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"]
+          }
+        ]
+      }
+    },
+    "android": {
+      "package": "com.mf1250.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#12110f",
+        "foregroundImage": "./assets/images/android-icon.png"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      ["expo-router", { "root": "./src/app" }],
+      "expo-font",
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-notifications",
+      [
+        "expo-splash-screen",
+        { "image": "./assets/images/splash.png", "imageWidth": 240, "backgroundColor": "#12110f" }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Misfire 1250 uses your location to record your team's route, show your car on the map and read out your exact spot if you need help.",
+          "locationAlwaysAndWhenInUsePermission": "Choose Always so Misfire 1250 can keep recording your team's route while the screen is off. It only records after you press Start, until you press Stop.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ]
+    ],
+    "extra": {
+      "server": "https://mf1250.com"
+    }
+  }
+}

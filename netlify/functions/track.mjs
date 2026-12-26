@@ -1,7 +1,7 @@
 // Receives locations from the Traccar Client phone app, one point per request.
 // The app deletes a point from the phone only after a 2xx answer, and retries anything else.
 // So: 200 for points we will never want, an error for points worth sending again.
-import { addPoint, isConfigured, isEventDay, json, openStore, readTeamDay, settings, teamForCode } from '../lib/live.mjs';
+import { addPoint, isConfigured, isUsablePoint, json, openStore, readTeamDay, teamForCode } from '../lib/live.mjs';
 import { montanaDay } from '../lib/track-math.mjs';
 
 const number = (v) => (v == null || v === '' ? NaN : Number(v));
@@ -27,11 +27,7 @@ export default async (req, context) => {
   const t = Math.floor(number(params.get('timestamp')));
   const lat = number(params.get('lat')), lon = number(params.get('lon'));
   const accuracy = number(params.get('accuracy'));
-  const usable = Math.abs(lat) <= 90 && Math.abs(lon) <= 180
-    && t <= now + 300 && t > now - 14 * 86400
-    && !(accuracy > 500);
-  if (!usable) return json({ ok: true, kept: false });
-  if (!isEventDay(montanaDay(t)) && !settings.keep_test_drives) return json({ ok: true, kept: false });
+  if (!isUsablePoint(t, lat, lon, accuracy, now)) return json({ ok: true, kept: false });
 
   const battery = number(params.get('batt'));
   const saved = await addPoint(store, team, [t, +lon.toFixed(5), +lat.toFixed(5)], {

@@ -922,6 +922,7 @@ def build_404():
 OFFLINE = ['', 'glovebox', 'rules', 'car', 'route', 'scoring', 'what-is-the-mf1250']
 
 def write(path, text):
+    os.makedirs(os.path.dirname(os.path.join(OUT, path)), exist_ok=True)
     with open(os.path.join(OUT, path), 'w', encoding='utf-8') as f:
         f.write(text)
 
@@ -950,6 +951,27 @@ def extras():
         write('sw.js', f.read().replace('__VERSION__', h.hexdigest()[:10]).replace('__KEEP__', json.dumps(keep)))
     print('built extras')
 
+def app_content():
+    """The words and places the iPhone app shows. The app checks this file when it opens, so changes
+    made in /admin or in content/ reach phones without a new version of the app."""
+    live_text = load('live')
+    keys = ('kind', 'code', 'name', 'll', 'day', 'difficulty', 'points', 'near', 'ele_ft')
+    write('app/content.json', json.dumps({
+        'dates': load('site')['nav_date'],
+        'days': [{**d, 'number': i + 1} for i, d in enumerate(live_text['tracking_days'])],
+        'delay': live_text['delay_minutes'],
+        'places': [{k: w[k] for k in keys if k in w} for w in PLAN['waypoints']]
+                  + [{'kind': 'hq', 'code': 'HQ', 'name': 'MF1250 Headquarters', 'll': [-111.1868, 45.72657], 'near': 'Start and finish, Bozeman area'}],
+        'schedule': {k: load('schedule')[k] for k in ('days', 'note')},
+        'rules': {k: load('rules')[k] for k in ('intro', 'sections')},
+        'gear': load('car')['gear'],
+        'emergency': load('glovebox')['emergency'],
+        'breakdown': load('glovebox')['breakdown'],
+        'prize': {k: load('prize')[k] for k in ('intro', 'facts')},
+        **load('app'),
+    }, ensure_ascii=False, separators=(',', ':')))
+    print('built app content')
+
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -960,6 +982,7 @@ def main():
         build(d, name)
     build_404()
     extras()
+    app_content()
 
 if __name__ == '__main__':
     main()

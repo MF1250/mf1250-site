@@ -27,8 +27,21 @@ function sameText(a, b) {
   return timingSafeEqual(digest(a), digest(b));
 }
 
+// The iPhone app asks people to type their code, so it gets a short one: 8 letters and numbers with
+// no 0/O or 1/I mix-ups. That is still about 850 billion possible codes.
+const LETTERS = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+export const appCode = (team) =>
+  [...createHmac('sha256', organizerKey()).update(`app:${team.slug}`).digest().subarray(0, 8)]
+    .map((b) => LETTERS[b % LETTERS.length]).join('');
+
 export const teamForCode = (code) =>
   isConfigured() && code ? teams.find((t) => sameText(teamCode(t), code)) : undefined;
+
+/** The app's code, however it was typed: spaces, dashes and lower case are all fine. */
+export const teamForAppCode = (code) => {
+  const typed = String(code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return isConfigured() && typed ? teams.find((t) => sameText(appCode(t), typed)) : undefined;
+};
 
 export const isOrganizer = (req) =>
   isConfigured() && sameText(req.headers.get('authorization') ?? '', `Bearer ${organizerKey()}`);
@@ -37,6 +50,12 @@ export const eventDays = settings.tracking_days.map((d, i) => ({ ...d, number: i
 /** Asking for this instead of a date gives every event day so far, joined together. */
 export const WHOLE_EVENT = 'all';
 export const isEventDay = (day) => eventDays.some((d) => d.date === day);
+
+/** Is this a point worth keeping? The time must be close to now, and the fix not wildly off. */
+export const isUsablePoint = (t, lat, lon, accuracy, now) =>
+  Number.isFinite(t) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180
+  && t <= now + 300 && t > now - 14 * 86400 && !(accuracy > 500)
+  && (isEventDay(montanaDay(t)) || !!settings.keep_test_drives);
 
 /** Previews get their own storage so a test there can never touch the real event. */
 export function openStore(context) {
@@ -48,25 +67,42 @@ export function openStore(context) {
 const keyFor = (day, team) => `${day}/${team.slug}`;
 
 /**
- * Add one point to a team's day. Phones resend after lost signal, so points can arrive late,
- * twice, or at the same moment; the ETag check makes sure none overwrites another.
+ * Change one stored record. Two phones or organizers can write at the same moment; the ETag check
+ * makes sure neither overwrites the other. `change` gets the current value and returns the new one,
+ * or undefined to leave it alone. Gives back false if it never got a turn.
  */
-export async function addPoint(store, team, point, { battery, now }) {
-  const key = keyFor(montanaDay(point[0]), team);
+export async function updateRecord(store, key, empty, change) {
   for (let attempt = 0; attempt < 8; attempt++) {
     const found = await store.getWithMetadata(key, { type: 'json', consistency: 'strong' });
-    const record = found?.data ?? { points: [] };
-    if (record.points.some((p) => p[0] === point[0])) return true;
-    record.points.push(point);
-    record.points.sort((a, b) => a[0] - b[0]);
-    record.received = now;
-    if (battery != null) record.battery = battery;
-    const { modified } = await store.setJSON(key, record, found ? { onlyIfMatch: found.etag } : { onlyIfNew: true });
+    const next = change(found?.data ?? structuredClone(empty));
+    if (next === undefined) return true;
+    const { modified } = await store.setJSON(key, next, found ? { onlyIfMatch: found.etag } : { onlyIfNew: true });
     if (modified) return true;
     await new Promise((done) => setTimeout(done, 30 + Math.random() * 120 * (attempt + 1)));
   }
   return false;
 }
+
+/** Add points to a team's day. Phones resend after lost signal, so points can arrive late or twice. */
+export async function addPoints(store, team, points, { battery, now }) {
+  const byDay = Map.groupBy(points, (p) => montanaDay(p[0]));
+  for (const [day, list] of byDay) {
+    const saved = await updateRecord(store, keyFor(day, team), { points: [] }, (record) => {
+      const have = new Set(record.points.map((p) => p[0]));
+      const fresh = list.filter((p) => !have.has(p[0]) && have.add(p[0]));
+      if (!fresh.length) return undefined;
+      record.points.push(...fresh);
+      record.points.sort((a, b) => a[0] - b[0]);
+      record.received = now;
+      if (battery != null) record.battery = battery;
+      return record;
+    });
+    if (!saved) return false;
+  }
+  return true;
+}
+
+export const addPoint = (store, team, point, more) => addPoints(store, team, [point], more);
 
 export const readTeamDay = (store, day, team) =>
   store.get(keyFor(day, team), { type: 'json', consistency: 'strong' });

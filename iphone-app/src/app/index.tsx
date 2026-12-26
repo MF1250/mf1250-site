@@ -1,0 +1,31 @@
+import { Redirect, router } from 'expo-router';
+import { Image, ScrollView, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { follow, showExample } from '../lib/session';
+import { useApp } from '../lib/store';
+import { Btn, LinkBtn, T } from '../ui/kit';
+import { C } from '../ui/theme';
+
+export default function Welcome() {
+  const signedIn = useApp((s) => !!s.session), dates = useApp((s) => s.content.dates);
+  const { top, bottom } = useSafeAreaInsets(), { height } = useWindowDimensions();
+  if (signedIn) return <Redirect href="/today" />;
+  return (
+    <ScrollView style={{ backgroundColor: C.ink }} contentContainerStyle={{ flexGrow: 1 }} bounces={false}>
+      <View style={{ backgroundColor: C.paper, paddingTop: top + 20, paddingHorizontal: 24, gap: 16, flexGrow: 1 }}>
+        <Image source={require('../../assets/images/logo.png')} accessibilityLabel="Misfire 1250" style={{ width: 152, height: 76 }} />
+        <T k="h1" style={{ color: C.dark, fontSize: 36, lineHeight: 40 }}>1,250 miles in a car you don’t trust.</T>
+        <T k="num" style={{ color: C.dark, fontSize: 21 }}>{dates}</T>
+        <Image source={require('../../assets/images/hero.jpg')} accessibilityLabel="Three old trucks in the air over red dirt" resizeMode="cover" style={{ flexGrow: 1, minHeight: Math.max(150, height * 0.26), marginHorizontal: -24, width: 'auto' }} />
+      </View>
+      <View style={{ padding: 20, paddingBottom: bottom + 12, gap: 11 }}>
+        <Btn onPress={() => router.push('/code')}>I’m on a team</Btn>
+        <Btn tone="ghost" onPress={() => { follow(); router.replace('/today'); }}>I’m following along</Btn>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <LinkBtn color={C.soft} onPress={() => { showExample('team'); router.replace('/today'); }}>See an example day</LinkBtn>
+          <LinkBtn color={C.soft} onPress={() => router.push('/organizer')}>Organizer sign-in</LinkBtn>
+        </View>
+      </View>
+    </ScrollView>
+  );
+}
