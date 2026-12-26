@@ -21,16 +21,30 @@ xcrun simctl io booted screenshot shots/00-first-open.png
 xcrun simctl location booted start --speed=25 --interval=1 \
   47.4602,-114.8829 47.4403,-114.8562 47.4169,-114.8260 47.3906,-114.8013 47.3701,-114.7702 47.3482,-114.7208 47.3310,-114.6701 47.3207,-114.5903
 
+# What the phone has saved, straight from the app's own database.
+saved() {
+  echo "--- $1, $(date +%T)"
+  sqlite3 "$(xcrun simctl get_app_container booted com.mf1250.app data)/Documents/SQLite/misfire.db" \
+    "SELECT count(*) || ' points on the phone, ' || coalesce(sum(send = 1), 0) || ' waiting, ' || coalesce(sum(send = 2), 0) || ' sent. Last at ' || coalesce(time(max(t), 'unixepoch', 'localtime'), 'never') FROM route;" || true
+  echo "$(curl -s localhost:4100/points | node -pe 'JSON.parse(require("fs").readFileSync(0)).length') points on the server"
+}
+
 maestro test -e CODE="$code" team.yaml
-away=$(date +%s); sleep 75; back=$(date +%s)
+sleep 30; saved 'Driving with the app open'
+maestro test home.yaml
+away=$(date +%s); sleep 80; back=$(date +%s)
+saved 'Driving with the app in the background'
 maestro test back.yaml
+sleep 20; saved 'Back in the app'
 
 curl -s localhost:4100/points > shots/points.json
 node -e '
   const [from, to] = process.argv.slice(1).map(Number), all = require("./shots/points.json");
+  console.log("Points sent, in seconds from going to the background:", all.map((p) => p[0] - from).join(" "));
   const hidden = all.filter((p) => p[0] > from + 5 && p[0] < to);
   console.log(`${all.length} points reached the server, ${hidden.length} of them from while the app was in the background.`);
   process.exit(hidden.length >= 2 ? 0 : 1);
-' "$away" "$back" | tee shots/result.txt
+' "$away" "$back" || { failed=1; xcrun simctl spawn booted log show --last 6m --style compact --predicate 'process BEGINSWITH "Misfire"' | grep -iE 'locat|task|suspend|error|fault' | tail -60 | cut -c1-260; }
 
 maestro test example.yaml
+exit "${failed:-0}"

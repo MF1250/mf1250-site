@@ -1,4 +1,4 @@
-# A team signs in and starts recording. run.sh then sends the app to the background and keeps driving.
+# A team signs in and starts recording.
 appId: com.mf1250.app
 ---
 - launchApp:
@@ -18,4 +18,3 @@ appId: com.mf1250.app
 - extendedWaitUntil: { visible: "Recording your route", timeout: 60000 }
 - extendedWaitUntil: { visible: ".*Last spot at.*", timeout: 60000 }
 - takeScreenshot: shots/04-recording
-- pressKey: home

@@ -1,0 +1,4 @@
+# The driver goes back to the Home Screen. The app keeps recording behind it.
+appId: com.mf1250.app
+---
+- pressKey: home
