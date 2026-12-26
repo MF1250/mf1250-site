@@ -11,12 +11,11 @@ concurrency:
   group: iphone-app-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  simulator:
+  build:
     runs-on: macos-26-intel # the Apple-chip ones can run out, and then the job never starts
     timeout-minutes: 90
     env:
       EXPO_PUBLIC_SERVER: http://localhost:4100
-      MAESTRO_CLI_NO_ANALYTICS: 1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,6 +34,29 @@ jobs:
           xcodebuild -workspace *.xcworkspace -scheme "$(basename *.xcworkspace .xcworkspace)" -configuration Release \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS="$(uname -m)" \
             > ../xcode.log 2>&1 || { grep -E "error:|\*\* BUILD" ../xcode.log | head -40; tail -30 ../xcode.log; exit 1; }
+      - run: tar czf app.tgz -C iphone-app/ios/build/Build/Products/Release-iphonesimulator --exclude='*.dSYM' .
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: app.tgz, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: xcode-log, path: iphone-app/xcode.log }
+
+  # Apart from the build, so a test that fails can run again without building for most of an hour.
+  simulator:
+    needs: build
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    env:
+      MAESTRO_CLI_NO_ANALYTICS: 1
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: 600000 # milliseconds. These Macs are slow to start it.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: app }
+      - run: mkdir app && tar xzf app.tgz -C app
       - name: Start an iPhone
         run: |
           id=$(xcrun simctl list devices available -j | node -e 'const d=Object.entries(JSON.parse(require("fs").readFileSync(0)).devices).filter(([k])=>k.includes("iOS")).sort(([a],[b])=>a.localeCompare(b,"en",{numeric:true})).at(-1)[1];console.log((d.find(x=>/^iPhone \d+$/.test(x.name))??d.find(x=>/iPhone/.test(x.name))).udid)')
@@ -42,7 +64,15 @@ jobs:
           curl -fsSL https://get.maestro.mobile.dev | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - name: Try it
-        run: iphone-app/e2e/run.sh iphone-app/ios/build/Build/Products/Release-iphonesimulator/*.app
+        run: iphone-app/e2e/run.sh app/*.app
+      - name: Put the pictures in the log
+        if: always()
+        run: |
+          xcrun simctl io booted screenshot iphone-app/e2e/shots/99-last.png || true
+          for f in iphone-app/e2e/shots/*.png; do
+            sips -Z 1000 -s format jpeg -s formatOptions 55 "$f" --out small.jpg > /dev/null
+            echo "PICTURE $(basename "$f" .png) $(base64 -i small.jpg | tr -d '\n')"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -50,4 +80,3 @@ jobs:
           path: |
             iphone-app/e2e/shots
             iphone-app/e2e/server.log
-            iphone-app/xcode.log

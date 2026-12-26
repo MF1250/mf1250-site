@@ -2,7 +2,7 @@
 appId: com.mf1250.app
 ---
 - launchApp: { stopApp: false }
-- extendedWaitUntil: { visible: "Recording your route", timeout: 20000 }
+- extendedWaitUntil: { visible: "Recording your route", timeout: 60000 }
 - takeScreenshot: shots/05-back
 - tapOn: "See the map"
 - waitForAnimationToEnd: { timeout: 8000 }

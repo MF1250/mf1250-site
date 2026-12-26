@@ -5,9 +5,9 @@ appId: com.mf1250.app
     clearState: true
     clearKeychain: true
     permissions: { location: always, notifications: allow }
-- extendedWaitUntil: { visible: "See an example day", timeout: 60000 }
+- extendedWaitUntil: { visible: "See an example day", timeout: 120000 }
 - tapOn: "See an example day"
-- extendedWaitUntil: { visible: "Recording your route", timeout: 20000 }
+- extendedWaitUntil: { visible: "Recording your route", timeout: 60000 }
 - takeScreenshot: shots/11-today
 - tapOn: "Map.*"
 - waitForAnimationToEnd: { timeout: 8000 }

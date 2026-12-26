@@ -13,6 +13,10 @@ for _ in $(seq 30); do [ -s server.log ] && break; sleep 1; done
 code=$(head -1 server.log)
 
 xcrun simctl install booted "$app"
+# Open it once by hand. If the tapping below can't start, this still shows whether the app does.
+xcrun simctl launch booted com.mf1250.app
+sleep 30
+xcrun simctl io booted screenshot shots/00-first-open.png
 # Highway 200 and the Flathead River road near Plains and Paradise, at about 55 mph.
 xcrun simctl location booted start --speed=25 --interval=1 \
   47.4602,-114.8829 47.4403,-114.8562 47.4169,-114.8260 47.3906,-114.8013 47.3701,-114.7702 47.3482,-114.7208 47.3310,-114.6701 47.3207,-114.5903
