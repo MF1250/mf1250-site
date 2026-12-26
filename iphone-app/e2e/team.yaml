@@ -9,7 +9,9 @@ appId: com.mf1250.app
 - takeScreenshot: shots/01-welcome
 - tapOn: "I’m on a team"
 - tapOn: { id: "team-code" }
-- inputText: ${CODE}
+- inputText: ${CODE.slice(0, 5)}
+- waitForAnimationToEnd
+- inputText: ${CODE.slice(5)}
 - takeScreenshot: shots/02-code
 - tapOn: "Join the team"
 - extendedWaitUntil: { visible: "Start recording", timeout: 60000 }
