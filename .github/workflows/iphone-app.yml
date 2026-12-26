@@ -12,8 +12,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   simulator:
-    runs-on: macos-26
-    timeout-minutes: 60
+    runs-on: macos-26-intel # the Apple-chip ones can run out, and then the job never starts
+    timeout-minutes: 90
     env:
       EXPO_PUBLIC_SERVER: http://localhost:4100
       MAESTRO_CLI_NO_ANALYTICS: 1
@@ -33,7 +33,7 @@ jobs:
           xcodebuild -version
           set -o pipefail
           xcodebuild -workspace *.xcworkspace -scheme "$(basename *.xcworkspace .xcworkspace)" -configuration Release \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS="$(uname -m)" \
             > ../xcode.log 2>&1 || { grep -E "error:|\*\* BUILD" ../xcode.log | head -40; tail -30 ../xcode.log; exit 1; }
       - name: Start an iPhone
         run: |
