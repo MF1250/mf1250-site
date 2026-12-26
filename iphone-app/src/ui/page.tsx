@@ -25,5 +25,5 @@ export function Page({ children, hills = false, top }: { children: ReactNode; hi
 /** A close button for pages that slide up. */
 export function useCloseButton() {
   const nav = useNavigation();
-  useEffect(() => { nav.setOptions({ headerRight: () => <RoundBtn icon="close" label="Close" onPress={() => nav.goBack()} /> }); }, [nav]);
+  useEffect(() => { nav.setOptions({ headerRight: () => <View style={{ marginRight: Platform.OS === 'web' ? 14 : 0 }}><RoundBtn icon="close" label="Close" onPress={() => nav.goBack()} /></View> }); }, [nav]);
 }

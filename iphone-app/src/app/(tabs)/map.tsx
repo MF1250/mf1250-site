@@ -1,7 +1,8 @@
 import * as Clipboard from 'expo-clipboard';
 import { useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Linking, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { open } from '../../lib/open';
 import { useNow } from '../../lib/clock';
 import type { LonLat } from '../../lib/geo';
 import { whereAmI } from '../../lib/gps';
@@ -132,7 +133,7 @@ export default function MapScreen() {
               <T selectable style={{ fontVariant: ['tabular-nums'] }}>{gps}</T>
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 <Chip onPress={() => { void Clipboard.setStringAsync(gps); setCopied(true); }}>{copied ? 'Copied' : 'Copy GPS'}</Chip>
-                <Chip onPress={() => void Linking.openURL(Platform.OS === 'ios' ? `maps://?ll=${place.ll[1]},${place.ll[0]}&q=${encodeURIComponent(place.name)}` : `https://www.google.com/maps/search/?api=1&query=${place.ll[1]},${place.ll[0]}`)}>Open in Maps</Chip>
+                <Chip onPress={() => open(Platform.OS === 'ios' ? `maps://?ll=${place.ll[1]},${place.ll[0]}&q=${encodeURIComponent(place.name)}` : `https://www.google.com/maps/search/?api=1&query=${place.ll[1]},${place.ll[0]}`)}>Open in Maps</Chip>
               </View>
             </View>
           </View>

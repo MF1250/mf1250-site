@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { Linking, View } from 'react-native';
+import { open } from '../lib/open';
 import { leave } from '../lib/session';
 import { useApp } from '../lib/store';
 import { ask } from '../ui/ask';
@@ -26,7 +27,7 @@ export default function Settings() {
         {session.role === 'team' ? <Row title="Your route" sub={rec.on ? 'Recording now' : 'Not recording'} onPress={() => router.replace('/recording')} /> : null}
         {team ? <Row title="Location" sub={LOCATION[rec.permission]} onPress={() => void Linking.openSettings()} /> : null}
         <Row title="Privacy and fine print" onPress={() => { router.back(); router.push('/guide/privacy'); }} />
-        <Row title="Contact the organizers" sub="mf1250.com/contact" onPress={() => void Linking.openURL('https://mf1250.com/contact/')} />
+        <Row title="Contact the organizers" sub="mf1250.com/contact" onPress={() => open('https://mf1250.com/contact/')} />
       </View>
       <Btn tone="ghost" onPress={() => void out()}>{session.demo ? 'Leave the example' : session.role === 'fan' ? 'Back to the first screen' : 'Sign out'}</Btn>
       <T k="small">Version {Constants.expoConfig?.version}</T>

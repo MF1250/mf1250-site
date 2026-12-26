@@ -1,7 +1,8 @@
 // The pieces every screen is made of.
 import * as Haptics from 'expo-haptics';
 import { Fragment, type ReactNode } from 'react';
-import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { open } from '../lib/open';
 import Svg, { Path, Text as SvgText } from 'react-native-svg';
 import type { Place } from '../lib/types';
 import { C, F, teamColor } from './theme';
@@ -33,7 +34,7 @@ export function Rich({ text, k = 'body', style }: { text: string; k?: Kind; styl
     if (part.startsWith('**')) return <Text key={i} style={{ fontFamily: F.bold }}>{part.slice(2, -2)}</Text>;
     if (link) {
       const url = new URL(link[2]!, 'https://mf1250.com/x/').href;
-      return <Text key={i} accessibilityRole="link" style={{ color: C.sky, textDecorationLine: 'underline' }} onPress={() => void Linking.openURL(url)}>{link[1]}</Text>;
+      return <Text key={i} accessibilityRole="link" style={{ color: C.sky, textDecorationLine: 'underline' }} onPress={() => open(url)}>{link[1]}</Text>;
     }
     return <Fragment key={i}>{part}</Fragment>;
   });

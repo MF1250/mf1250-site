@@ -58,6 +58,11 @@
   });
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.AttributionControl({ compact: true }), 'top-right');
+  // The credits start folded behind the (i), or they cover the notes at the top.
+  const credits = document.querySelector('.maplibregl-ctrl-attrib');
+  const fold = new MutationObserver(() => { if (credits.classList.contains('maplibregl-compact-show')) credits.classList.remove('maplibregl-compact-show'); });
+  fold.observe(credits, { attributeFilter: ['class'] });
+  credits.addEventListener('pointerdown', () => fold.disconnect(), { capture: true, once: true });
   const shutCredits = () => document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
 
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };

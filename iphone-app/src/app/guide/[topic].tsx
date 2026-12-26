@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Linking, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { open } from '../../lib/open';
 import { now } from '../../lib/clock';
 import { whereAmI, type Fix } from '../../lib/gps';
 import { app, update, useApp } from '../../lib/store';
@@ -34,7 +35,7 @@ function Emergency() {
           {at.accuracy ? <T style={{ color: '#fff' }}>Good to about {Math.max(10, Math.round((at.accuracy * 3.28) / 10) * 10)} feet.</T> : null}
         </> : <T style={{ color: '#fff' }}>{looking ? 'Finding your exact location…' : 'Location is off for this app. Turn it on in iPhone Settings, or read the GPS from onX or your satellite device.'}</T>}
       </Card>
-      <Btn tone="cream" onPress={() => void Linking.openURL('tel:911')}>Call 911</Btn>
+      <Btn tone="cream" onPress={() => open('tel:911')}>Call 911</Btn>
       <Steps items={steps} />
       <T k="small">This app doesn’t call for help on its own, and nobody watches it for emergencies.</T>
     </>
@@ -115,8 +116,8 @@ function Contacts() {
   const contacts = useApp((s) => s.content.contacts);
   return (
     <>
-      <View>{contacts.map((c) => { const phone = /^[+()\d\s.-]{7,}$/.test(c.value) ? c.value.replace(/[^+\d]/g, '') : ''; return <Row key={c.label} title={c.label} sub={c.value || 'The organizers will add this before the event'} onPress={phone ? () => void Linking.openURL(`tel:${phone}`) : undefined} />; })}</View>
-      <LinkBtn onPress={() => void Linking.openURL('https://mf1250.com/contact/')}>Send the organizers a note</LinkBtn>
+      <View>{contacts.map((c) => { const phone = /^[+()\d\s.-]{7,}$/.test(c.value) ? c.value.replace(/[^+\d]/g, '') : ''; return <Row key={c.label} title={c.label} sub={c.value || 'The organizers will add this before the event'} onPress={phone ? () => open(`tel:${phone}`) : undefined} />; })}</View>
+      <LinkBtn onPress={() => open('https://mf1250.com/contact/')}>Send the organizers a note</LinkBtn>
     </>
   );
 }

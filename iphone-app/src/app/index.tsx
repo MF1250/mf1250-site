@@ -1,14 +1,17 @@
 import { Redirect, router } from 'expo-router';
 import { Image, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { MOCKUP } from '../lib/mockup';
 import { follow, showExample } from '../lib/session';
 import { useApp } from '../lib/store';
 import { Btn, LinkBtn, T } from '../ui/kit';
+import type { Role } from '../lib/types';
 import { C } from '../ui/theme';
 
 export default function Welcome() {
   const signedIn = useApp((s) => !!s.session), dates = useApp((s) => s.content.dates);
   const { top, bottom } = useSafeAreaInsets(), { height } = useWindowDimensions();
+  const example = (role: Role) => { showExample(role); router.replace('/today'); };
   if (signedIn) return <Redirect href="/today" />;
   return (
     <ScrollView style={{ backgroundColor: C.ink }} contentContainerStyle={{ flexGrow: 1 }} bounces={false}>
@@ -21,11 +24,11 @@ export default function Welcome() {
         </View>
       </View>
       <View style={{ padding: 20, paddingBottom: bottom + 12, gap: 11 }}>
-        <Btn onPress={() => router.push('/code')}>I’m on a team</Btn>
-        <Btn tone="ghost" onPress={() => { follow(); router.replace('/today'); }}>I’m following along</Btn>
+        <Btn onPress={() => (MOCKUP ? example('team') : router.push('/code'))}>I’m on a team</Btn>
+        <Btn tone="ghost" onPress={() => { if (MOCKUP) return example('fan'); follow(); router.replace('/today'); }}>I’m following along</Btn>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <LinkBtn color={C.soft} onPress={() => { showExample('team'); router.replace('/today'); }}>See an example day</LinkBtn>
-          <LinkBtn color={C.soft} onPress={() => router.push('/organizer')}>Organizer sign-in</LinkBtn>
+          <LinkBtn color={C.soft} onPress={() => example('team')}>See an example day</LinkBtn>
+          <LinkBtn color={C.soft} onPress={() => (MOCKUP ? example('org') : router.push('/organizer'))}>Organizer sign-in</LinkBtn>
         </View>
       </View>
     </ScrollView>
