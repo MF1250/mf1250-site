@@ -95,7 +95,8 @@ export function worthSending(sent: Point | null, previous: Point | null, p: Poin
   const moved = meters(sent, p), waited = p[0] - sent[0];
   if (moved < 40) return waited >= 300;
   if (waited >= 20) return true;
-  if (!previous || moved < 60 || meters(previous, p) < 10) return false;
+  // A turn needs a point in between to measure from.
+  if (!previous || previous[0] <= sent[0] || moved < 60 || meters(previous, p) < 10) return false;
   const turn = Math.abs(((heading(previous, p) - heading(sent, previous) + 540) % 360) - 180);
   return turn > 25;
 }

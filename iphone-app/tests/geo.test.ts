@@ -41,6 +41,13 @@ test('sending is thinned a lot, but corners stay on the road', () => {
   assert.ok(off < 60, `${off} m off`);
 });
 
+test('a straight road sends one point about every 20 seconds, even when the GPS is slow', () => {
+  const road = Array.from({ length: 300 }, (_, i): Point => [1810300000 + i * 4, -114 + i * 0.0013, 47]);
+  const sent: Point[] = [];
+  road.forEach((p, i) => { if (worthSending(sent.at(-1) ?? null, road[i - 1] ?? null, p)) sent.push(p); });
+  assert.equal(sent.length, 60);
+});
+
 test('a parked car sends one point every five minutes', () => {
   const parked = Array.from({ length: 600 }, (_, i): Point => [1810300000 + i * 5, -113 + (i % 3) * 1e-5, 46]);
   const sent: Point[] = [];
