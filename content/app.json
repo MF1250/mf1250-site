@@ -1,0 +1,38 @@
+{
+  "notice": "",
+  "routine": [
+    "Send someone to the driver briefing.",
+    "Check in with the organizers.",
+    "Start recording your route in this app.",
+    "Start your onX Offroad track.",
+    "Check in at the end of the stage.",
+    "Submit your onX track and waypoint photos to the organizers before the deadline.",
+    "Stop recording in this app for the night."
+  ],
+  "contacts": [
+    { "label": "Organizer phone 1", "value": "" },
+    { "label": "Organizer phone 2", "value": "" },
+    { "label": "Radio type and channel", "value": "" },
+    { "label": "Daily check-in deadline", "value": "" }
+  ],
+  "privacy_updated": "December 26, 2026",
+  "privacy": [
+    {
+      "heading": "If you're following along",
+      "text": "You don't need an account, and the app doesn't collect anything about you. It downloads the public map, standings and alerts from mf1250.com."
+    },
+    {
+      "heading": "If you're on a team",
+      "text": "While you're recording, the app saves your phone's location and the time on your phone and sends them to the organizers, along with your team code and battery level. It keeps recording with the screen off until you stop it. Your route isn't recorded at any other time.\n\nIf you report car trouble, the app sends the plan you pick, your note and your location."
+    },
+    {
+      "heading": "Who sees it",
+      "text": "On event days, anyone can see your team's name, car, position and route on the live map, about 30 minutes behind. Organizers see them right away, along with your battery level and car trouble reports. Speed is never saved or shown.\n\nWe don't sell your information, show ads, or track you in other apps."
+    },
+    {
+      "heading": "Where it's kept",
+      "text": "Your route stays on your phone until you erase it in the app or delete the app. The copy you send is stored on the service that runs mf1250.com, so the organizers and followers can see the event's routes. Send us a note at mf1250.com/contact to have your team's copy erased."
+    }
+  ],
+  "fine_print": "The organizers of the Misfire 1250 run this event and its prize pool. Apple is not a sponsor and is not involved in any way.\n\nLive tracking is for following the teams. Only the onX track you submit counts for scoring. This app does not call for help, and nobody watches it for emergencies. In an emergency call 911 or use a satellite SOS, then tell the organizers."
+}

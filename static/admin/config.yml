@@ -427,6 +427,7 @@ collections:
       fields:
       - name: team
         label: Team name
+        hint: Changing a name also changes that team's live tracking code, so its phone must be connected again.
         widget: string
       - name: vehicle
         label: Vehicle (year, make, model)
@@ -456,6 +457,69 @@ collections:
         - name: value
           label: Value (like 5.7L V8)
           widget: string
+    - name: page_title
+      label: Browser tab title
+      widget: string
+    - name: page_description
+      label: Search engine description
+      widget: text
+  - name: live
+    label: Live Tracking
+    file: content/live.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: intro
+      label: Intro (optional)
+      widget: text
+      required: false
+    - name: before_text
+      label: Message before the event starts
+      widget: text
+    - name: note
+      label: Note under the map
+      widget: text
+    - name: sections
+      label: Explanation sections (under the map)
+      widget: list
+      summary: '{{fields.heading}}'
+      fields:
+      - name: heading
+        label: Heading
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+        hint: Leave a blank line between paragraphs. Start a line with "- " to make a bullet. Use **two stars** for bold, and [link text](address) for a link. {delay} fills in the public delay in minutes.
+    - name: delay_minutes
+      label: Public delay (minutes)
+      hint: How far behind the public map runs, so teams can't follow each other live. 0 means fully live. Organizers always see live positions.
+      widget: number
+      value_type: int
+      min: 0
+      max: 720
+    - name: keep_test_drives
+      label: Allow test drives
+      hint: On means phones can send locations on days that aren't event days. Only organizers see those. Turn this off when testing is done.
+      widget: boolean
+      required: false
+    - name: tracking_days
+      label: Event days (these show on the public map)
+      hint: Keep them in order. The first one is matched to the Day 1 waypoints, and so on.
+      widget: list
+      summary: '{{fields.label}}: {{fields.date}}'
+      fields:
+      - name: date
+        label: Date (like 2027-05-12)
+        widget: string
+        pattern: ['^\d{4}-\d{2}-\d{2}$', 'Use the form 2027-05-12']
+      - name: label
+        label: Button text
+        widget: string
     - name: page_title
       label: Browser tab title
       widget: string

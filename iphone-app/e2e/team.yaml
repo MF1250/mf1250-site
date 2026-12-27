@@ -1,0 +1,24 @@
+# A team signs in and starts recording.
+appId: com.mf1250.app
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+    permissions: { location: always, notifications: allow }
+- extendedWaitUntil: { visible: "I’m on a team", timeout: 120000 }
+- takeScreenshot: shots/01-welcome
+- tapOn: "I’m on a team"
+# The field is ready to type in. The simulated phone can drop keys when its Mac is busy, so check, and type again if so.
+- retry:
+    maxRetries: 3
+    commands:
+      - extendedWaitUntil: { visible: { id: "team-code" }, timeout: 30000 }
+      - eraseText: 12
+      - inputText: ${CODE}
+      - extendedWaitUntil: { visible: { id: "team-code", text: "${CODE}" }, timeout: 30000 }
+- takeScreenshot: shots/02-code
+- tapOn: "Join the team"
+- extendedWaitUntil: { visible: "Start recording", timeout: 60000 }
+- takeScreenshot: shots/03-joined
+- tapOn: { text: "Start recording", retryTapIfNoChange: false, waitToSettleTimeoutMs: 1000 }
+- tapOn: { text: "Allow", optional: true, retryTapIfNoChange: false, waitToSettleTimeoutMs: 1000 }

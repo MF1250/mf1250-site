@@ -1,0 +1,17 @@
+html,body,#map{height:100%;margin:0;background:#14120f;overflow:hidden;overscroll-behavior:none}
+body{font-family:-apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.place{width:44px;height:44px;display:grid;place-items:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.place svg{display:block}
+.place.off svg{opacity:.55}
+.place.on{z-index:8}
+.place.on svg{transform:scale(1.35)}
+.hq{background:#003478;color:#fff;border:2px solid #fff;border-radius:8px;font-size:13px;font-weight:800;padding:4px 7px}
+.team{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--c);border:2.5px solid #fff;color:#fff;font-size:15px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.45);z-index:3}
+.team::after{content:'';position:absolute;inset:-7px}
+.team.late{border-style:dashed}
+.team.down{background:#4a4742;border-color:#ff6a5c;z-index:2}
+.team.on{z-index:9;outline:3px solid #1257c9;outline-offset:1px}
+.me{width:20px;height:20px;border-radius:50%;background:#1257c9;border:3px solid #fff;box-sizing:border-box;box-shadow:0 0 0 2px rgba(18,87,201,.35),0 2px 6px rgba(0,0,0,.5);z-index:7;pointer-events:none}
+.maplibregl-ctrl-top-right{top:62px}
+.maplibregl-ctrl-attrib{font-size:11px}
