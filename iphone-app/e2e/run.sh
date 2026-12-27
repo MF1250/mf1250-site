@@ -57,5 +57,6 @@ node -e '
 ' "$away" "$back" || { failed=1; rows; xcrun simctl spawn booted log show --last 8m --style compact --predicate 'process BEGINSWITH "Misfire"' | grep -iE 'locat|task|suspend|error|fault' | tail -60 | cut -c1-260 || true; }
 
 maestro test back.yaml || failed=1
+kill $driving && xcrun simctl terminate booted com.mf1250.app || true # so the next part can close the app quickly
 maestro test example.yaml || failed=1
 exit "${failed:-0}"
