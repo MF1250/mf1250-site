@@ -20,8 +20,8 @@ export default function Code() {
       <View style={{ gap: 16 }}>
         <T k="h1">What’s your team code?</T>
         <T k="soft">The organizers send one to each captain. Use it on the phone that stays in the car.</T>
-        {/* Shown exactly as typed. Adding the dash while someone types moves the cursor and scrambles the code. */}
-        <Field testID="team-code" label="Team code" value={code} onChangeText={(t) => { setCode(t); setError(''); }} error={error}
+        {/* No value here, so the app never changes the text while someone types. That scrambled codes on slow phones. */}
+        <Field testID="team-code" label="Team code" onChangeText={(t) => { setCode(t); setError(''); }} error={error}
           autoCapitalize="characters" autoCorrect={false} autoComplete="off" autoFocus placeholder="ABCD-2345" returnKeyType="go" onSubmitEditing={() => typed.length === 8 && void go()}
           style={{ fontFamily: F.rally, fontSize: 28, minHeight: 66, letterSpacing: 1 }} />
         <Btn busy={busy} disabled={typed.length < 8} onPress={() => void go()}>Join the team</Btn>

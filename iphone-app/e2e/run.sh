@@ -17,8 +17,6 @@ xcrun simctl install booted "$app"
 xcrun simctl launch booted com.mf1250.app
 sleep 30
 xcrun simctl io booted screenshot shots/00-first-open.png
-node drive.mjs & driving=$!
-trap 'kill $server $driving' EXIT
 
 # What the phone has saved, straight from the app's own database.
 saved() {
@@ -34,7 +32,10 @@ picture() { xcrun simctl io booted screenshot "shots/$1.png" 2> /dev/null || tru
 rows() { sqlite3 "$(xcrun simctl get_app_container booted com.mf1250.app data)/Documents/SQLite/misfire.db" 'SELECT * FROM route ORDER BY t;' || true; }
 
 maestro test -e CODE="$code" team.yaml || { echo 'The tapping stopped early. What the phone saves next shows whether it is recording.'; tail -40 "$(ls -t ~/.maestro/tests/*/maestro.log | head -1)" | cut -c1-300 || true; }
-sleep 30; saved 'Driving with the app open'
+# Not sooner: moving the phone keeps the Mac busy, and then it drops keys while typing the code.
+node drive.mjs & driving=$!
+trap 'kill $server $driving' EXIT
+sleep 45; saved 'Driving with the app open'
 picture 04-recording
 # Opening Settings puts the app in the background, like a driver going to another app.
 xcrun simctl launch booted com.apple.Preferences
