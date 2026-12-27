@@ -20,7 +20,7 @@ function placeAfter(driven) {
 }
 
 for (;;) {
-  const next = new Promise((r) => setTimeout(r, 2000));
+  const next = new Promise((r) => setTimeout(r, 4000));
   await run('xcrun', ['simctl', 'location', 'booted', 'set', placeAfter(((Date.now() - began) / 1000) * SPEED).join(',')])
     .catch((e) => console.log('Could not move the phone:', e.message));
   await next;
