@@ -1,0 +1,18 @@
+# A team signs in and starts recording.
+appId: com.mf1250.app
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+    permissions: { location: always, notifications: allow }
+- extendedWaitUntil: { visible: "I’m on a team", timeout: 120000 }
+- takeScreenshot: shots/01-welcome
+- tapOn: "I’m on a team"
+- tapOn: { id: "team-code" }
+- inputText: ${CODE}
+- takeScreenshot: shots/02-code
+- tapOn: "Join the team"
+- extendedWaitUntil: { visible: "Start recording", timeout: 60000 }
+- takeScreenshot: shots/03-joined
+- tapOn: { text: "Start recording", retryTapIfNoChange: false, waitToSettleTimeoutMs: 1000 }
+- tapOn: { text: "Allow", optional: true, waitToSettleTimeoutMs: 1000 }

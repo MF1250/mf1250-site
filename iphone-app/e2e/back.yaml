@@ -1,0 +1,6 @@
+# The team looks at the route it has driven.
+appId: com.mf1250.app
+---
+- tapOn: { text: "See the map", waitToSettleTimeoutMs: 1000 }
+- waitForAnimationToEnd: { timeout: 8000 }
+- takeScreenshot: shots/07-route-on-map

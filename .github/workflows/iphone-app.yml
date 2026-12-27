@@ -1,0 +1,94 @@
+# Builds the iPhone app and tries it on a simulated iPhone. It publishes nothing.
+name: iPhone app
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-qzeoex]
+    paths: [iphone-app/**, .github/workflows/iphone-app.yml]
+permissions:
+  contents: read
+concurrency:
+  group: iphone-app-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26-intel # the Apple-chip ones can run out, and then the job never starts
+    timeout-minutes: 90
+    env:
+      EXPO_PUBLIC_SERVER: http://localhost:4100
+    steps:
+      - uses: actions/checkout@v4
+      - id: made # the app as last built, unless something in it changed
+        uses: actions/cache@v4
+        with:
+          path: app.tgz
+          key: iphone-app-${{ hashFiles('iphone-app/package-lock.json', 'iphone-app/app.json', 'iphone-app/plugins/**', 'iphone-app/src/**', 'iphone-app/assets/**') }}
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run check && npm test
+        working-directory: iphone-app
+      - name: Make the Xcode project
+        if: steps.made.outputs.cache-hit != 'true'
+        working-directory: iphone-app
+        run: npx expo prebuild -p ios --no-install && cd ios && pod install
+      - name: Build
+        if: steps.made.outputs.cache-hit != 'true'
+        working-directory: iphone-app/ios
+        run: |
+          xcodebuild -version
+          set -o pipefail
+          xcodebuild -workspace *.xcworkspace -scheme "$(basename *.xcworkspace .xcworkspace)" -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS="$(uname -m)" \
+            > ../xcode.log 2>&1 || { grep -E "error:|\*\* BUILD" ../xcode.log | head -40; tail -30 ../xcode.log; exit 1; }
+      - run: tar czf app.tgz -C iphone-app/ios/build/Build/Products/Release-iphonesimulator --exclude='*.dSYM' .
+        if: steps.made.outputs.cache-hit != 'true'
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: app.tgz, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: xcode-log, path: iphone-app/xcode.log }
+
+  # Apart from the build, so a test that fails can run again without building for most of an hour.
+  simulator:
+    needs: build
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    env:
+      MAESTRO_CLI_NO_ANALYTICS: 1
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: 600000 # milliseconds. These Macs are slow to start it.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: app }
+      - run: mkdir app && tar xzf app.tgz -C app
+      - name: Start an iPhone
+        run: |
+          id=$(xcrun simctl list devices available -j | node -e 'const d=Object.entries(JSON.parse(require("fs").readFileSync(0)).devices).filter(([k])=>k.includes("iOS")).sort(([a],[b])=>a.localeCompare(b,"en",{numeric:true})).at(-1)[1];console.log((d.find(x=>/^iPhone \d+$/.test(x.name))??d.find(x=>/iPhone/.test(x.name))).udid)')
+          xcrun simctl boot "$id" && xcrun simctl bootstatus "$id"
+      - name: Get Maestro, which does the tapping
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors -o maestro.zip https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.14.0/maestro.zip
+          unzip -q maestro.zip -d "$HOME"
+          "$HOME/maestro/bin/maestro" --version
+          echo "$HOME/maestro/bin" >> "$GITHUB_PATH"
+      - name: Try it
+        run: iphone-app/e2e/run.sh app/*.app
+      - name: Put the pictures in the log
+        if: always()
+        run: |
+          xcrun simctl io booted screenshot iphone-app/e2e/shots/99-last.png || true
+          find "$HOME/.maestro" . -path '*shots/*.png' -not -path './iphone-app/e2e/shots/*' -exec cp {} iphone-app/e2e/shots/ \; || true
+          for f in iphone-app/e2e/shots/*.png; do
+            sips -Z 1000 -s format jpeg -s formatOptions 55 "$f" --out small.jpg > /dev/null
+            echo "PICTURE $(basename "$f" .png) $(base64 -i small.jpg | tr -d '\n')"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-test
+          path: |
+            iphone-app/e2e/shots
+            iphone-app/e2e/server.log

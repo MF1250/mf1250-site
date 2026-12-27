@@ -61,6 +61,7 @@ PAGES = [
     ('glovebox', 'Glovebox Guide', 'glovebox'),
     ('enter', 'Enter a Team', 'entry'),
     ('competitors', 'Current Competitors', 'competitors'),
+    ('live', 'Live Tracking', 'live'),
     ('media', 'Media/Updates', 'media'),
     ('contact', 'Contact', 'contact'),
     ('legal', 'Legal', 'legal'),
@@ -70,6 +71,8 @@ PAGES = [
 HIDDEN = [
     ('contact/thanks', 'contact_thanks'),
     ('enter/thanks', 'entry_thanks'),
+    ('live/connect', 'live_connect'),
+    ('live/organizer', 'live_organizer'),
     ('about', 'about'),
     ('schedule', 'schedule'),
     ('prize', 'prize'),
@@ -759,6 +762,101 @@ def contact_thanks(c):
 </section>
 </main>'''
 
+def live_map(c, organizer=False):
+    # static/live/live.js fills this in from /api/live (public) or /api/organizer.
+    up = '../../' if organizer else '../'
+    return f'''<link rel="stylesheet" href="{up}planner/vendor/maplibre-gl.css">
+<link rel="stylesheet" href="{up}live/live.css">
+<div id="live" data-root="{up}" data-mode="{'organizer' if organizer else 'public'}" data-before="{a(c['before_text'])}">
+  <p class="live-status" id="liveStatus" role="status">Loading the map…</p>
+  <div class="live-days" id="liveDays" role="group" aria-label="Day"></div>
+  <div class="live-grid">
+    <div id="liveMap" role="region" aria-label="Map of team positions"></div>
+    <div class="live-teams" id="liveTeams"></div>
+  </div>
+</div>
+<script src="{up}planner/vendor/maplibre-gl.js" defer></script>
+<script src="{up}planner/vendor/maplibre-contour.min.js" defer></script>
+<script src="{up}live/map-style.js" defer></script>
+{f'<script src="{up}live/vendor/qrcode.js" defer></script>' if organizer else ''}
+<script src="{up}live/live.js" defer></script>'''
+
+def live(c):
+    # {delay} in the text always matches the delay the public map really uses.
+    fill = lambda t: t.replace('{delay}', str(c['delay_minutes']))
+    jump = ''.join(f'<a href="#{slug(x["heading"])}">{e(x["heading"])}</a>' for x in c['sections'])
+    secs = ''.join(f'''
+      <section id="{slug(x['heading'])}"><h3>{e(x['heading'])}</h3><div class="body">{blocks(fill(x['text']))}</div></section>'''
+        for x in c['sections'])
+    return f'''<main>
+<section class="band live-page" id="live-tracking">
+  <div class="wrap">
+    {page_top(c, f'<p class="lead">{e(c["intro"])}</p>' if c.get('intro') else '')}
+    <nav class="jump" aria-label="About live tracking">{jump}</nav>
+    {live_map(c)}
+    <p class="note">{e(c['note'])}</p>
+    <div class="prose">{secs}
+    </div>
+  </div>
+</section>
+</main>'''
+
+def live_organizer(c):
+    return f'''<main>
+<section class="band live-page" id="live-organizer">
+  <div class="wrap">
+    <div class="kicker">Organizers only</div>
+    <h2>Live tracking control</h2>
+    <form class="form live-login" id="liveLogin">
+      <label>Organizer password<input type="password" id="liveKey" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Open</button>
+      <p class="warn" id="liveLoginError" role="alert" hidden></p>
+    </form>
+    <div id="liveInside" hidden>
+    {live_map(c, organizer=True)}
+    <h3 class="live-h">Breakdowns</h3>
+    <p class="mute">Pick the day above, then mark a team that broke down that day. Everyone will see it stopped at its last known spot.</p>
+    <div class="live-downs" id="liveDown"></div>
+    <h3 class="live-h">Connect the teams</h3>
+    <p class="mute">Each team scans its own code with the phone that stays in the car. Keep these private: anyone with a team's code can send a false location for that team.</p>
+    <div class="live-codes" id="liveCodes"></div>
+    <h3 class="live-h">Test drives</h3>
+    <p class="mute">Test drives on other days never show on the public map. When you are finished, you can erase the day you are looking at.</p>
+    <p><button class="btn ghost" type="button" id="liveErase">Erase this day</button></p>
+    </div>
+  </div>
+</section>
+</main>'''
+
+def live_connect(c):
+    return '''<main>
+<link rel="stylesheet" href="../../live/live.css">
+<section class="band live-page" id="live-connect">
+  <div class="wrap">
+    <div class="kicker">Live Tracking</div>
+    <h2 id="connectTeam">Connect your phone</h2>
+    <p class="lead" id="connectIntro">Do this once, on the one phone that will stay in the car.</p>
+    <ol class="live-steps">
+      <li><h3>Install the free app</h3><p>It is called Traccar Client.</p>
+        <p class="live-btns"><a class="btn" href="https://apps.apple.com/us/app/traccar-client/id843156974" target="_blank" rel="noopener">iPhone</a><a class="btn" href="https://play.google.com/store/apps/details?id=org.traccar.client" target="_blank" rel="noopener">Android</a></p></li>
+      <li><h3>Load your team's settings</h3><p>Open the app once, come back here, then tap this button and choose OK.</p>
+        <p class="live-btns"><a class="btn" id="connectApp">Connect this phone</a></p></li>
+      <li><h3>Allow location all the time</h3><p>Turn on Continuous tracking in the app. When the phone asks, allow location. Then set it to Always (iPhone) or Allow all the time (Android), with Precise location on. On Android, also turn off battery optimization for the app.</p></li>
+      <li><h3>Check that it works</h3><p id="connectCheck" class="live-check" role="status">Checking…</p></li>
+    </ol>
+    <h3 class="live-h">On the road</h3>
+    <ul class="bul">
+      <li>Keep the phone plugged in, and don't swipe the app closed.</li>
+      <li>No signal is fine. The phone saves your route and sends it when service comes back.</li>
+      <li>Turn tracking off when you reach camp each night and when you finish, then back on in the morning.</li>
+      <li>Live tracking and onX are both mandatory, every day. This app is only for the live map. Your onX track is for scoring, so record and submit that too.</li>
+      <li>This does not call for help. In an emergency call 911 or use a satellite SOS.</li>
+    </ul>
+  </div>
+</section>
+<script src="../../live/connect.js"></script>
+</main>'''
+
 def slug(t):
     return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 
@@ -788,14 +886,17 @@ def rules(c):
 
 BODY = {'home': home, 'about': about, 'route': route, 'scoring': scoring, 'schedule': schedule,
         'car': car, 'prize': prize, 'entry': entry, 'faq': faq, 'whatis': whatis, 'shop': shop,
-        'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'entry_thanks': entry_thanks, 'competitors': competitors, 'glovebox': glovebox, 'rules': rules, 'notfound': notfound}
+        'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'entry_thanks': entry_thanks, 'competitors': competitors, 'glovebox': glovebox, 'live': live, 'live_connect': live_connect, 'live_organizer': live_organizer, 'rules': rules, 'notfound': notfound}
 
 def build(d, name):
-    c = load({'contact_thanks': 'contact', 'entry_thanks': 'entry'}.get(name, name))
+    c = load({'contact_thanks': 'contact', 'entry_thanks': 'entry', 'live_connect': 'live', 'live_organizer': 'live'}.get(name, name))
     up = upto(d)
-    title = {'contact_thanks': 'Message sent · Misfire 1250', 'entry_thanks': 'Registration received · Misfire 1250'}.get(name, c['page_title'])
+    title = {'contact_thanks': 'Message sent · Misfire 1250', 'entry_thanks': 'Registration received · Misfire 1250',
+             'live_connect': 'Connect your phone · Misfire 1250', 'live_organizer': 'Live tracking control · Misfire 1250'}.get(name, c['page_title'])
     page = (head(d, title, c['page_description']) + '\n' + nav(d) + '\n\n' + BODY[name](c)
             + '\n\n' + footer(d) + f'\n<script src="{up}assets/site.js"></script>\n</body>\n</html>\n')
+    if name in ('live_connect', 'live_organizer'):
+        page = page.replace('initial-scale=1">\n', 'initial-scale=1">\n<meta name="robots" content="noindex">\n', 1)
     os.makedirs(os.path.join(OUT, d), exist_ok=True)
     with open(os.path.join(OUT, d, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(page)
@@ -821,6 +922,7 @@ def build_404():
 OFFLINE = ['', 'glovebox', 'rules', 'car', 'route', 'scoring', 'what-is-the-mf1250']
 
 def write(path, text):
+    os.makedirs(os.path.dirname(os.path.join(OUT, path)), exist_ok=True)
     with open(os.path.join(OUT, path), 'w', encoding='utf-8') as f:
         f.write(text)
 
@@ -849,6 +951,27 @@ def extras():
         write('sw.js', f.read().replace('__VERSION__', h.hexdigest()[:10]).replace('__KEEP__', json.dumps(keep)))
     print('built extras')
 
+def app_content():
+    """The words and places the iPhone app shows. The app checks this file when it opens, so changes
+    made in /admin or in content/ reach phones without a new version of the app."""
+    live_text = load('live')
+    keys = ('kind', 'code', 'name', 'll', 'day', 'difficulty', 'points', 'near', 'ele_ft')
+    write('app/content.json', json.dumps({
+        'dates': load('site')['nav_date'],
+        'days': [{**d, 'number': i + 1} for i, d in enumerate(live_text['tracking_days'])],
+        'delay': live_text['delay_minutes'],
+        'places': [{k: w[k] for k in keys if k in w} for w in PLAN['waypoints']]
+                  + [{'kind': 'hq', 'code': 'HQ', 'name': 'MF1250 Headquarters', 'll': [-111.1868, 45.72657], 'near': 'Start and finish, Bozeman area'}],
+        'schedule': {k: load('schedule')[k] for k in ('days', 'note')},
+        'rules': {k: load('rules')[k] for k in ('intro', 'sections')},
+        'gear': load('car')['gear'],
+        'emergency': load('glovebox')['emergency'],
+        'breakdown': load('glovebox')['breakdown'],
+        'prize': {k: load('prize')[k] for k in ('intro', 'facts')},
+        **load('app'),
+    }, ensure_ascii=False, separators=(',', ':')))
+    print('built app content')
+
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -859,6 +982,7 @@ def main():
         build(d, name)
     build_404()
     extras()
+    app_content()
 
 if __name__ == '__main__':
     main()

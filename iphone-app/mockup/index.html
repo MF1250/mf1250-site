@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Misfire 1250 iPhone app</title>
+<meta name="claude:search" content="A clickable version of the Misfire 1250 iPhone app, running in a browser. It opens on the app's first screen and plays an example Day 3 with made-up teams: route recording, offline map, standings, rules and guide, car trouble and organizer tools.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @font-face { font-family: Archivo; font-weight: 400; src: url(files/regular.ttf); }
+  @font-face { font-family: Archivo; font-weight: 700; src: url(files/bold.ttf); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { background: #003478; color: #fff; font: 17px/1.5 Archivo, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: clamp(28px, 6vw, 88px); overflow: hidden; }
+  aside { max-width: 330px; }
+  h1 { font: 700 38px/1.05 Archivo, system-ui, sans-serif; margin-bottom: 14px; }
+  p + p { margin-top: 12px; }
+  .phone { width: 414px; height: 868px; background: #0a0908; border-radius: 58px; padding: 12px; flex: none; transform: scale(var(--fit, 1)); margin: calc((var(--fit, 1) - 1) * 434px) calc((var(--fit, 1) - 1) * 207px); }
+  iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 46px; background: #12110f; }
+  @media (max-width: 760px) {
+    aside { display: none; }
+    body { background: #12110f; }
+    .phone { width: 100%; height: 100%; transform: none; margin: 0; border-radius: 0; padding: 0; }
+    iframe { border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <h1>The app, on an example Day 3</h1>
+  <p>This is the real app running in a browser. The teams, routes and scores are examples.</p>
+  <p>Tap Example at the top to switch between a team, a follower and an organizer.</p>
+  <p>Tap the green dot next to it to lose signal, and see what keeps working.</p>
+</aside>
+<div class="phone"><iframe src="app.html" title="Misfire 1250 app"></iframe></div>
+<script>
+  // A short window gets a smaller phone, not a squeezed app.
+  const fit = () => document.body.style.setProperty('--fit', Math.min(1, (innerHeight * 0.95) / 868));
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>
