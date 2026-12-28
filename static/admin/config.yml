@@ -691,7 +691,7 @@ collections:
       label: Search engine description
       widget: text
   - name: car
-    label: Car and Gear
+    label: Mandatory Equipment (and budget)
     file: content/car.json
     fields:
     - name: label
@@ -700,37 +700,56 @@ collections:
     - name: heading
       label: Heading
       widget: string
-    - name: paragraph_1
-      label: First paragraph
-      widget: text
-    - name: paragraph_2
-      label: Second paragraph (lighter)
-      widget: text
-    - name: budget
-      label: Budget list
-      widget: list
-      summary: '{{fields.item}}: {{fields.status}}'
-      fields:
-      - name: item
-        label: Item
-        widget: string
-      - name: status
-        label: Right-hand word (Counts, Free, Exempt)
-        widget: string
-      - name: counts
-        label: Counts toward the $1,250 (bright row)
-        widget: boolean
-        default: true
     - name: gear_heading
-      label: Equipment heading
+      label: Checklist heading
       widget: string
+    - name: gear_text
+      label: Text under the checklist heading
+      widget: text
     - name: gear
-      label: Required equipment
+      label: Mandatory equipment
       widget: list
       field:
         name: item
         label: Item
         widget: string
+    - name: budget_heading
+      label: Budget heading
+      widget: string
+    - name: paragraph_1
+      label: Budget paragraph
+      widget: text
+    - name: paragraph_2
+      label: Second budget paragraph (lighter)
+      widget: text
+    - name: free_heading
+      label: 'Free list heading'
+      widget: string
+    - name: counts_heading
+      label: 'Counts list heading'
+      widget: string
+    - name: budget
+      label: Budget lists
+      widget: list
+      summary: '{{fields.item}}: {{fields.detail}}'
+      fields:
+      - name: item
+        label: Group
+        widget: string
+      - name: detail
+        label: What's in it
+        widget: string
+      - name: counts
+        label: Counts toward the $1,250 (off = free list)
+        widget: boolean
+        default: true
+        required: false
+    - name: free_rule
+      label: Free replacement parts rule
+      widget: text
+    - name: spares_rule
+      label: Parts used during the event rule
+      widget: text
     - name: tool_heading
       label: 'Budget calculator: heading'
       widget: string
@@ -739,9 +758,6 @@ collections:
       widget: text
     - name: tool_note
       label: 'Budget calculator: note underneath'
-      widget: text
-    - name: gear_text
-      label: 'Text under the equipment heading'
       widget: text
     - name: page_title
       label: Browser tab title

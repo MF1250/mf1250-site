@@ -53,14 +53,14 @@ def blocks(t):
 PAGES = [
     ('', 'Home', 'home'),
     ('what-is-the-mf1250', 'What is the MF1250?', 'whatis'),
-    ('shop', 'Shop', 'shop'),
     ('route', 'Route', 'route'),
-    ('scoring', 'Scoring Calculator', 'scoring'),
-    ('rules', 'Rules and Regulations', 'rules'),
-    ('car', 'Car and Gear', 'car'),
-    ('glovebox', 'Glovebox Guide', 'glovebox'),
     ('enter', 'Enter a Team', 'entry'),
     ('competitors', 'Current Competitors', 'competitors'),
+    ('rules', 'Rules and Regulations', 'rules'),
+    ('shop', 'Shop', 'shop'),
+    ('scoring', 'Scoring Calculator', 'scoring'),
+    ('car', 'Mandatory Equipment', 'car'),
+    ('glovebox', 'Glovebox Guide', 'glovebox'),
     ('media', 'Media/Updates', 'media'),
     ('contact', 'Contact', 'contact'),
     ('legal', 'Legal', 'legal'),
@@ -96,8 +96,8 @@ def nav(cur):
   <ul class="pages" id="pages">{items}</ul>
 </nav>'''
 
-FOOT_LINKS = [('what-is-the-mf1250', 'What is the MF1250?'), ('route', 'Route'), ('planner', 'Map/Event Plan'), ('rules', 'Rules'),
-              ('car', 'Car and Gear'), ('glovebox', 'Glovebox Guide'), ('enter', 'Enter a Team'), ('contact', 'Contact'), ('legal', 'Legal')]
+FOOT_LINKS = [('what-is-the-mf1250', 'What is the MF1250?'), ('route', 'Route'), ('planner', 'Map/Event Plan'), ('enter', 'Enter a Team'),
+              ('rules', 'Rules'), ('car', 'Mandatory Equipment'), ('glovebox', 'Glovebox Guide'), ('contact', 'Contact'), ('legal', 'Legal')]
 
 def footer(cur):
     up = upto(cur)
@@ -427,9 +427,9 @@ def schedule(c):
 </main>'''
 
 def car(c):
-    ledger = ''.join(
-        f'\n        <div class="{"y" if r.get("counts") else "n"}"><span>{e(r["item"])}</span><span>{e(r["status"])}</span></div>'
-        for r in c['budget'])
+    ledger = lambda counts: ''.join(
+        f'\n        <div><b>{e(r["item"])}</b><span>{e(r["detail"])}</span></div>'
+        for r in c['budget'] if bool(r.get('counts')) == counts)
     gear = ''.join(f'<li><label><input type="checkbox" data-g="{a(slug(g))}"><span>{e(g)}</span></label></li>' for g in c['gear'])
     # The budget tool's categories follow the Cars section of the rules; they are set in static/assets/site.js.
     return f'''<main id="main">
@@ -437,17 +437,31 @@ def car(c):
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
     <h1>{e(c['heading'])}</h1>
+
+    <h2 class="h2b" id="gear-list">{e(c['gear_heading'])} <span class="cnt" id="gearCount"></span></h2>
+    <p class="mute">{e(c['gear_text'])}</p>
+    <ul class="gearlist tick" id="gear">{gear}</ul>
+
+    <h2 class="h2b" id="budget">{e(c['budget_heading'])}</h2>
     <div class="two">
+      <p>{e(c['paragraph_1'])}</p>
       <div>
-        <p>{e(c['paragraph_1'])}</p>
         <p class="mute">{e(c['paragraph_2'])}</p>
         <p><a href="../rules/#cars">Read the full car rules</a></p>
       </div>
-      <div class="ledger">{ledger}
+    </div>
+    <div class="two">
+      <div class="ledger what free"><h3>{e(c['free_heading'])}</h3>{ledger(False)}
+      </div>
+      <div class="ledger what"><h3>{e(c['counts_heading'])}</h3>{ledger(True)}
       </div>
     </div>
+    <div class="two">
+      <div>{blocks(c['free_rule'])}</div>
+      <div>{blocks(c['spares_rule'])}</div>
+    </div>
 
-    <h2 class="h2b" id="budget">{e(c['tool_heading'])}</h2>
+    <h2 class="h2b" id="calculator">{e(c['tool_heading'])}</h2>
     <p class="mute">{e(c['tool_text'])}</p>
     <div class="bud" id="bud">
       <div>
@@ -463,10 +477,6 @@ def car(c):
       </div>
     </div>
     <p class="note">{e(c['tool_note'])}</p>
-
-    <h2 class="h2b" id="gear-list">{e(c['gear_heading'])} <span class="cnt" id="gearCount"></span></h2>
-    <p class="mute">{e(c['gear_text'])}</p>
-    <ul class="gearlist tick" id="gear">{gear}</ul>
   </div>
 </section>
 </main>'''
@@ -500,7 +510,7 @@ def glovebox(c):
     <h2 class="h2b">{e(c['points_heading'])}</h2>
     <p class="mute">{e(c['points_text'])}</p>
     <div class="gdays">{days}</div>
-    <p style="margin-top:32px"><a class="btn ghost" href="../car/#gear-list">Gear checklist</a></p>
+    <p style="margin-top:32px"><a class="btn ghost" href="../car/#gear-list">Mandatory equipment checklist</a></p>
   </div>
 </section>
 </main>'''
@@ -648,9 +658,10 @@ def entry(c):
             <label><input type="radio" name="drivetrain" value="AWD"><span>AWD</span></label>
             <label><input type="radio" name="drivetrain" value="2WD"><span>2WD</span></label>
           </div></div>
-        <div class="row2">{field('purchase_price', 'Purchase price or proposed value ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}{field('parts_cost', 'Counted parts, modifications and paid labor ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}</div>
+        <div class="row2">{field('purchase_price', 'Purchase price or proposed value ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}{field('parts_cost', 'Modifications, paid labor and parts not on the free list ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}</div>
         <div class="total"><label>Total counted build cost ($1,250 max)<input type="text" name="total_cost" id="totalCost" readonly tabindex="-1" value="$0"></label><div class="gauge"><i id="regGauge"></i></div><p class="warn" id="overBudget" hidden>That's over the $1,250 limit.</p></div>
-        <label>Requested safety-repair exemptions (if any)<textarea name="exemptions" rows="3"></textarea></label>
+        <p class="help">Not sure what counts? <a href="../car/#budget" target="_blank" rel="noopener">See the free list</a>.</p>
+        <label>Free-list parts you've replaced (if any)<textarea name="exemptions" rows="3"></textarea></label>
       </fieldset>
 
       <fieldset><legend><span>4</span>Photo and proof of purchase</legend>

@@ -35,12 +35,12 @@
     },
     {
       "heading": "The cars",
-      "text": "Total budget: $1,250. Purchase price, upgrades and major repair parts count. Your own labor, approved safety repairs, registration, insurance, required safety gear and fuel don't.\n\nThe event is built for 4WD and AWD cars, but 2WD cars aren't banned, and 4WD or AWD isn't required to enter. The car must be insured, registered, street legal and approved by the committee. [See what counts toward the budget](../car/) or [read the full rules](../rules/).",
+      "text": "Total budget: $1,250. It covers the car plus modifications.\n\n- **Free:** Safety gear, cosmetics, your own labor, and stock replacements for worn or broken parts on the free list, like brakes, tires, ball joints and basic maintenance.\n- **Counts:** The purchase price, upgrades, paid labor and any part that isn't on the free list, even if it's stock.\n- **During the event:** Spares are free to carry. If you use one, its value comes out of any prize money you win, unless it's on the free list.\n\n[See the full free list](../car/#budget) or [read the full rules](../rules/#cars).\n\nThe event is built for 4WD and AWD cars, but 2WD cars aren't banned, and 4WD or AWD isn't required to enter. The car must be insured, registered, street legal and approved by the committee.",
       "show_prize_calculator": false
     },
     {
       "heading": "Entry and prize",
-      "text": "Entry is $250 per team. $200 of every entry goes into the prize pot, split between the top three teams:\n\n- **1st place:** 60% of the pot\n- **2nd place:** 25% of the pot\n- **3rd place:** 15% of the pot\n\nThe other $50 helps cover event costs.",
+      "text": "Entry is $250 per team. $200 of every entry goes into the prize pot, split between the top three teams:\n\n- **1st place:** 60% of the pot\n- **2nd place:** 25% of the pot\n- **3rd place:** 15% of the pot\n\nThe other $50 helps cover event costs. The value of any replacement parts you use during the event comes out of your share, unless they're on the [free list](../car/#budget).",
       "show_prize_calculator": true
     },
     {

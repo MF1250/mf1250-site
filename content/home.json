@@ -32,33 +32,33 @@
   "hero_button": "Enter a team",
   "hero_button_2": "How it works",
   "countdown_date": "2027-05-12",
-  "how_heading": "How it works.",
+  "how_heading": "How it works:",
   "how": [
     {
-      "title": "Find it.",
-      "text": "Buy a car for $1,250 or less. Upgrades and repair parts count too. Your own labor, required gear and approved safety repairs don't."
+      "title": "Find it:",
+      "text": "Your car and its modifications have to fit in $1,250. Safety gear and basic stock replacements, like brakes, tires and maintenance, are free."
     },
     {
-      "title": "Drive it.",
+      "title": "Drive it:",
       "text": "Four days through western Montana, from one Hideout to the next. Pick your own legal roads. Dirt pays double."
     },
     {
-      "title": "Score it.",
+      "title": "Score it:",
       "text": "Earn points for miles, for three optional waypoints a day and for finishing each stage. Speed earns nothing."
     },
     {
-      "title": "Split it.",
+      "title": "Split it:",
       "text": "$200 of every $250 entry goes in the pot. First takes 60%, second 25% and third 15%."
     }
   ],
-  "route_heading": "Four days. Three Hideouts. One big loop.",
+  "route_heading": "Four days. Three Hideouts. One big loop:",
   "route_text": "Start and finish near Bozeman. In between: the Pioneers, the Bitterroot, the Mission and Swan country, and the Continental Divide. Nobody hands you a route. You find your own.",
   "route_button": "See all four days",
-  "points_heading": "What a perfect day is worth.",
+  "points_heading": "What a perfect day is worth:",
   "points_text": "One finished stage pays more than a full day of dirt miles. Keep the car running.",
   "points_button": "Plan your points",
-  "field_heading": "The field so far.",
-  "news_heading": "Latest.",
+  "field_heading": "The field so far:",
+  "news_heading": "Latest:",
   "end_heading": "Got a car you don't trust?",
   "end_text": "Registration is open. You don't pay anything until February or March 2027.",
   "end_button": "Enter a team"

@@ -75,7 +75,7 @@
         },
         {
           "title": "Payment",
-          "text": "Prize money will be paid within seven days after results become final. Payment will be made to each prize-winning team's designated captain, who is responsible for distributing it among teammates."
+          "text": "Prize money will be paid within seven days after results become final, less the value of any parts deducted under the Parts Used During the Event rule. Payment will be made to each prize-winning team's designated captain, who is responsible for distributing it among teammates."
         },
         {
           "title": "Disqualification",
@@ -93,19 +93,31 @@
       "rules": [
         {
           "title": "Vehicle Budget",
-          "text": "Each vehicle must have a total cost of no more than $1,250, including its purchase price, modifications, and nonexempt repair parts installed before or during the event."
+          "text": "Each vehicle must have a total cost of no more than $1,250, including its purchase price, all modifications, and every replacement part installed before the event that is not on the Free Parts list. Parts not on that list count even if they are stock."
         },
         {
-          "title": "Budget Exceptions",
-          "text": "Registration, insurance, required safety equipment, and committee-approved safety repairs do not count toward the budget. Safety repairs may include tires, brakes, seat belts, and lights. Performance upgrades do not qualify as safety repairs."
+          "title": "Free Parts",
+          "text": "These parts do not count toward the budget: brakes (pads, shoes, rotors, drums, calipers, wheel cylinders, lines, and master cylinder); one set of stock-size tires plus a spare; ball joints, tie rod ends, wheel bearings, CV axles, and U-joints; fuel lines and hoses; windshield and mirrors; and battery, fluids, filters, belts, coolant hoses, spark plugs, and wiper blades. Each must be an off-the-shelf, stock-spec part that replaces a worn or broken one. Teams must keep the receipt and a photo of the old part."
+        },
+        {
+          "title": "Other Free Items",
+          "text": "Safety gear, seat belts, lights, horn, paint, wraps, decals, decorations, registration, and insurance do not count toward the budget."
+        },
+        {
+          "title": "Parts That Count",
+          "text": "Everything else counts, including the engine, transmission, transfer case, differential, axles, and driveshafts; radiator, water pump, alternator, and starter; shocks, struts, springs, control arms, bushings, hubs, and front-end kits; exhaust and body parts; and upgrades such as wheels, oversized tires, and anything better than stock."
+        },
+        {
+          "title": "Parts Used During the Event",
+          "text": "Spare parts are free to carry. If a team uses a replacement part during the event, its value is deducted from any prize money the team wins instead of counting toward the budget, unless it is on the Free Parts list. The team keeps its place and any non-cash prizes. Deducted money goes back into the event."
         },
         {
           "title": "Cost Verification",
-          "text": "Teams must provide documentation of purchase and modification costs upon request. Already-owned or donated vehicles and parts must be assigned a reasonable value approved by the committee. Selling removed parts does not increase the allowable budget."
+          "text": "Teams must provide documentation of purchase and modification costs upon request. Already-owned or donated vehicles and parts must be assigned a reasonable value approved by the committee. Selling removed parts, including parts replaced for free, does not increase the allowable budget."
         },
         {
           "title": "Team Labor",
-          "text": "Labor performed by team members is free and does not count toward the budget. Paid labor counts unless it relates to an approved safety repair."
+          "text": "Labor performed by team members is free and does not count toward the budget. Paid labor counts unless it is for a part on the Free Parts list."
         },
         {
           "title": "Drivetrain",
@@ -137,7 +149,7 @@
         },
         {
           "title": "Committee Authority",
-          "text": "The committee has final authority over vehicle eligibility, budget valuations, exemptions, and rule interpretations. Teams should obtain approval before making purchases or modifications that could affect eligibility."
+          "text": "The committee has final authority over vehicle eligibility, budget valuations, what qualifies as free, and rule interpretations. Teams should obtain approval before making purchases or modifications that could affect eligibility."
         }
       ]
     },
@@ -267,7 +279,7 @@
         },
         {
           "title": "Outside Assistance",
-          "text": "Teams may receive repair assistance from fellow participants, friends, or commercial shops. Unpaid assistance does not count toward the vehicle budget. Purchased or donated parts and paid labor remain subject to the vehicle budget rules. Helping another team does not automatically reduce either team's score."
+          "text": "Teams may receive repair assistance from fellow participants, friends, or commercial shops. Unpaid assistance does not count toward the vehicle budget. Paid labor remains subject to the vehicle budget rules, and purchased or donated parts follow the Parts Used During the Event rule. Helping another team does not automatically reduce either team's score."
         },
         {
           "title": "Support Vehicles",
@@ -275,7 +287,7 @@
         },
         {
           "title": "Participant Expenses",
-          "text": "Unless expressly included by organizers, teams are responsible for their own fuel, food, lodging, camping fees, navigation subscriptions, repairs, and recovery costs. Fuel, food, lodging, camping, navigation subscriptions, and towing do not count toward the $1,250 vehicle budget. Repair parts and labor remain subject to the budget rules."
+          "text": "Unless expressly included by organizers, teams are responsible for their own fuel, food, lodging, camping fees, navigation subscriptions, repairs, and recovery costs. Fuel, food, lodging, camping, navigation subscriptions, and towing do not count toward the $1,250 vehicle budget. Paid labor remains subject to the vehicle budget rules, and replacement parts follow the Parts Used During the Event rule."
         },
         {
           "title": "Safe Conduct",
