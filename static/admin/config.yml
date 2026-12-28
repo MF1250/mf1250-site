@@ -123,6 +123,7 @@ collections:
     - name: points_text
       label: 'Points section: text'
       widget: text
+      required: false
       hint: 'The 1,400 total and its bar are built into the page; ask Claude to change those.'
     - name: points_button
       label: 'Points section: button'

@@ -261,8 +261,8 @@ def home(c):
   <div class="wrap">
     <div class="ptop"><h2>{e(c['points_heading'])}</h2><span class="num">1,400</span></div>
     <div class="pbar grow"><div style="flex:500"><b>500</b><span>Finish the stage</span></div><div style="flex:600"><b>600</b><span>All three waypoints</span></div><div style="flex:300"><b>300</b><span>300 dirt miles</span></div></div>
-    <p class="mute">{e(c['points_text'])}</p>
-    <p><a class="btn ghost" href="scoring/">{e(c['points_button'])}</a></p>
+    {f'<p class="mute">{e(c["points_text"])}</p>' if c.get('points_text') else ''}
+    <p{'' if c.get('points_text') else ' style="margin-top:28px"'}><a class="btn ghost" href="scoring/">{e(c['points_button'])}</a></p>
   </div>
 </section>
 
