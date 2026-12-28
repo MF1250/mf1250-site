@@ -71,7 +71,7 @@
         },
         {
           "title": "Final Results",
-          "text": "Preliminary scores will be posted after the event. Teams have 24 hours after posting to submit scoring disputes to the committee. Results become final once all timely disputes have been resolved."
+          "text": "Preliminary scores will be posted after the event. Teams have 24 hours after posting to submit scoring disputes to the rally committee. Results become final once all timely disputes have been resolved."
         },
         {
           "title": "Payment",
@@ -89,7 +89,7 @@
     },
     {
       "title": "Cars",
-      "intro": "These rules are intended to keep competition fair, encourage creativity, and preserve the spirit of the MF1250. All vehicles must be insured, registered, street legal, and approved for entry by the MF1250 committee.",
+      "intro": "These rules are intended to keep competition fair, encourage creativity, and preserve the spirit of the MF1250. All vehicles must be insured, registered, street legal, and approved for entry by the rally committee.",
       "rules": [
         {
           "title": "Vehicle Budget",
@@ -97,7 +97,7 @@
         },
         {
           "title": "Calculated Competition Value",
-          "text": "Purchase price + replacement parts not on the Free Parts list + modifications + paid labor − (aftermarket components sold off the vehicle × 0.25) = calculated competition value. Teams must provide proof of the sale price for any component sold. For example, a Crown Victoria bought for $900, given a $150 radiator and $250 oversized tires, with its aftermarket wheels sold for $400, comes to $900 + $150 + $250 − ($400 × 0.25) = $1,200."
+          "text": "Purchase price + replacement parts not on the Free Parts list + modifications + paid labor − (aftermarket components sold off the vehicle × 0.25, up to $750) = calculated competition value. The credit for sold components is capped at $750. Teams must provide proof of the sale price for any component sold. For example, a Crown Victoria bought for $900, given a $150 radiator and $250 oversized tires, with its aftermarket wheels sold for $400, comes to $900 + $150 + $250 − ($400 × 0.25) = $1,200."
         },
         {
           "title": "Free Parts",
@@ -117,7 +117,7 @@
         },
         {
           "title": "Cost Verification",
-          "text": "Teams must provide documentation of purchase and modification costs upon request. Already-owned or donated vehicles and parts must be assigned a reasonable value approved by the committee. Only aftermarket components sold off the vehicle earn the 25% credit in the Calculated Competition Value. Selling original parts, or old parts replaced for free, does not."
+          "text": "Teams must provide documentation of purchase and modification costs upon request. Already-owned or donated vehicles and parts must be assigned a reasonable value approved by the rally committee. Only aftermarket components sold off the vehicle earn the 25% credit in the Calculated Competition Value. Selling original parts, or old parts replaced for free, does not."
         },
         {
           "title": "Team Labor",
@@ -145,15 +145,15 @@
         },
         {
           "title": "Inspection and Approval",
-          "text": "The committee may inspect any vehicle before or during the event. Initial approval does not prevent a vehicle from being removed if it becomes unsafe or is found to violate the rules."
+          "text": "The rally committee may inspect any vehicle before or during the event. Initial approval does not prevent a vehicle from being removed if it becomes unsafe or is found to violate the rules."
         },
         {
           "title": "Public-Road Conduct",
           "text": "MF1250 is not a speed race. Participants must obey traffic laws, posted speed limits, road closures, and property-access restrictions. No points are awarded for speed or finishing first."
         },
         {
-          "title": "Committee Authority",
-          "text": "The committee has final authority over vehicle eligibility, budget valuations, what qualifies as free, and rule interpretations. Teams should obtain approval before making purchases or modifications that could affect eligibility."
+          "title": "Rally Committee Authority",
+          "text": "The rally committee has final authority over vehicle eligibility, budget valuations, what qualifies as free, and rule interpretations. Teams should obtain approval before making purchases or modifications that could affect eligibility."
         }
       ]
     },
@@ -233,7 +233,7 @@
         },
         {
           "title": "Required Route Tracking",
-          "text": "Teams must record their entire drive each day using onX Offroad and submit the recorded track to organizers for scoring. Any tracking failure must be reported promptly. Missing or incomplete tracks will be reviewed by the committee and may affect the team's score."
+          "text": "Teams must record their entire drive each day using onX Offroad and submit the recorded track to organizers for scoring. Any tracking failure must be reported promptly. Missing or incomplete tracks will be reviewed by the rally committee and may affect the team's score."
         },
         {
           "title": "Other Scoring Categories",
@@ -259,7 +259,7 @@
         },
         {
           "title": "Team Requirements",
-          "text": "Each team must designate a captain as its primary contact. All drivers must hold a valid driver's license. Each participant must have a designated seat and working seat belt. Team membership changes require committee approval."
+          "text": "Each team must designate a captain as its primary contact. All drivers must hold a valid driver's license. Each participant must have a designated seat and working seat belt. Team membership changes require rally committee approval."
         },
         {
           "title": "Vehicle Substitutions",
@@ -307,7 +307,7 @@
         },
         {
           "title": "Rule Violations",
-          "text": "The committee may issue warnings, disallow affected points, or disqualify a team based on the severity and intent of a violation. Deliberate cheating, impaired driving, and serious or repeated dangerous conduct are grounds for immediate removal. Teams will be informed of the violation and resulting decision."
+          "text": "The rally committee may issue warnings, disallow affected points, or disqualify a team based on the severity and intent of a violation. Deliberate cheating, impaired driving, and serious or repeated dangerous conduct are grounds for immediate removal. Teams will be informed of the violation and resulting decision."
         },
         {
           "title": "Route Changes and Event Interruptions",

@@ -65,10 +65,10 @@ if($('bud')){
 /* budget tool. Which costs count follows the Cars section of the rules. */
 const KIND=[['part','Upgrade, or part not on the free list',1],['paid','Paid labor',1],['safe','Free-list part, or paid labor for one',0],['gear','Safety equipment or cosmetics',0],['reg','Registration or insurance',0],['sold','Aftermarket part sold (25% back)',-.25]];
 const s=store.get('budget',null)||{};s.price=+s.price||0;s.items=Array.isArray(s.items)?s.items:[];const box=$('items');
-const calc=()=>{let used=s.price,free=0,back=0;s.items.forEach(i=>{const k=KIND.find(k=>k[0]===i.k)||KIND[0];const v=+i.c||0;k[2]<0?back-=v*k[2]:k[2]?used+=v:free+=v});const left=1250-used+back,over=left<0;
+const calc=()=>{let used=s.price,free=0,back=0;s.items.forEach(i=>{const k=KIND.find(k=>k[0]===i.k)||KIND[0];const v=+i.c||0;k[2]<0?back-=v*k[2]:k[2]?used+=v:free+=v});back=Math.min(750,back);const left=1250-used+back,over=left<0;
   $('left').textContent=money(Math.abs(left));$('leftNote').textContent=over?'over the $1,250 limit':'left to spend';$('bud').querySelector('.meter').classList.toggle('over',over);
   $('gauge').style.width=Math.max(0,Math.min(100,(used-back)/12.5))+'%';
-  $('budRows').innerHTML=[['Counts toward the $1,250',used],["Doesn't count",free],...(back?[['Sold parts credit, 25%',-back]]:[])].map(r=>`<div><span>${r[0]}</span><b>${money(r[1])}</b></div>`).join('');store.set('budget',s)};
+  $('budRows').innerHTML=[['Counts toward the $1,250',used],["Doesn't count",free],...(back?[['Sold parts credit, 25% up to $750',-back]]:[])].map(r=>`<div><span>${r[0]}</span><b>${money(r[1])}</b></div>`).join('');store.set('budget',s)};
 const row=(it,focus)=>{const d=document.createElement('div');d.className='item';
   d.innerHTML=`<input aria-label="What is it?" placeholder="What is it?" maxlength="60"><span class="dol"><input type="number" aria-label="Cost in dollars" placeholder="0" min="0" step="1" inputmode="numeric"></span><button type="button" class="x" aria-label="Remove">×</button><select aria-label="Kind of cost">${KIND.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('')}</select>`;
   const [n,c]=d.querySelectorAll('input'),k=d.querySelector('select');n.value=it.n||'';c.value=it.c||'';k.value=it.k||'part';
@@ -143,7 +143,7 @@ $('teams').addEventListener('input',pot);pot();
  f.addEventListener('input',()=>{save();steps()});f.addEventListener('change',()=>{save();steps()});
  q('#wipe').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(_){}f.reset();location.reload()});
  const pic=q('[name=vehicle_photo]'),prev=q('.prev');pic.addEventListener('change',()=>{const x=pic.files[0];if(prev.src)URL.revokeObjectURL(prev.src);prev.hidden=!x;if(x)prev.src=URL.createObjectURL(x)});prev.addEventListener('error',()=>prev.hidden=true);
- const tot=()=>{const t=(+q('[name=purchase_price]').value||0)+(+q('[name=parts_cost]').value||0)-(+q('[name=parts_sold]').value||0)*.25;q('#totalCost').value=money(t);q('#overBudget').hidden=t<=1250;const g=q('#regGauge');g.style.width=Math.max(0,Math.min(100,t/12.5))+'%';g.classList.toggle('over',t>1250)};
+ const tot=()=>{const t=(+q('[name=purchase_price]').value||0)+(+q('[name=parts_cost]').value||0)-Math.min(750,(+q('[name=parts_sold]').value||0)*.25);q('#totalCost').value=money(t);q('#overBudget').hidden=t<=1250;const g=q('#regGauge');g.style.width=Math.max(0,Math.min(100,t/12.5))+'%';g.classList.toggle('over',t>1250)};
  ['purchase_price','parts_cost','parts_sold'].forEach(n=>q(`[name=${n}]`).addEventListener('input',tot));tot();
  const own=q('#ownedBox'),proof=q('[name=proof_of_purchase]'),vd=q('#valueDetails');
  const ownSet=()=>{vd.hidden=!own.checked;proof.required=!own.checked;vd.querySelector('textarea').required=own.checked};

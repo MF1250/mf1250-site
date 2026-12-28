@@ -660,7 +660,7 @@ def entry(c):
             <label><input type="radio" name="drivetrain" value="2WD"><span>2WD</span></label>
           </div></div>
         <div class="row2">{field('purchase_price', 'Purchase price or proposed value ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}{field('parts_cost', 'Modifications, paid labor and parts not on the free list ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}</div>
-        <div class="row2">{field('parts_sold', 'Aftermarket components sold off the car, total sale price ($)', 'number', req=False, extra=' min="0" step="1" inputmode="numeric"', hint='25% of this comes back to your budget. Keep proof of the sale.')}</div>
+        <div class="row2">{field('parts_sold', 'Aftermarket components sold off the car, total sale price ($)', 'number', req=False, extra=' min="0" step="1" inputmode="numeric"', hint='25% of this comes back to your budget, up to $750. Keep proof of the sale.')}</div>
         <div class="total"><label>Calculated competition value ($1,250 max)<input type="text" name="total_cost" id="totalCost" readonly tabindex="-1" value="$0"></label><div class="gauge"><i id="regGauge"></i></div><p class="warn" id="overBudget" hidden>That's over the $1,250 limit.</p></div>
         <p class="help">Not sure what counts? <a href="../car/#budget" target="_blank" rel="noopener">See the free list</a>.</p>
         <label>Free-list parts you've replaced (if any)<textarea name="exemptions" rows="3"></textarea></label>
@@ -671,7 +671,7 @@ def entry(c):
         <div class="files">{photos}</div>
         <label class="file wide">Proof of purchase: bill of sale or receipt showing the vehicle and price<input type="file" name="proof_of_purchase" accept="image/*,application/pdf"></label>
         <label class="check"><input type="checkbox" name="owned_or_donated" value="Yes" id="ownedBox"><span>Already owned or donated (no bill of sale)</span></label>
-        <label id="valueDetails" hidden>Proposed value and supporting details for committee approval<textarea name="value_details" rows="3"></textarea></label>
+        <label id="valueDetails" hidden>Proposed value and supporting details for rally committee approval<textarea name="value_details" rows="3"></textarea></label>
         <p class="warn" id="sizeWarn" hidden></p>
       </fieldset>
 
