@@ -63,7 +63,7 @@ calc();
 
 if($('bud')){
 /* budget tool. Which costs count follows the Cars section of the rules. */
-const KIND=[['part','Upgrade or repair part',1],['paid','Paid labor',1],['safe','Safety repair: tires, brakes, belts, lights (needs approval)',0],['gear','Required safety gear',0],['reg','Registration or insurance',0]];
+const KIND=[['part','Upgrade, or part not on the free list',1],['paid','Paid labor',1],['safe','Free-list part, or paid labor for one',0],['gear','Safety gear or cosmetics',0],['reg','Registration or insurance',0]];
 const s=store.get('budget',null)||{};s.price=+s.price||0;s.items=Array.isArray(s.items)?s.items:[];const box=$('items');
 const calc=()=>{let used=s.price,free=0;s.items.forEach(i=>{const k=KIND.find(k=>k[0]===i.k)||KIND[0];k[2]?used+=+i.c||0:free+=+i.c||0});const left=1250-used,over=left<0;
   $('left').textContent=money(Math.abs(left));$('leftNote').textContent=over?'over the $1,250 limit':'left to spend';$('bud').querySelector('.meter').classList.toggle('over',over);
