@@ -93,7 +93,7 @@
       "rules": [
         {
           "title": "Vehicle Budget",
-          "text": "Each vehicle must have a calculated competition value of no more than $1,250. It includes the purchase price, all modifications, paid labor, and every replacement part installed before or during the event that is not on the Free Parts list. Parts not on that list count even if they are OEM."
+          "text": "Each vehicle must start the event with a calculated competition value of no more than $1,250. It includes the purchase price, all modifications, paid labor, and every replacement part that is not on the Free Parts list. Parts not on that list count even if they are OEM. Replacement parts used during the event also add to this value and follow the Parts Used During the Event rule."
         },
         {
           "title": "Calculated Competition Value",
@@ -263,7 +263,7 @@
         },
         {
           "title": "Vehicle Substitutions",
-          "text": "Teams must compete in their approved vehicle. Replacement vehicles may be used to continue traveling with the group only with organizer approval and are not eligible to earn competition points."
+          "text": "Teams must compete in their approved vehicle. Replacement vehicles may be used to continue traveling with the group only with rally committee approval and are not eligible to earn competition points."
         },
         {
           "title": "Daily Check-In",
