@@ -337,7 +337,7 @@ def route(c):
       <div class="cards">{day_cards()}
       </div>
     </div>
-    <p class="note">{e(c['map_note'])}</p>
+    <p class="note mapnote">{e(c['map_note'])}</p>
     <div class="tool">
       <p><b>{e(c['tool_title'])}</b>{e(c['tool_text'])}</p>
       <a class="btn" href="../planner/">{e(c['tool_button'])}</a>
