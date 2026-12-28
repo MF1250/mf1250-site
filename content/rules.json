@@ -75,7 +75,7 @@
         },
         {
           "title": "Payment",
-          "text": "Prize money will be paid within seven days after results become final, less the value of any parts deducted under the Parts Used During the Event rule. Payment will be made to each prize-winning team's designated captain, who is responsible for distributing it among teammates."
+          "text": "Prize money will be paid within seven days after results become final, less any amount deducted under the Parts Used During the Event rule. Payment will be made to each prize-winning team's designated captain, who is responsible for distributing it among teammates."
         },
         {
           "title": "Disqualification",
@@ -93,11 +93,11 @@
       "rules": [
         {
           "title": "Vehicle Budget",
-          "text": "Each vehicle must have a calculated competition value of no more than $1,250. It includes the purchase price, all modifications, paid labor, and every replacement part installed before the event that is not on the Free Parts list. Parts not on that list count even if they are OEM."
+          "text": "Each vehicle must have a calculated competition value of no more than $1,250. It includes the purchase price, all modifications, paid labor, and every replacement part installed before or during the event that is not on the Free Parts list. Parts not on that list count even if they are OEM."
         },
         {
           "title": "Calculated Competition Value",
-          "text": "Purchase price + replacement parts not on the Free Parts list + modifications + paid labor − (aftermarket components sold off the vehicle × 0.25) = calculated competition value. Teams must provide proof of the sale price for any component sold."
+          "text": "Purchase price + replacement parts not on the Free Parts list + modifications + paid labor − (aftermarket components sold off the vehicle × 0.25) = calculated competition value. Teams must provide proof of the sale price for any component sold. For example, a Crown Victoria bought for $900, given a $150 radiator and $250 oversized tires, with its aftermarket wheels sold for $400, comes to $900 + $150 + $250 − ($400 × 0.25) = $1,200."
         },
         {
           "title": "Free Parts",
@@ -113,7 +113,7 @@
         },
         {
           "title": "Parts Used During the Event",
-          "text": "Spare parts are free to carry. If a team uses a replacement part during the event, its value is deducted from any prize money the team wins instead of counting toward the budget, unless it is on the Free Parts list. The team keeps its place and any non-cash prizes. Deducted money goes back into the event. For example, a 1st place team that replaced a $120 alternator during the event receives its share of the prize pool minus $120 and is still the 1st place team."
+          "text": "Spare parts are free to carry. If a team uses a replacement part during the event that is not on the Free Parts list, its value is added to the vehicle's calculated competition value. If that puts the vehicle over $1,250, only the amount over $1,250 is deducted from any prize money the team wins. Prize share − amount over $1,250 = payout. The team keeps its place and any non-cash prizes. Deducted money goes back into the event. For example, a $1,200 Crown Victoria that needs a $120 alternator during the event comes to $1,320, which is $70 over. If that team wins and the 1st place share is $1,200, it receives $1,130 and is still the 1st place team."
         },
         {
           "title": "Cost Verification",

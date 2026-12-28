@@ -23,7 +23,7 @@
     "Two-way radio on the organizers' channel"
   ],
   "budget_heading": "What counts toward the $1,250",
-  "formula": "Your car's total value has to come to $1,250 or less. Here's how to work it out:\n\n**Purchase price + replacement parts not on the free list + modifications + paid labor − (aftermarket components sold off the car × 0.25) = calculated competition value**",
+  "formula": "Your car's total value has to come to $1,250 or less. Here's how to work it out:\n\n**Purchase price + replacement parts not on the free list + modifications + paid labor − (aftermarket components sold off the car × 0.25) = calculated competition value**\n\n**Example:** You buy a Crown Victoria for $900. You add a $150 radiator and $250 oversized tires, and sell its aftermarket wheels for $400. That's $900 + $150 + $250 − ($400 × 0.25) = **$1,200**. You're under budget.",
   "paragraph_1": "The budget covers the car plus modifications. If a part isn't on the free list, it counts, even if it's OEM. The event is built for 4WD and AWD cars, but 2WD cars aren't banned, and 4WD or AWD isn't required to enter.",
   "paragraph_2": "All cars must be insured, registered, street legal and approved for entry by the race committee. They need plates, safe tires, working brakes, lights, horn, wipers and a seat belt for everyone aboard. Paint yours, theme it, decorate it. Just no racing numbers, and nothing that blocks lights, plates or your view.",
   "free_heading": "Free",
@@ -111,8 +111,8 @@
     }
   ],
   "free_rule": "**Free replacement parts** must be off-the-shelf and OEM-spec, and replace a worn or broken part. Keep the receipt and a photo of the old part. Selling the old part earns no budget credit.",
-  "spares_rule": "**Parts used during the event:** Spares are free to carry. If you use a replacement part during the event, its value comes out of any prize money you win instead of your budget, unless it's on the free list. You keep your place and any non-cash prizes. Deducted money goes back into the event.",
+  "spares_rule": "**Parts used during the event:** Spares are free to carry. If you use a replacement part that isn't on the free list, it adds to your car's total value. If that puts your car over $1,250, the amount over comes out of any prize money you win. You keep your place and any non-cash prizes. Deducted money goes back into the event.\n\n**Example:** The $1,200 Crown Victoria above needs a $120 alternator during the event. Its total value goes to $1,320, which is $70 over. With ten teams, 1st place's share is $1,200, so a winning team gets $1,200 − $70 = **$1,130** and still claims 1st place.",
   "tool_heading": "Does it make budget?",
   "tool_text": "Add what you paid and what you've put into it. We'll sort what counts.",
-  "tool_note": "This is an estimate, saved only on this device. Leave out replacement parts used during the event; those come out of prize money. The committee has the final say on what counts and what a car or part is worth."
+  "tool_note": "This is an estimate, saved only on this device. During the event, add any replacement part you use that isn't on the free list. The committee has the final say on what counts and what a car or part is worth."
 }
