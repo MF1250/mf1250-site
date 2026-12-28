@@ -347,18 +347,13 @@ def route(c):
 </main>'''
 
 def scoring_detail(c):
-    if not c.get('sections') and not c.get('tips'):
+    if not c.get('sections'):
         return ''
     secs = ''.join(f'''
-      <section><h3>{e(x['heading'])}</h3><div class="body">{blocks(x['text'])}</div></section>''' for x in c.get('sections') or [])
-    tips = ''
-    if c.get('tips'):
-        lis = ''.join(f'<li>{inline(t)}</li>' for t in c['tips'])
-        tips = f'''
-      <section><h3>{e(c.get('tips_heading') or '')}</h3><div class="body"><ul class="bul">{lis}</ul></div></section>'''
+      <section><h3>{e(x['heading'])}</h3><div class="body">{blocks(x['text'])}</div></section>''' for x in c['sections'])
     return f'''    <div class="detail">
     <h2>{e(c.get('detail_heading') or '')}</h2>
-    <div class="prose">{secs}{tips}
+    <div class="prose">{secs}
     </div>
     </div>'''
 

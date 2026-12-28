@@ -1,9 +1,9 @@
 {
   "page_title": "Scoring Calculator · Misfire 1250",
-  "page_description": "How Misfire 1250 scoring works in detail, how to maximize your points, and a stage calculator.",
+  "page_description": "How Misfire 1250 scoring works in detail, and a stage calculator.",
   "label": "Scoring Calculator",
   "heading": "Points for miles, dirt and nerve. None for speed.",
-  "intro": "Five categories: paved miles, dirt miles, optional waypoints, stage completion and bonus awards. Every car scores the same way, whatever its drivetrain. Plan all four days below.",
+  "intro": "Five categories: paved miles, dirt miles, optional waypoints, stage completion and bonus awards. AWD/4WD/2WD (front or rear) all get scored the same way. Plan all four days below.",
   "table": [
     {
       "category": "Paved miles",
@@ -42,7 +42,7 @@
   "sections": [
     {
       "heading": "Mileage points",
-      "text": "Every eligible mile earns points based on the road surface.\n\n- **Dirt and gravel:** 1 point per mile.\n- **Paved:** 0.5 points per mile.\n\nEvery car earns the same rate, whatever its drivetrain."
+      "text": "Every eligible mile earns points based on the road surface.\n\n- **Dirt and gravel:** 1 point per mile.\n- **Paved:** 0.5 points per mile."
     },
     {
       "heading": "The 300-mile cap",
@@ -54,7 +54,7 @@
     },
     {
       "heading": "Tracking and proof",
-      "text": "Record every stage with onX Offroad and submit your track by the daily deadline. Organizers use it to check your miles and road surfaces. Report any tracking failure right away and send whatever evidence you have. Unverifiable miles and late submissions may be thrown out."
+      "text": "Record every stage with onX Offroad and submit your track by the daily deadline. Organizers use it to check your miles and road surfaces. Report any tracking failure right away and send whatever evidence you have. Unverifiable miles may be thrown out."
     },
     {
       "heading": "Waypoints",
@@ -62,7 +62,7 @@
     },
     {
       "heading": "Stage completion",
-      "text": "Complete the day and earn 500 points. If you fall behind, tell the organizers, fix the car and rejoin by highway. You keep scoring, but missed stage completion points don't come back."
+      "text": "Complete the day and earn 500 points. If you fall behind, tell the organizers, fix the car and rejoin by highway. You can keep scoring!"
     },
     {
       "heading": "Bonus awards",
@@ -72,17 +72,5 @@
       "heading": "The most you can score",
       "text": "300 dirt miles (300) + all three waypoints (600) + completion (500) = **1,400 per stage**, or **5,600** over four stages.\n\nBonus awards come on top. Point values are provisional, and final scoring is published at least seven days before the event."
     }
-  ],
-  "tips_heading": "How to maximize your points",
-  "tips": [
-    "**Finish every stage.** Reliability wins this event.",
-    "**Chase the waypoints.** All three are worth 600 a day, double the most you can earn from miles.",
-    "**Get your 300 dirt miles.** Dirt is credited first, so 300 dirt miles a day maxes out your mileage points. Paved miles only help if you come up short on dirt, and they pay half as much.",
-    "**Know when miles stop paying.** Once you have 300 dirt miles in a stage, more driving adds no mileage points. Only waypoints, completion and bonuses add more.",
-    "**Protect your track.** Mount the phone, keep it charged, and carry a backup battery. A lost track can cost you a day of miles.",
-    "**Take clear waypoint photos.** Get the whole car and the landmark in the frame.",
-    "**Submit on time, every night.** Late or unsupported submissions may be excluded.",
-    "**Don't pad miles.** Loops and backtracking don't count and can draw penalties.",
-    "**Broke down? Call it in.** Report early, repair, and rejoin. You lose that day's completion points, not your event."
   ]
 }

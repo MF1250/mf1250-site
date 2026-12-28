@@ -313,17 +313,6 @@ collections:
         label: Text
         widget: text
         hint: Leave a blank line between paragraphs. Start a line with "- " to make a bullet. Use **two stars** for bold, and [link text](address) for a link.
-    - name: tips_heading
-      label: Tips heading
-      widget: string
-    - name: tips
-      label: Tips
-      widget: list
-      hint: Use **two stars** for the bold start of each tip.
-      field:
-        name: tip
-        label: Tip
-        widget: text
     - *id001
     - *id002
   - name: rules
