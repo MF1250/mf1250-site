@@ -1,9 +1,9 @@
 {
   "page_title": "Prize · Misfire 1250",
-  "page_description": "The Misfire 1250 prize pot: 60% to the winning team, 25% to 2nd place and 15% to 3rd place.",
+  "page_description": "The Misfire 1250 winners' pot: 60% to the winning team, 25% to 2nd place and 15% to 3rd place.",
   "label": "Prize",
-  "heading": "$200 of every entry goes to the pot.",
-  "intro": "The winning team takes 60% of the pot, 2nd place takes 25% and 3rd place takes 15%. The other $50 per entry covers event costs.",
+  "heading": "$200 of every entry goes in the winners' pot.",
+  "intro": "The winning team takes 60% of the winners' pot, 2nd place takes 25% and 3rd place takes 15%. The other $50 per entry covers event costs.",
   "facts": [
     {
       "lead": "Who gets paid.",
@@ -19,7 +19,7 @@
     },
     {
       "lead": "Disqualified teams",
-      "text": "forfeit their entry fee, and it stays in the pot."
+      "text": "forfeit their entry fee, and it stays in the winners' pot."
     },
     {
       "lead": "Payment.",

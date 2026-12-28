@@ -93,19 +93,19 @@
       "rules": [
         {
           "title": "Vehicle Budget",
-          "text": "Each vehicle must have a total cost of no more than $1,250, including its purchase price, all modifications, and every replacement part installed before the event that is not on the Free Parts list. Parts not on that list count even if they are stock."
+          "text": "Each vehicle must have a total cost of no more than $1,250, including its purchase price, all modifications, and every replacement part installed before the event that is not on the Free Parts list. Parts not on that list count even if they are OEM."
         },
         {
           "title": "Free Parts",
-          "text": "These parts do not count toward the budget: brakes (pads, shoes, rotors, drums, calipers, wheel cylinders, lines, and master cylinder); one set of stock-size tires plus a spare; ball joints, tie rod ends, wheel bearings, CV axles, and U-joints; fuel lines and hoses; windshield and mirrors; and battery, fluids, filters, belts, coolant hoses, spark plugs, and wiper blades. Each must be an off-the-shelf, stock-spec part that replaces a worn or broken one. Teams must keep the receipt and a photo of the old part."
+          "text": "These parts do not count toward the budget: brakes (pads, shoes, rotors, drums, calipers, wheel cylinders, lines, and master cylinder); one set of OEM-size tires plus a spare; ball joints, tie rod ends, wheel bearings, CV axles, and U-joints; fuel lines and hoses; windshield and mirrors; and battery, fluids, filters, belts, coolant hoses, spark plugs, and wiper blades. Each must be an off-the-shelf, OEM-spec part that replaces a worn or broken one. Teams must keep the receipt and a photo of the old part."
         },
         {
           "title": "Other Free Items",
-          "text": "Safety gear, seat belts, lights, horn, paint, wraps, decals, decorations, registration, and insurance do not count toward the budget."
+          "text": "Safety equipment, seat belts, lights, horn, paint, wraps, decals, decorations, registration, and insurance do not count toward the budget."
         },
         {
           "title": "Parts That Count",
-          "text": "Everything else counts, including the engine, transmission, transfer case, differential, axles, and driveshafts; radiator, water pump, alternator, and starter; shocks, struts, springs, control arms, bushings, hubs, and front-end kits; exhaust and body parts; and upgrades such as wheels, oversized tires, and anything better than stock."
+          "text": "Everything else counts, including the engine, transmission, transfer case, differential, axles, and driveshafts; radiator, water pump, alternator, and starter; shocks, struts, springs, control arms, bushings, hubs, and front-end kits; exhaust and body parts; and upgrades such as wheels, oversized tires, and anything better than OEM."
         },
         {
           "title": "Parts Used During the Event",
