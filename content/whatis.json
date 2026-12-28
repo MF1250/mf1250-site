@@ -20,27 +20,27 @@
     },
     {
       "heading": "How each day works",
-      "text": "Each day is considered a \"stage\". Teams leave one Hideout (or camp) and drive to the next.\n\n- Pick your own route. Any road or trail open to legal travel counts, and unpaved roads earn double points.\n- Expect about 285 to 365 miles a day if you go for every waypoint.\n- Record every mile with GPS (onX Offroad) and submit your track each night to the organizers.\n- Check in with the organizers at the start and end of every stage.\n- One person from each team attends every daily driver briefing.",
+      "text": "Each day is considered a \"stage\". Teams leave one Hideout (or camp) and drive to the next.\n\n- Pick your own route. Any road or trail open to legal travel counts, and unpaved roads earn double points.\n- Expect about 285 to 365 miles a day if you go for every waypoint.\n- Record every mile with GPS (onX Offroad) and submit your track each night to the organizers.\n- Check in with the organizers at the start and end of every stage.\n- Team captains will attend every daily driver briefing.",
       "show_prize_calculator": false
     },
     {
       "heading": "The route",
-      "text": "A loop through western Montana, Hideout to Hideout, starting and finishing near Bozeman. [See the route and the Map/Event Plan](../route/).",
+      "text": "A loop through western Montana, Hideout to Hideout, starting and finishing in Bozeman. [See the route and the Map/Event Plan](../route/).",
       "show_prize_calculator": false
     },
     {
       "heading": "Points",
-      "text": "Points come from five places:\n\n- **Dirt miles:** 1 point per mile.\n- **Paved miles:** 0.5 per mile.\n- **Waypoints:** three optional spots per stage, worth 100, 200 and 300.\n- **Stage completion:** 500 for completing each day.\n- **Bonus awards:** announced by the organizers.\n\nEach stage credits up to 300 miles, with dirt counted first. Point values are provisional. [Try the Scoring Calculator](../scoring/).",
+      "text": "Points come from five places:\n\n- **Dirt miles:** 1 point per mile.\n- **Paved miles:** 0.5 per mile.\n- **Waypoints:** three optional waypoints per stage, worth 100, 200 and 300.\n- **Stage completion:** 500 for completing each day.\n- **Bonus awards:** announced by the organizers.\n\nEach stage credits up to 300 miles, with dirt counted first. Point values are provisional. [Try the Scoring Calculator](../scoring/).",
       "show_prize_calculator": false
     },
     {
       "heading": "The cars",
-      "text": "Total budget: $1,250. It covers the car plus modifications.\n\n- **Free:** Safety equipment, cosmetics, your own labor, and OEM replacements for worn or broken parts on the free list, like brakes, tires, ball joints and basic maintenance.\n- **Counts:** The purchase price, upgrades, paid labor and any part that isn't on the free list, even if it's OEM.\n- **During the event:** Spares are free to carry. If you use one, its value comes out of any prize money you win, unless it's on the free list.\n\n[See the full free list](../car/#budget) or [read the full rules](../rules/#cars).\n\nThe event is built for 4WD and AWD cars, but 2WD cars aren't banned, and 4WD or AWD isn't required to enter. The car must be insured, registered, street legal and approved by the committee.",
+      "text": "All cars must be insured, registered, street legal and approved for entry by the race committee.\n\nTotal budget: $1,250. It covers the car plus modifications.\n\n- **Free:** Safety equipment, cosmetics, your own labor, and OEM replacements for worn or broken parts on the free list, like brakes, tires, ball joints and basic maintenance.\n- **Counts:** The purchase price, upgrades, paid labor and any part that isn't on the free list, even if it's OEM.\n- **During the event:** Spares are free to carry. If you use one, its value comes out of any prize money you win, unless it's on the free list.\n\nHere's how to work out your car's total value. It has to come to $1,250 or less.\n\n**Purchase price + replacement parts not on the free list + modifications + paid labor − (aftermarket components sold off the car × 0.25) = calculated competition value**\n\n[See the full free list](../car/#budget) or [read the full rules](../rules/#cars).\n\nThe event is built for 4WD and AWD cars, but 2WD cars aren't banned, and 4WD or AWD isn't required to enter.",
       "show_prize_calculator": false
     },
     {
       "heading": "Entry and prize",
-      "text": "Entry is $250 per team. $200 of every entry goes in the winners' pot, split between the top three teams:\n\n- **1st place:** 60% of the pot\n- **2nd place:** 25% of the pot\n- **3rd place:** 15% of the pot\n\nThe other $50 helps cover event costs. The value of any replacement parts you use during the event comes out of your share, unless they're on the [free list](../car/#budget).",
+      "text": "Entry is $250 per team. $200 of every entry goes in the winners' pot, split between the top three teams:\n\n- **1st place:** 60% of the pot\n- **2nd place:** 25% of the pot\n- **3rd place:** 15% of the pot\n\nThe other $50 helps cover event costs.\n\nIf you use a replacement part during the event that isn't on the [free list](../car/#budget), its value comes out of your share:\n\n**Your share of the winners' pot − value of replacement parts used = your payout**\n\n**Example:** Your team finishes in 1st place but had to replace an alternator ($120) during the event. Your share of the winners' pot is reduced by $120. Your team still claims 1st place, but pays a penalty for using a part that isn't free.",
       "show_prize_calculator": true
     },
     {

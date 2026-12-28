@@ -195,9 +195,9 @@ def terrain(up, how):
     lines = ''.join(f'<path class="ln" data-d="{i + 1}" pathLength="1" d="{curve(d)}"/>' for i, d in enumerate(shape))
     towns = ''.join(f'<span class="tn {side}" style="{pct(lon, lat)}">{n}</span>' for n, lon, lat, side in PLACES)
     hq = shape[0][0]
-    pins = f'<span class="pin hq" data-d="0" style="{pct(*hq)}"><b>HQ<em>, near Bozeman</em></b></span>' + ''.join(
+    pins = f'<span class="pin hq" data-d="0" style="{pct(*hq)}"><b>HQ<em>, Bozeman</em></b></span>' + ''.join(
         f'<span class="pin{" left" if w["day"] == 1 else ""}" data-d="{w["day"]}" style="{pct(*w["ll"])}"><b>{e(w["name"])}</b></span>' for w in PLAN['waypoints'] if w['kind'] == 'hideout')
-    return f'''<div class="terrain" data-draw="{how}" role="img" aria-label="Terrain map of western Montana with the rough shape of the four-day loop: from near Bozeman southwest past Dillon, north to the Missoula and Kalispell area, and back past Helena">
+    return f'''<div class="terrain" data-draw="{how}" role="img" aria-label="Terrain map of western Montana with the rough shape of the four-day loop: from Bozeman southwest past Dillon, north to the Missoula and Kalispell area, and back past Helena">
         <img src="{up}assets/montana-relief.webp" alt="" width="{MAP_PX}" height="{MAP_PY}" loading="lazy">
         <svg viewBox="0 0 {MAP_PX} {MAP_PY}" aria-hidden="true"><g class="gh">{lines}</g><g class="on">{lines}</g><circle class="hd" r="17" cx="-99" cy="-99"/></svg>
         <div aria-hidden="true">{towns}{pins}</div>
@@ -314,7 +314,7 @@ def day_cards():
         rows = ''.join(f'<li><i class="mk {w["difficulty"].lower()}"></i><span><b>{e(w["difficulty"])}</b><small>{e(w["near"])} · {w["ele_ft"]:,} ft</small></span><span class="num">{w["points"]}</span></li>'
                        for w in pts if w['kind'] == 'bonus')
         fin = (f'<li><i class="mk hide"></i><span><b>{e(end["name"])}</b><small>{e(end["near"])} · {end["ele_ft"]:,} ft</small></span><span class="num">500</span></li>' if end
-               else '<li><i class="mk hide"></i><span><b>Back to HQ</b><small>Finish, near Bozeman</small></span><span class="num">500</span></li>')
+               else '<li><i class="mk hide"></i><span><b>Back to HQ</b><small>Finish, in Bozeman</small></span><span class="num">500</span></li>')
         cap = ' Only 300 of them earn mileage points.' if d['est_mi'] > 300 else ''
         out += f'''
       <article class="day" data-d="{n}" id="day-{n}">
@@ -443,6 +443,7 @@ def car(c):
     <ul class="gearlist tick" id="gear">{gear}</ul>
 
     <h2 class="h2b" id="budget">{e(c['budget_heading'])}</h2>
+    <div class="formula">{blocks(c['formula'])}</div>
     <div class="two">
       <p>{e(c['paragraph_1'])}</p>
       <div>
@@ -486,7 +487,7 @@ def glovebox(c):
     def spot(w, name, pts):
         lon, lat = w['ll']
         gps = f'{lat:.5f}, {lon:.5f}'
-        where = f'{w["near"]} · {w["ele_ft"]:,} ft' if w.get('near') else 'Start and finish, near Bozeman'
+        where = f'{w["near"]} · {w["ele_ft"]:,} ft' if w.get('near') else 'Start and finish, in Bozeman'
         kind = 'hq' if not w.get('kind') else 'hide' if w['kind'] == 'hideout' else w['difficulty'].lower()
         return f'<li><i class="mk {kind}"></i><div><b>{e(name)}</b> <span class="p">{pts}</span><small>{e(where)}</small><span class="gps">{gps}</span></div><span class="act"><button type="button" class="mini" data-copy="{gps}">Copy</button><a class="mini" href="https://www.google.com/maps/search/?api=1&amp;query={lat}%2C{lon}" target="_blank" rel="noopener">Map</a></span></li>'
     hq = {'ll': [-111.1868, 45.72657]}
@@ -659,7 +660,8 @@ def entry(c):
             <label><input type="radio" name="drivetrain" value="2WD"><span>2WD</span></label>
           </div></div>
         <div class="row2">{field('purchase_price', 'Purchase price or proposed value ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}{field('parts_cost', 'Modifications, paid labor and parts not on the free list ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}</div>
-        <div class="total"><label>Total counted build cost ($1,250 max)<input type="text" name="total_cost" id="totalCost" readonly tabindex="-1" value="$0"></label><div class="gauge"><i id="regGauge"></i></div><p class="warn" id="overBudget" hidden>That's over the $1,250 limit.</p></div>
+        <div class="row2">{field('parts_sold', 'Aftermarket components sold off the car, total sale price ($)', 'number', req=False, extra=' min="0" step="1" inputmode="numeric"', hint='25% of this comes back to your budget. Keep proof of the sale.')}</div>
+        <div class="total"><label>Calculated competition value ($1,250 max)<input type="text" name="total_cost" id="totalCost" readonly tabindex="-1" value="$0"></label><div class="gauge"><i id="regGauge"></i></div><p class="warn" id="overBudget" hidden>That's over the $1,250 limit.</p></div>
         <p class="help">Not sure what counts? <a href="../car/#budget" target="_blank" rel="noopener">See the free list</a>.</p>
         <label>Free-list parts you've replaced (if any)<textarea name="exemptions" rows="3"></textarea></label>
       </fieldset>
@@ -844,7 +846,7 @@ def extras():
     write('misfire-1250.ics', '\r\n'.join([
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Misfire 1250//mf1250.com//EN', 'BEGIN:VEVENT', 'UID:misfire-1250-2027@mf1250.com',
         'DTSTAMP:20261222T000000Z', 'DTSTART;VALUE=DATE:20270512', 'DTEND;VALUE=DATE:20270517', 'SUMMARY:Misfire 1250',
-        'LOCATION:Near Bozeman\\, Montana', 'DESCRIPTION:Stages Wednesday to Saturday. Sunday is for recovery.\\nhttps://mf1250.com/glovebox/',
+        'LOCATION:Bozeman\\, Montana', 'DESCRIPTION:Stages Wednesday to Saturday. Sunday is for recovery.\\nhttps://mf1250.com/glovebox/',
         'URL:https://mf1250.com/', 'END:VEVENT', 'END:VCALENDAR', '']))
     write('manifest.webmanifest', json.dumps({
         'name': 'Misfire 1250', 'short_name': 'MF1250', 'start_url': './', 'display': 'standalone', 'background_color': '#12110f', 'theme_color': '#12110f',

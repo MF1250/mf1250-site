@@ -658,3 +658,4 @@ main p a:not(.btn){color:#7fa9f0;text-underline-offset:3px}
 .ledger.what div{display:block}
 .ledger.what div b{display:block}
 .ledger.what div span:last-child{display:block;font-weight:400;white-space:normal;color:var(--mute)}
+.formula{max-width:66ch}.formula b{font-size:1.12em;line-height:1.5}

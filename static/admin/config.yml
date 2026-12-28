@@ -717,6 +717,9 @@ collections:
     - name: budget_heading
       label: Budget heading
       widget: string
+    - name: formula
+      label: Budget formula
+      widget: text
     - name: paragraph_1
       label: Budget paragraph
       widget: text

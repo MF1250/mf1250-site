@@ -23,8 +23,9 @@
     "Two-way radio on the organizers' channel"
   ],
   "budget_heading": "What counts toward the $1,250",
+  "formula": "Your car's total value has to come to $1,250 or less. Here's how to work it out:\n\n**Purchase price + replacement parts not on the free list + modifications + paid labor − (aftermarket components sold off the car × 0.25) = calculated competition value**",
   "paragraph_1": "The budget covers the car plus modifications. If a part isn't on the free list, it counts, even if it's OEM. The event is built for 4WD and AWD cars, but 2WD cars aren't banned, and 4WD or AWD isn't required to enter.",
-  "paragraph_2": "Keep it insured, registered, plated and street legal. It needs safe tires, working brakes, lights, horn, wipers and a seat belt for everyone aboard. Paint it, theme it, decorate it. Just no racing numbers, and nothing that blocks lights, plates or your view.",
+  "paragraph_2": "All cars must be insured, registered, street legal and approved for entry by the race committee. They need plates, safe tires, working brakes, lights, horn, wipers and a seat belt for everyone aboard. Paint yours, theme it, decorate it. Just no racing numbers, and nothing that blocks lights, plates or your view.",
   "free_heading": "Free",
   "counts_heading": "Counts",
   "budget": [
