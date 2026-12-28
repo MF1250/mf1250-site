@@ -76,10 +76,6 @@ const row=(it,focus)=>{const d=document.createElement('div');d.className='item';
   d.querySelector('.x').addEventListener('click',()=>{s.items.splice(s.items.indexOf(it),1);d.remove();calc()});box.append(d);if(focus)n.focus()};
 $('price').value=s.price||'';$('price').addEventListener('input',e=>{s.price=Math.max(0,+e.target.value||0);calc()});
 s.items.forEach(i=>row(i));$('addItem').addEventListener('click',()=>{const i={n:'',c:0,k:'part'};s.items.push(i);row(i,true);calc()});calc();
-/* gear checklist */
-const g=[...document.querySelectorAll('#gear input')],have=new Set(store.get('gear',[]));
-const count=()=>{const n=g.filter(x=>x.checked).length;$('gearCount').textContent=n===g.length?'All packed':`${n} of ${g.length} packed`};
-g.forEach(x=>{x.checked=have.has(x.dataset.g);x.addEventListener('change',()=>{store.set('gear',g.filter(y=>y.checked).map(y=>y.dataset.g));count()})});count();
 }
 
 if($('ruleQ')){

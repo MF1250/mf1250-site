@@ -5,7 +5,7 @@
 # static/ is copied as-is, so the Map/Event Plan (static/planner/) is untouched.
 #
 # Run locally with:  python3 build.py
-import datetime, hashlib, html, json, math, os, re, shutil
+import datetime, hashlib, html, json, math, os, re, shutil, textwrap
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '_site')
@@ -58,6 +58,7 @@ PAGES = [
     ('competitors', 'Current Competitors', 'competitors'),
     ('rules', 'Rules and Regulations', 'rules'),
     ('shop', 'Shop', 'shop'),
+    ('car-cost', 'Car Cost Calculator', 'cost'),
     ('scoring', 'Scoring Calculator', 'scoring'),
     ('car', 'Mandatory Equipment', 'car'),
     ('glovebox', 'Glovebox Guide', 'glovebox'),
@@ -425,17 +426,17 @@ def car(c):
     ledger = lambda counts: ''.join(
         f'\n        <div><b>{e(r["item"])}</b><span>{e(r["detail"])}</span></div>'
         for r in c['budget'] if bool(r.get('counts')) == counts)
-    gear = ''.join(f'<li><label><input type="checkbox" data-g="{a(slug(g))}"><span>{e(g)}</span></label></li>' for g in c['gear'])
-    # The budget tool's categories follow the Cars section of the rules; they are set in static/assets/site.js.
+    gear = ''.join(f'<li>{e(g)}</li>' for g in c['gear'])
     return f'''<main id="main">
 <section class="band" id="car">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
     <h1>{e(c['heading'])}</h1>
 
-    <h2 class="h2b" id="gear-list">{e(c['gear_heading'])} <span class="cnt" id="gearCount"></span></h2>
+    <h2 class="h2b" id="gear-list">{e(c['gear_heading'])}</h2>
     <p class="mute">{e(c['gear_text'])}</p>
-    <ul class="gearlist tick" id="gear">{gear}</ul>
+    <ul class="gearlist" id="gear">{gear}</ul>
+    <p style="margin-top:28px"><a class="btn" href="../{CHECKLIST}" download>{e(c['checklist_button'])}</a></p>
 
     <h2 class="h2b" id="budget">{e(c['budget_heading'])}</h2>
     <div class="formula">{blocks(c['formula'])}</div>
@@ -457,8 +458,19 @@ def car(c):
       <div>{blocks(c['spares_rule'])}</div>
     </div>
 
-    <h2 class="h2b" id="calculator">{e(c['tool_heading'])}</h2>
-    <p class="mute">{e(c['tool_text'])}</p>
+    <p id="calculator" style="margin-top:36px"><a class="btn" href="../car-cost/">Open the Car Cost Calculator</a></p>
+  </div>
+</section>
+</main>'''
+
+def cost(c):
+    # The calculator's categories follow the Cars section of the rules; they are set in static/assets/site.js.
+    return f'''<main id="main">
+<section class="band" id="cost">
+  <div class="wrap">
+    <div class="kicker">{e(c['label'])}</div>
+    <h1>{e(c['heading'])}</h1>
+    <p class="mute" style="margin-top:20px">{e(c['text'])}</p>
     <div class="bud" id="bud">
       <div>
         <label class="price">What you paid for the car, or what it's worth<span class="dol"><input type="number" id="price" min="0" step="1" inputmode="numeric" placeholder="0"></span></label>
@@ -472,10 +484,56 @@ def car(c):
         <div class="rows" id="budRows"></div>
       </div>
     </div>
-    <p class="note">{e(c['tool_note'])}</p>
+    <p class="note">{e(c['note'])}</p>
+    <p><a href="../car/#budget">See what's free and what counts</a></p>
   </div>
 </section>
 </main>'''
+
+CHECKLIST = 'assets/MF1250-Equipment-Checklist.pdf'
+
+def checklist_pdf():
+    """The printable equipment checklist, one Letter page, made from the list in content/car.json."""
+    s = lambda t: t.encode('cp1252', 'replace').replace(b'\\', b'\\\\').replace(b'(', b'\\(').replace(b')', b'\\)')
+    out = []
+    def text(x, y, size, t, font='F1'):
+        out.append(b'BT /%s %g Tf %g %g Td (%s) Tj ET' % (font.encode(), size, x, y, s(t)))
+    def line(x, y, x2):
+        out.append(b'%g %g m %g %g l S' % (x, y, x2, y))
+    c = load('car')
+    text(54, 722, 28, 'Misfire 1250', 'F2')
+    text(54, 698, 15, 'Mandatory equipment checklist', 'F2')
+    text(54, 678, 11, f"{c['gear_text']} {SITE['nav_date']}")
+    out.append(b'0.8 w')
+    text(54, 646, 11, 'Team')
+    line(86, 643, 300)
+    text(316, 646, 11, 'Car')
+    line(340, 643, 558)
+    rows = [textwrap.wrap(g, 78) for g in c['gear']]
+    step = min(36, 540 / max(1, sum(1 + .45 * (len(r) - 1) for r in rows)))
+    y = 606
+    for r in rows:
+        out.append(b'%g %g 13 13 re S' % (54, y - 2))
+        for i, t in enumerate(r):
+            text(80, y - i * step * .45, 12.5, t)
+        y -= step * (1 + .45 * (len(r) - 1))
+    text(54, 40, 10, 'mf1250.com')
+    body = b'\n'.join(out)
+    objs = [b'<</Type/Catalog/Pages 2 0 R>>', b'<</Type/Pages/Kids[3 0 R]/Count 1>>',
+            b'<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R/Resources<</Font<</F1 5 0 R/F2 6 0 R>>>>>>',
+            b'<</Length %d>>stream\n%s\nendstream' % (len(body), body),
+            b'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>',
+            b'<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>',
+            b'<</Title(Misfire 1250 equipment checklist)>>']
+    pdf, at = b'%PDF-1.4\n', []
+    for n, o in enumerate(objs, 1):
+        at.append(len(pdf))
+        pdf += b'%d 0 obj\n%s\nendobj\n' % (n, o)
+    xref = len(pdf)
+    pdf += b'xref\n0 %d\n0000000000 65535 f \n' % (len(objs) + 1) + b''.join(b'%010d 00000 n \n' % p for p in at)
+    pdf += b'trailer\n<</Size %d/Root 1 0 R/Info 7 0 R>>\nstartxref\n%d\n%%%%EOF\n' % (len(objs) + 1, xref)
+    with open(os.path.join(OUT, CHECKLIST), 'wb') as f:
+        f.write(pdf)
 
 def glovebox(c):
     ol = lambda k: '<ol class="do">' + ''.join(f'<li>{inline(x)}</li>' for x in c[k]) + '</ol>'
@@ -795,7 +853,7 @@ def rules(c):
 </main>'''
 
 BODY = {'home': home, 'about': about, 'route': route, 'scoring': scoring, 'schedule': schedule,
-        'car': car, 'prize': prize, 'entry': entry, 'faq': faq, 'whatis': whatis, 'shop': shop,
+        'car': car, 'cost': cost, 'prize': prize, 'entry': entry, 'faq': faq, 'whatis': whatis, 'shop': shop,
         'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'entry_thanks': entry_thanks, 'competitors': competitors, 'glovebox': glovebox, 'rules': rules, 'notfound': notfound}
 
 def build(d, name):
@@ -826,7 +884,7 @@ def build_404():
         f.write(page)
     print('built 404')
 
-OFFLINE = ['', 'glovebox', 'rules', 'car', 'route', 'scoring', 'what-is-the-mf1250']
+OFFLINE = ['', 'glovebox', 'rules', 'car', 'car-cost', 'route', 'scoring', 'what-is-the-mf1250']
 
 def write(path, text):
     with open(os.path.join(OUT, path), 'w', encoding='utf-8') as f:
@@ -846,9 +904,10 @@ def extras():
     write('manifest.webmanifest', json.dumps({
         'name': 'Misfire 1250', 'short_name': 'MF1250', 'start_url': './', 'display': 'standalone', 'background_color': '#12110f', 'theme_color': '#12110f',
         'icons': [{'src': f'assets/icon-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png'} for n in (192, 512)]}))
+    checklist_pdf()
     keep = [d + '/' if d else './' for d in OFFLINE] + ['assets/' + f for f in (
         'site.css', 'site.js', 'logo.webp', 'montana-relief.webp', 'hero.webp', 'bridger-lines.svg', 'bridger-terrain.webp',
-        'icon-32.png', 'fonts/archivo-roman.woff2', 'fonts/archivo-italic.woff2')]
+        'icon-32.png', os.path.basename(CHECKLIST), 'fonts/archivo-roman.woff2', 'fonts/archivo-italic.woff2')]
     h = hashlib.sha1()
     for k in keep:
         p = os.path.join(OUT, k)

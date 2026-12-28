@@ -75,7 +75,7 @@
         },
         {
           "title": "Payment",
-          "text": "Prize money will be paid within seven days after results become final, less any amount deducted under the Parts Used During the Event rule. Payment will be made to each prize-winning team's designated captain, who is responsible for distributing it among teammates."
+          "text": "Prize money will be paid within seven days after results become final, less any amount deducted under the Parts and Paid Labor During the Event rule. Payment will be made to each prize-winning team's designated captain, who is responsible for distributing it among teammates."
         },
         {
           "title": "Disqualification",
@@ -93,7 +93,7 @@
       "rules": [
         {
           "title": "Vehicle Budget",
-          "text": "Each vehicle must start the event with a calculated competition value of no more than $1,250. It includes the purchase price, all modifications, paid labor, and every replacement part that is not on the Free Parts list. Parts not on that list count even if they are OEM. Replacement parts used during the event also add to this value and follow the Parts Used During the Event rule."
+          "text": "Each vehicle must start the event with a calculated competition value of no more than $1,250. It includes the purchase price, all modifications, paid labor, and every replacement part that is not on the Free Parts list. Parts not on that list count even if they are OEM. Replacement parts and paid labor during the event also add to this value and follow the Parts and Paid Labor During the Event rule."
         },
         {
           "title": "Calculated Competition Value",
@@ -112,8 +112,8 @@
           "text": "Everything else counts, including the engine, transmission, transfer case, differential, axles, and driveshafts; radiator, water pump, alternator, and starter; shocks, struts, springs, control arms, bushings, hubs, and front-end kits; exhaust and body parts; and upgrades such as wheels, oversized tires, and anything better than OEM."
         },
         {
-          "title": "Parts Used During the Event",
-          "text": "Spare parts are free to carry. If a team uses a replacement part during the event that is not on the Free Parts list, its value is added to the vehicle's calculated competition value. If that puts the vehicle over $1,250, only the amount over $1,250 is deducted from any prize money the team wins. Prize share − amount over $1,250 = payout. The team keeps its place and any non-cash prizes. Deducted money goes back into the event. For example, a $1,200 Crown Victoria that needs a $120 alternator during the event comes to $1,320, which is $70 over. If that team wins and the 1st place share is $1,200, it receives $1,130 and is still the 1st place team."
+          "title": "Parts and Paid Labor During the Event",
+          "text": "Spare parts are free to carry. If a team uses a replacement part during the event that is not on the Free Parts list, its value is added to the vehicle's calculated competition value. Paid labor during the event is added the same way, unless it is for a part on the Free Parts list. If that puts the vehicle over $1,250, only the amount over $1,250 is deducted from any prize money the team wins. Prize share − amount over $1,250 = payout. The team keeps its place and any non-cash prizes. Deducted money goes back into the event. For example, a $1,200 Crown Victoria that needs a $120 alternator during the event comes to $1,320, which is $70 over. If that team wins and the 1st place share is $1,200, it receives $1,130 and is still the 1st place team."
         },
         {
           "title": "Cost Verification",
@@ -283,7 +283,7 @@
         },
         {
           "title": "Outside Assistance",
-          "text": "Teams may receive repair assistance from fellow participants, friends, or commercial shops. Unpaid assistance does not count toward the vehicle budget. Paid labor remains subject to the vehicle budget rules, and purchased or donated parts follow the Parts Used During the Event rule. Helping another team does not automatically reduce either team's score."
+          "text": "Teams may receive repair assistance from fellow participants, friends, or commercial shops. Unpaid assistance does not count toward the vehicle budget. Paid labor and purchased or donated parts follow the Parts and Paid Labor During the Event rule. Helping another team does not automatically reduce either team's score."
         },
         {
           "title": "Support Vehicles",
@@ -291,7 +291,7 @@
         },
         {
           "title": "Participant Expenses",
-          "text": "Unless expressly included by organizers, teams are responsible for their own fuel, food, lodging, camping fees, navigation subscriptions, repairs, and recovery costs. Fuel, food, lodging, camping, navigation subscriptions, and towing do not count toward the $1,250 vehicle budget. Paid labor remains subject to the vehicle budget rules, and replacement parts follow the Parts Used During the Event rule."
+          "text": "Unless expressly included by organizers, teams are responsible for their own fuel, food, lodging, camping fees, navigation subscriptions, repairs, and recovery costs. Fuel, food, lodging, camping, navigation subscriptions, and towing do not count toward the $1,250 vehicle budget. Paid labor and replacement parts follow the Parts and Paid Labor During the Event rule."
         },
         {
           "title": "Safe Conduct",
