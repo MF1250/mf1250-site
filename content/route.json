@@ -2,10 +2,10 @@
   "label": "The route",
   "heading": "A tour of western Montana, Hideout to Hideout.",
   "tool_title": "Map/Event Plan",
-  "tool_text": "A live map of Montana's roads with their surface and Forest Service open dates, plus every waypoint and Hideout. Use it to plan your team's route.",
+  "tool_text": "A live map of Montana's roads with their surface and Forest Service open dates, plus every waypoint and Hideout.",
   "tool_button": "Open the Map/Event Plan",
   "paragraph": "Each day is a stage. Teams pick their own legal roads and trails between Hideouts, on as much dirt and gravel as they can find. Going for every waypoint works out to roughly 285 to 365 miles a day.",
-  "map_note": "This map gives you a rough idea of the shape of the rally. It isn't a route, so don't use it for navigation.",
+  "map_note": "This map gives you a rough idea of the shape of the rally. It isn't a route. Do not use this map for navigation.",
   "page_title": "Route · Misfire 1250",
   "page_description": "The Misfire 1250 route: a loop through western Montana, plus the Map/Event Plan."
 }

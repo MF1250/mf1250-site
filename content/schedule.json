@@ -23,7 +23,7 @@
       "weekday": "Friday",
       "label": "Day 3 · Stage 3",
       "title": "Same drill, more miles",
-      "text": "Briefing, check-in, drive. Falling behind or broken down? Tell the organizers as soon as you can. After repairs you can take highways to rejoin, but missed stage completion points don't come back."
+      "text": "Briefing, check-in, drive. Falling behind or broken down? Tell the organizers as soon as you can. After repairs you can take highways to rejoin and keep scoring."
     },
     {
       "date": "15",
@@ -40,5 +40,5 @@
       "text": "Reserved for retrieving cars that didn't make it. Teams arrange their own recovery; help and towing aren't guaranteed."
     }
   ],
-  "note": "Inspection times, start location, briefing times and daily check-in deadlines come with the organizers' itinerary. At least one person from each team attends every daily driver briefing."
+  "note": "Inspection times, start location, briefing times and daily check-in deadlines come with the organizers' itinerary. Team captains will attend every daily driver briefing."
 }

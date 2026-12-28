@@ -15,8 +15,8 @@
   "breakdown": [
     "Get it somewhere legal, clear of the road, where it isn't a hazard.",
     "Tell the organizers where it is, what shape it's in and what your plan is.",
-    "Fix it and rejoin. Highways are fine. That day's completion points don't come back, but you keep scoring.",
-    "Used a spare part? Its value comes out of any prize money you win, unless it's on the [free list](../car/#budget).",
+    "Fix it and rejoin. Highways are fine, and you can keep scoring.",
+    "Used a spare part that isn't on the [free list](../car/#budget)? It adds to your car's total value. Paid labor counts the same way, unless it's for a part on the free list. If that puts you over $1,250, the amount over comes out of any prize money you win.",
     "If you're done, tell the organizers before you leave. Sunday is for recovery."
   ],
   "contacts_heading": "Write these in",
@@ -30,7 +30,7 @@
   ],
   "routine_heading": "Every day, in order",
   "routine": [
-    "Send someone to the driver briefing.",
+    "Send your team captain to the driver briefing.",
     "Check in with the organizers.",
     "Start your onX Offroad track before you roll.",
     "Get a photo that clearly shows your car at every waypoint you reach.",

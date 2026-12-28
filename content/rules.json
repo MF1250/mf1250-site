@@ -71,11 +71,11 @@
         },
         {
           "title": "Final Results",
-          "text": "Preliminary scores will be posted after the event. Teams have 24 hours after posting to submit scoring disputes to the committee. Results become final once all timely disputes have been resolved."
+          "text": "Preliminary scores will be posted after the event. Teams have 24 hours after posting to submit scoring disputes to the rally committee. Results become final once all timely disputes have been resolved."
         },
         {
           "title": "Payment",
-          "text": "Prize money will be paid within seven days after results become final, less the value of any parts deducted under the Parts Used During the Event rule. Payment will be made to each prize-winning team's designated captain, who is responsible for distributing it among teammates."
+          "text": "Prize money will be paid within seven days after results become final, less any amount deducted under the Parts and Paid Labor During the Event rule. Payment will be made to each prize-winning team's designated captain, who is responsible for distributing it among teammates."
         },
         {
           "title": "Disqualification",
@@ -89,31 +89,35 @@
     },
     {
       "title": "Cars",
-      "intro": "These rules are intended to keep competition fair, encourage creativity, and preserve the spirit of the MF1250. All vehicles must be approved by the MF1250 committee before participating.",
+      "intro": "These rules are intended to keep competition fair, encourage creativity, and preserve the spirit of the MF1250. All vehicles must be insured, registered, street legal, and approved for entry by the rally committee.",
       "rules": [
         {
           "title": "Vehicle Budget",
-          "text": "Each vehicle must have a total cost of no more than $1,250, including its purchase price, all modifications, and every replacement part installed before the event that is not on the Free Parts list. Parts not on that list count even if they are stock."
+          "text": "Each vehicle must start the event with a calculated competition value of no more than $1,250. It includes the purchase price, all modifications, paid labor, and every replacement part that is not on the Free Parts list. Parts not on that list count even if they are OEM. Replacement parts and paid labor during the event also add to this value and follow the Parts and Paid Labor During the Event rule."
+        },
+        {
+          "title": "Calculated Competition Value",
+          "text": "Purchase price + replacement parts not on the Free Parts list + modifications + paid labor − (aftermarket components sold off the vehicle × 0.25, up to $750) = calculated competition value. The credit for sold components is capped at $750. Teams must provide proof of the sale price for any component sold. For example, a Crown Victoria bought for $900, given a $150 radiator and $250 oversized tires, with its aftermarket wheels sold for $400, comes to $900 + $150 + $250 − ($400 × 0.25) = $1,200."
         },
         {
           "title": "Free Parts",
-          "text": "These parts do not count toward the budget: brakes (pads, shoes, rotors, drums, calipers, wheel cylinders, lines, and master cylinder); one set of stock-size tires plus a spare; ball joints, tie rod ends, wheel bearings, CV axles, and U-joints; fuel lines and hoses; windshield and mirrors; and battery, fluids, filters, belts, coolant hoses, spark plugs, and wiper blades. Each must be an off-the-shelf, stock-spec part that replaces a worn or broken one. Teams must keep the receipt and a photo of the old part."
+          "text": "These parts do not count toward the budget: brakes (pads, shoes, rotors, drums, calipers, wheel cylinders, lines, and master cylinder); one set of OEM-size tires plus a spare; ball joints, tie rod ends, wheel bearings, CV axles, and U-joints; fuel lines and hoses; windshield and mirrors; and battery, fluids, filters, belts, coolant hoses, spark plugs, and wiper blades. Each must be an off-the-shelf, OEM-spec part that replaces a worn or broken one. Teams must keep the receipt and a photo of the old part."
         },
         {
           "title": "Other Free Items",
-          "text": "Safety gear, seat belts, lights, horn, paint, wraps, decals, decorations, registration, and insurance do not count toward the budget."
+          "text": "Safety equipment, seat belts, lights, horn, paint, wraps, decals, decorations, registration, and insurance do not count toward the budget."
         },
         {
           "title": "Parts That Count",
-          "text": "Everything else counts, including the engine, transmission, transfer case, differential, axles, and driveshafts; radiator, water pump, alternator, and starter; shocks, struts, springs, control arms, bushings, hubs, and front-end kits; exhaust and body parts; and upgrades such as wheels, oversized tires, and anything better than stock."
+          "text": "Everything else counts, including the engine, transmission, transfer case, differential, axles, and driveshafts; radiator, water pump, alternator, and starter; shocks, struts, springs, control arms, bushings, hubs, and front-end kits; exhaust and body parts; and upgrades such as wheels, oversized tires, and anything better than OEM."
         },
         {
-          "title": "Parts Used During the Event",
-          "text": "Spare parts are free to carry. If a team uses a replacement part during the event, its value is deducted from any prize money the team wins instead of counting toward the budget, unless it is on the Free Parts list. The team keeps its place and any non-cash prizes. Deducted money goes back into the event."
+          "title": "Parts and Paid Labor During the Event",
+          "text": "Spare parts are free to carry. If a team uses a replacement part during the event that is not on the Free Parts list, its value is added to the vehicle's calculated competition value. Paid labor during the event is added the same way, unless it is for a part on the Free Parts list. If that puts the vehicle over $1,250, only the amount over $1,250 is deducted from any prize money the team wins. Prize share − amount over $1,250 = payout. The team keeps its place and any non-cash prizes. Deducted money goes back into the event. For example, a $1,200 Crown Victoria that needs a $120 alternator during the event comes to $1,320, which is $70 over. If that team wins and the 1st place share is $1,200, it receives $1,130 and is still the 1st place team."
         },
         {
           "title": "Cost Verification",
-          "text": "Teams must provide documentation of purchase and modification costs upon request. Already-owned or donated vehicles and parts must be assigned a reasonable value approved by the committee. Selling removed parts, including parts replaced for free, does not increase the allowable budget."
+          "text": "Teams must provide documentation of purchase and modification costs upon request. Already-owned or donated vehicles and parts must be assigned a reasonable value approved by the rally committee. Only aftermarket components sold off the vehicle earn the 25% credit in the Calculated Competition Value. Selling original parts, or old parts replaced for free, does not."
         },
         {
           "title": "Team Labor",
@@ -121,7 +125,7 @@
         },
         {
           "title": "Drivetrain",
-          "text": "The event is built for four-wheel-drive and all-wheel-drive vehicles, and routes may include rough dirt and gravel roads. Two-wheel-drive vehicles are not banned, and four-wheel or all-wheel drive is not required to enter. All vehicles score the same way regardless of drivetrain."
+          "text": "The event is built for four-wheel-drive and all-wheel-drive vehicles, and routes may include rough dirt and gravel roads. Two-wheel-drive vehicles are not banned, and four-wheel or all-wheel drive is not required to enter. AWD, 4WD, and 2WD (front or rear) vehicles are all scored the same way."
         },
         {
           "title": "Appearance",
@@ -141,15 +145,15 @@
         },
         {
           "title": "Inspection and Approval",
-          "text": "The committee may inspect any vehicle before or during the event. Initial approval does not prevent a vehicle from being removed if it becomes unsafe or is found to violate the rules."
+          "text": "The rally committee may inspect any vehicle before or during the event. Initial approval does not prevent a vehicle from being removed if it becomes unsafe or is found to violate the rules."
         },
         {
           "title": "Public-Road Conduct",
           "text": "MF1250 is not a speed race. Participants must obey traffic laws, posted speed limits, road closures, and property-access restrictions. No points are awarded for speed or finishing first."
         },
         {
-          "title": "Committee Authority",
-          "text": "The committee has final authority over vehicle eligibility, budget valuations, what qualifies as free, and rule interpretations. Teams should obtain approval before making purchases or modifications that could affect eligibility."
+          "title": "Rally Committee Authority",
+          "text": "The rally committee has final authority over vehicle eligibility, budget valuations, what qualifies as free, and rule interpretations. Teams should obtain approval before making purchases or modifications that could affect eligibility."
         }
       ]
     },
@@ -229,7 +233,7 @@
         },
         {
           "title": "Required Route Tracking",
-          "text": "Teams must record their entire drive each day using onX Offroad and submit the recorded track to organizers for scoring. Any tracking failure must be reported promptly. Missing or incomplete tracks will be reviewed by the committee and may affect the team's score."
+          "text": "Teams must record their entire drive each day using onX Offroad and submit the recorded track to organizers for scoring. Any tracking failure must be reported promptly. Missing or incomplete tracks will be reviewed by the rally committee and may affect the team's score."
         },
         {
           "title": "Other Scoring Categories",
@@ -237,7 +241,7 @@
         },
         {
           "title": "Delays and Rejoining",
-          "text": "Teams that fall behind or cannot reach the next camp must notify organizers as soon as practical. After repairs, teams may use highways to rejoin the event. Rejoining does not restore missed stage completion points, and teams must obey all speed limits regardless of delays."
+          "text": "Teams that fall behind or cannot reach the next camp must notify organizers as soon as practical. After repairs, teams may use highways to rejoin the event and keep scoring. Teams must obey all speed limits regardless of delays."
         },
         {
           "title": "Sunday Recovery",
@@ -251,15 +255,15 @@
       "rules": [
         {
           "title": "Schedule and Briefings",
-          "text": "Organizers will provide an itinerary with event dates, inspection times, starting locations, daily camps, and stage deadlines before the event. At least one representative from each team must attend every daily driver briefing."
+          "text": "Organizers will provide an itinerary with event dates, inspection times, starting locations, daily camps, and stage deadlines before the event. Team captains must attend every daily driver briefing."
         },
         {
           "title": "Team Requirements",
-          "text": "Each team must designate a captain as its primary contact. All drivers must hold a valid driver's license. Each participant must have a designated seat and working seat belt. Team membership changes require committee approval."
+          "text": "Each team must designate a captain as its primary contact. All drivers must hold a valid driver's license. Each participant must have a designated seat and working seat belt. Team membership changes require rally committee approval."
         },
         {
           "title": "Vehicle Substitutions",
-          "text": "Teams must compete in their approved vehicle. Replacement vehicles may be used to continue traveling with the group only with organizer approval and are not eligible to earn competition points."
+          "text": "Teams must compete in their approved vehicle. Replacement vehicles may be used to continue traveling with the group only with rally committee approval and are not eligible to earn competition points."
         },
         {
           "title": "Daily Check-In",
@@ -275,11 +279,11 @@
         },
         {
           "title": "Tracking and Scoring Submissions",
-          "text": "Organizers will announce the submission method before the event. Teams must record their entire stage using onX Offroad and submit GPS tracks, waypoint photos, and bonus-award evidence by the announced daily deadline. Tracking failures must be reported promptly. Unsupported or late submissions may be excluded from scoring."
+          "text": "Organizers will announce the submission method before the event. Teams must record their entire stage using onX Offroad and submit GPS tracks, waypoint photos, and bonus-award evidence by the announced daily deadline. Tracking failures must be reported promptly. Unsupported submissions may be excluded from scoring."
         },
         {
           "title": "Outside Assistance",
-          "text": "Teams may receive repair assistance from fellow participants, friends, or commercial shops. Unpaid assistance does not count toward the vehicle budget. Paid labor remains subject to the vehicle budget rules, and purchased or donated parts follow the Parts Used During the Event rule. Helping another team does not automatically reduce either team's score."
+          "text": "Teams may receive repair assistance from fellow participants, friends, or commercial shops. Unpaid assistance does not count toward the vehicle budget. Paid labor and purchased or donated parts follow the Parts and Paid Labor During the Event rule. Helping another team does not automatically reduce either team's score."
         },
         {
           "title": "Support Vehicles",
@@ -287,7 +291,7 @@
         },
         {
           "title": "Participant Expenses",
-          "text": "Unless expressly included by organizers, teams are responsible for their own fuel, food, lodging, camping fees, navigation subscriptions, repairs, and recovery costs. Fuel, food, lodging, camping, navigation subscriptions, and towing do not count toward the $1,250 vehicle budget. Paid labor remains subject to the vehicle budget rules, and replacement parts follow the Parts Used During the Event rule."
+          "text": "Unless expressly included by organizers, teams are responsible for their own fuel, food, lodging, camping fees, navigation subscriptions, repairs, and recovery costs. Fuel, food, lodging, camping, navigation subscriptions, and towing do not count toward the $1,250 vehicle budget. Paid labor and replacement parts follow the Parts and Paid Labor During the Event rule."
         },
         {
           "title": "Safe Conduct",
@@ -303,7 +307,7 @@
         },
         {
           "title": "Rule Violations",
-          "text": "The committee may issue warnings, disallow affected points, or disqualify a team based on the severity and intent of a violation. Deliberate cheating, impaired driving, and serious or repeated dangerous conduct are grounds for immediate removal. Teams will be informed of the violation and resulting decision."
+          "text": "The rally committee may issue warnings, disallow affected points, or disqualify a team based on the severity and intent of a violation. Deliberate cheating, impaired driving, and serious or repeated dangerous conduct are grounds for immediate removal. Teams will be informed of the violation and resulting decision."
         },
         {
           "title": "Route Changes and Event Interruptions",

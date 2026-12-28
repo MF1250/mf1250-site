@@ -123,6 +123,7 @@ collections:
     - name: points_text
       label: 'Points section: text'
       widget: text
+      required: false
       hint: 'The 1,400 total and its bar are built into the page; ask Claude to change those.'
     - name: points_button
       label: 'Points section: button'
@@ -312,17 +313,6 @@ collections:
         label: Text
         widget: text
         hint: Leave a blank line between paragraphs. Start a line with "- " to make a bullet. Use **two stars** for bold, and [link text](address) for a link.
-    - name: tips_heading
-      label: Tips heading
-      widget: string
-    - name: tips
-      label: Tips
-      widget: list
-      hint: Use **two stars** for the bold start of each tip.
-      field:
-        name: tip
-        label: Tip
-        widget: text
     - *id001
     - *id002
   - name: rules
@@ -701,10 +691,10 @@ collections:
       label: Heading
       widget: string
     - name: gear_heading
-      label: Checklist heading
+      label: Equipment list heading
       widget: string
     - name: gear_text
-      label: Text under the checklist heading
+      label: Text under the equipment list heading
       widget: text
     - name: gear
       label: Mandatory equipment
@@ -713,9 +703,15 @@ collections:
         name: item
         label: Item
         widget: string
+    - name: checklist_button
+      label: Checklist download button (the PDF is made from the list above)
+      widget: string
     - name: budget_heading
       label: Budget heading
       widget: string
+    - name: formula
+      label: Budget formula
+      widget: text
     - name: paragraph_1
       label: Budget paragraph
       widget: text
@@ -750,14 +746,27 @@ collections:
     - name: spares_rule
       label: Parts used during the event rule
       widget: text
-    - name: tool_heading
-      label: 'Budget calculator: heading'
+    - name: page_title
+      label: Browser tab title
       widget: string
-    - name: tool_text
-      label: 'Budget calculator: text'
+    - name: page_description
+      label: Search engine description
       widget: text
-    - name: tool_note
-      label: 'Budget calculator: note underneath'
+  - name: cost
+    label: Car Cost Calculator
+    file: content/cost.json
+    fields:
+    - name: label
+      label: Small label
+      widget: string
+    - name: heading
+      label: Heading
+      widget: string
+    - name: text
+      label: Text under the heading
+      widget: text
+    - name: note
+      label: Note underneath the calculator
       widget: text
     - name: page_title
       label: Browser tab title

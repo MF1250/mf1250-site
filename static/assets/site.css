@@ -551,7 +551,7 @@ main p a:not(.btn){color:#7fa9f0;text-underline-offset:3px}
  .rules section{scroll-margin-top:190px}.rules ol li{scroll-margin-top:200px}
 }
 
-/* car: budget tool and gear */
+/* car cost calculator */
 .bud{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:28px}
 .bud label,.item select,.item input{font-size:16px}
 .bud .price{display:grid;gap:8px;font-weight:600}
@@ -572,11 +572,6 @@ main p a:not(.btn){color:#7fa9f0;text-underline-offset:3px}
 .meter .rows div{grid-template-columns:minmax(0,1fr) auto}
 .reg .gauge{margin:12px 0}
 @media(max-width:860px){.bud{grid-template-columns:1fr}.meter{position:static;order:-1}}
-.cnt{font-size:.5em;color:var(--dust);font-weight:600;white-space:nowrap}
-.gearlist.tick li{padding:0}.gearlist.tick li::before{content:none}
-.gearlist.tick label{display:flex;gap:14px;align-items:center;min-height:52px;padding:10px 0;cursor:pointer}
-.gearlist.tick input{width:24px;height:24px;accent-color:var(--clay2);flex:none;margin:0}
-.gearlist.tick label:has(:checked) span{color:var(--mute);text-decoration:line-through}
 
 /* glovebox guide */
 .gtools{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:26px}
@@ -658,3 +653,5 @@ main p a:not(.btn){color:#7fa9f0;text-underline-offset:3px}
 .ledger.what div{display:block}
 .ledger.what div b{display:block}
 .ledger.what div span:last-child{display:block;font-weight:400;white-space:normal;color:var(--mute)}
+.formula{max-width:66ch}.formula b{font-size:1.12em;line-height:1.5}
+.mapnote{font-size:clamp(18px,1.7vw,22px);line-height:1.45;color:var(--cream);max-width:52ch}

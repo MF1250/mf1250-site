@@ -1,11 +1,11 @@
 {
   "label": "What is the MF1250?",
   "heading": "A $1,250 car. 1,250 miles. Four days in Montana.",
-  "intro": "The Misfire 1250 is a four-day, points-based road rally across western Montana. It is not a race. Speed and finishing time earn nothing.",
+  "intro": "The Misfire 1250 is a four-day, points-based road rally across western Montana. It is not a race. Speed and completion order earn nothing.",
   "sections": [
     {
       "heading": "The short version",
-      "text": "Find a car for $1,250 or less. Buy that car. Drive it over 1,250 miles on dirt, gravel and back roads with your buddies. Score the most points, and take home the biggest share of the pot.",
+      "text": "Find a car for $1,250 or less. Buy that car. Drive it over 1,250 miles on dirt, gravel and back roads with your buddies. Score the most points, and take home the biggest share of the winners' pot.",
       "show_prize_calculator": false
     },
     {
@@ -20,27 +20,27 @@
     },
     {
       "heading": "How each day works",
-      "text": "Each day is considered a \"stage\". Teams leave one Hideout (or camp) and drive to the next.\n\n- Pick your own route. Any road or trail open to legal travel counts, and dirt scores best.\n- Expect about 285 to 365 miles a day if you go for every waypoint.\n- Record every mile with GPS (onX Offroad) and submit your track each night to the organizers.\n- Check in with the organizers at the start and end of every stage.\n- One person from each team attends every daily driver briefing.",
+      "text": "Each day is considered a \"stage\". Teams leave one Hideout (or camp) and drive to the next.\n\n- Pick your own route. Any road or trail open to legal travel counts, and unpaved roads earn double points.\n- Expect about 285 to 365 miles a day if you go for every waypoint.\n- Record every mile with GPS (onX Offroad) and submit your track each night to the organizers.\n- Check in with the organizers at the start and end of every stage.\n- Team captains will attend every daily driver briefing.",
       "show_prize_calculator": false
     },
     {
       "heading": "The route",
-      "text": "A loop through western Montana, Hideout to Hideout, starting and finishing near Bozeman. [See the route and the Map/Event Plan](../route/).",
+      "text": "A loop through western Montana, Hideout to Hideout, starting and finishing in Bozeman. [See the route and the Map/Event Plan](../route/).",
       "show_prize_calculator": false
     },
     {
       "heading": "Points",
-      "text": "Points come from five places:\n\n- **Dirt miles:** 1 point per mile.\n- **Paved miles:** 0.5 per mile.\n- **Waypoints:** three optional spots per stage, worth 100, 200 and 300.\n- **Stage completion:** 500 for completing each day.\n- **Bonus awards:** announced by the organizers.\n\nEach stage credits up to 300 miles, with dirt counted first. Point values are provisional. [Try the Scoring Calculator](../scoring/).",
+      "text": "Points come from five places:\n\n- **Dirt miles:** 1 point per mile.\n- **Paved miles:** 0.5 per mile.\n- **Waypoints:** three optional waypoints per stage, worth 100, 200 and 300.\n- **Stage completion:** 500 for completing each day.\n- **Bonus awards:** announced by the organizers.\n\nEach stage credits up to 300 miles, with dirt counted first. Point values are provisional. [Try the Scoring Calculator](../scoring/).",
       "show_prize_calculator": false
     },
     {
       "heading": "The cars",
-      "text": "Total budget: $1,250. It covers the car plus modifications.\n\n- **Free:** Safety gear, cosmetics, your own labor, and stock replacements for worn or broken parts on the free list, like brakes, tires, ball joints and basic maintenance.\n- **Counts:** The purchase price, upgrades, paid labor and any part that isn't on the free list, even if it's stock.\n- **During the event:** Spares are free to carry. If you use one, its value comes out of any prize money you win, unless it's on the free list.\n\n[See the full free list](../car/#budget) or [read the full rules](../rules/#cars).\n\nThe event is built for 4WD and AWD cars, but 2WD cars aren't banned, and 4WD or AWD isn't required to enter. The car must be insured, registered, street legal and approved by the committee.",
+      "text": "All cars must be insured, registered, street legal and approved for entry by the rally committee.\n\nTotal budget: $1,250. It covers the car plus modifications.\n\n- **Free:** Safety equipment, cosmetics, your own labor, and OEM replacements for worn or broken parts on the free list, like brakes, tires, ball joints and basic maintenance.\n- **Counts:** The purchase price, upgrades, paid labor and any part that isn't on the free list, even if it's OEM.\n- **During the event:** Spares are free to carry. If you use one that isn't on the free list, it adds to your car's total value. Paid labor counts the same way, unless it's for a part on the free list. If that puts you over $1,250, the amount over comes out of any prize money you win.\n\nHere's how to work out your car's total value. It has to come to $1,250 or less.\n\n**Purchase price + replacement parts not on the free list + modifications + paid labor − (aftermarket components sold off the car × 0.25, up to $750) = calculated competition value**\n\n**Example:** You buy a Crown Victoria for $900. You add a $150 radiator and $250 oversized tires, and sell its aftermarket wheels for $400. That's $900 + $150 + $250 − ($400 × 0.25) = **$1,200**. You're under budget.\n\n[See the full free list](../car/#budget) or [read the full rules](../rules/#cars).\n\nThe event is built for 4WD and AWD cars, but 2WD cars aren't banned, and 4WD or AWD isn't required to enter.",
       "show_prize_calculator": false
     },
     {
       "heading": "Entry and prize",
-      "text": "Entry is $250 per team. $200 of every entry goes into the prize pot, split between the top three teams:\n\n- **1st place:** 60% of the pot\n- **2nd place:** 25% of the pot\n- **3rd place:** 15% of the pot\n\nThe other $50 helps cover event costs. The value of any replacement parts you use during the event comes out of your share, unless they're on the [free list](../car/#budget).",
+      "text": "Entry is $250 per team. $200 of every entry goes in the winners' pot, split between the top three teams:\n\n- **1st place:** 60% of the pot\n- **2nd place:** 25% of the pot\n- **3rd place:** 15% of the pot\n\nThe other $50 helps cover event costs.\n\nIf you use a replacement part during the event that isn't on the [free list](../car/#budget), it adds to your car's total value. Paid labor counts the same way, unless it's for a part on the free list. If that breaches the $1,250 cost ceiling, the amount over comes out of your share:\n\n**Your share of the winners' pot − amount your car is over $1,250 = your payout**\n\n**Example:** That $1,200 Crown Victoria needs a $120 alternator during the event. Its total value goes to $1,320, which is $70 over. With ten teams, 1st place's share is $1,200, so a winning team gets $1,200 − $70 = **$1,130** and still claims 1st place. If you stay at or under $1,250, nothing comes out.",
       "show_prize_calculator": true
     },
     {

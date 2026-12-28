@@ -5,7 +5,7 @@
 # static/ is copied as-is, so the Map/Event Plan (static/planner/) is untouched.
 #
 # Run locally with:  python3 build.py
-import datetime, hashlib, html, json, math, os, re, shutil
+import datetime, hashlib, html, json, math, os, re, shutil, textwrap
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '_site')
@@ -58,6 +58,7 @@ PAGES = [
     ('competitors', 'Current Competitors', 'competitors'),
     ('rules', 'Rules and Regulations', 'rules'),
     ('shop', 'Shop', 'shop'),
+    ('car-cost', 'Car Cost Calculator', 'cost'),
     ('scoring', 'Scoring Calculator', 'scoring'),
     ('car', 'Mandatory Equipment', 'car'),
     ('glovebox', 'Glovebox Guide', 'glovebox'),
@@ -195,9 +196,9 @@ def terrain(up, how):
     lines = ''.join(f'<path class="ln" data-d="{i + 1}" pathLength="1" d="{curve(d)}"/>' for i, d in enumerate(shape))
     towns = ''.join(f'<span class="tn {side}" style="{pct(lon, lat)}">{n}</span>' for n, lon, lat, side in PLACES)
     hq = shape[0][0]
-    pins = f'<span class="pin hq" data-d="0" style="{pct(*hq)}"><b>HQ<em>, near Bozeman</em></b></span>' + ''.join(
+    pins = f'<span class="pin hq" data-d="0" style="{pct(*hq)}"><b>HQ<em>, Bozeman</em></b></span>' + ''.join(
         f'<span class="pin{" left" if w["day"] == 1 else ""}" data-d="{w["day"]}" style="{pct(*w["ll"])}"><b>{e(w["name"])}</b></span>' for w in PLAN['waypoints'] if w['kind'] == 'hideout')
-    return f'''<div class="terrain" data-draw="{how}" role="img" aria-label="Terrain map of western Montana with the rough shape of the four-day loop: from near Bozeman southwest past Dillon, north to the Missoula and Kalispell area, and back past Helena">
+    return f'''<div class="terrain" data-draw="{how}" role="img" aria-label="Terrain map of western Montana with the rough shape of the four-day loop: from Bozeman southwest past Dillon, north to the Missoula and Kalispell area, and back past Helena">
         <img src="{up}assets/montana-relief.webp" alt="" width="{MAP_PX}" height="{MAP_PY}" loading="lazy">
         <svg viewBox="0 0 {MAP_PX} {MAP_PY}" aria-hidden="true"><g class="gh">{lines}</g><g class="on">{lines}</g><circle class="hd" r="17" cx="-99" cy="-99"/></svg>
         <div aria-hidden="true">{towns}{pins}</div>
@@ -261,8 +262,8 @@ def home(c):
   <div class="wrap">
     <div class="ptop"><h2>{e(c['points_heading'])}</h2><span class="num">1,400</span></div>
     <div class="pbar grow"><div style="flex:500"><b>500</b><span>Finish the stage</span></div><div style="flex:600"><b>600</b><span>All three waypoints</span></div><div style="flex:300"><b>300</b><span>300 dirt miles</span></div></div>
-    <p class="mute">{e(c['points_text'])}</p>
-    <p><a class="btn ghost" href="scoring/">{e(c['points_button'])}</a></p>
+    {f'<p class="mute">{e(c["points_text"])}</p>' if c.get('points_text') else ''}
+    <p{'' if c.get('points_text') else ' style="margin-top:28px"'}><a class="btn ghost" href="scoring/">{e(c['points_button'])}</a></p>
   </div>
 </section>
 
@@ -314,7 +315,7 @@ def day_cards():
         rows = ''.join(f'<li><i class="mk {w["difficulty"].lower()}"></i><span><b>{e(w["difficulty"])}</b><small>{e(w["near"])} · {w["ele_ft"]:,} ft</small></span><span class="num">{w["points"]}</span></li>'
                        for w in pts if w['kind'] == 'bonus')
         fin = (f'<li><i class="mk hide"></i><span><b>{e(end["name"])}</b><small>{e(end["near"])} · {end["ele_ft"]:,} ft</small></span><span class="num">500</span></li>' if end
-               else '<li><i class="mk hide"></i><span><b>Back to HQ</b><small>Finish, near Bozeman</small></span><span class="num">500</span></li>')
+               else '<li><i class="mk hide"></i><span><b>Back to HQ</b><small>Finish, in Bozeman</small></span><span class="num">500</span></li>')
         cap = ' Only 300 of them earn mileage points.' if d['est_mi'] > 300 else ''
         out += f'''
       <article class="day" data-d="{n}" id="day-{n}">
@@ -337,7 +338,7 @@ def route(c):
       <div class="cards">{day_cards()}
       </div>
     </div>
-    <p class="note">{e(c['map_note'])}</p>
+    <p class="note mapnote">{e(c['map_note'])}</p>
     <div class="tool">
       <p><b>{e(c['tool_title'])}</b>{e(c['tool_text'])}</p>
       <a class="btn" href="../planner/">{e(c['tool_button'])}</a>
@@ -347,18 +348,13 @@ def route(c):
 </main>'''
 
 def scoring_detail(c):
-    if not c.get('sections') and not c.get('tips'):
+    if not c.get('sections'):
         return ''
     secs = ''.join(f'''
-      <section><h3>{e(x['heading'])}</h3><div class="body">{blocks(x['text'])}</div></section>''' for x in c.get('sections') or [])
-    tips = ''
-    if c.get('tips'):
-        lis = ''.join(f'<li>{inline(t)}</li>' for t in c['tips'])
-        tips = f'''
-      <section><h3>{e(c.get('tips_heading') or '')}</h3><div class="body"><ul class="bul">{lis}</ul></div></section>'''
+      <section><h3>{e(x['heading'])}</h3><div class="body">{blocks(x['text'])}</div></section>''' for x in c['sections'])
     return f'''    <div class="detail">
     <h2>{e(c.get('detail_heading') or '')}</h2>
-    <div class="prose">{secs}{tips}
+    <div class="prose">{secs}
     </div>
     </div>'''
 
@@ -430,19 +426,20 @@ def car(c):
     ledger = lambda counts: ''.join(
         f'\n        <div><b>{e(r["item"])}</b><span>{e(r["detail"])}</span></div>'
         for r in c['budget'] if bool(r.get('counts')) == counts)
-    gear = ''.join(f'<li><label><input type="checkbox" data-g="{a(slug(g))}"><span>{e(g)}</span></label></li>' for g in c['gear'])
-    # The budget tool's categories follow the Cars section of the rules; they are set in static/assets/site.js.
+    gear = ''.join(f'<li>{e(g)}</li>' for g in c['gear'])
     return f'''<main id="main">
 <section class="band" id="car">
   <div class="wrap">
     <div class="kicker">{e(c['label'])}</div>
     <h1>{e(c['heading'])}</h1>
 
-    <h2 class="h2b" id="gear-list">{e(c['gear_heading'])} <span class="cnt" id="gearCount"></span></h2>
+    <h2 class="h2b" id="gear-list">{e(c['gear_heading'])}</h2>
     <p class="mute">{e(c['gear_text'])}</p>
-    <ul class="gearlist tick" id="gear">{gear}</ul>
+    <ul class="gearlist" id="gear">{gear}</ul>
+    <p style="margin-top:28px"><a class="btn" href="../{CHECKLIST}" download>{e(c['checklist_button'])}</a></p>
 
     <h2 class="h2b" id="budget">{e(c['budget_heading'])}</h2>
+    <div class="formula">{blocks(c['formula'])}</div>
     <div class="two">
       <p>{e(c['paragraph_1'])}</p>
       <div>
@@ -461,8 +458,19 @@ def car(c):
       <div>{blocks(c['spares_rule'])}</div>
     </div>
 
-    <h2 class="h2b" id="calculator">{e(c['tool_heading'])}</h2>
-    <p class="mute">{e(c['tool_text'])}</p>
+    <p id="calculator" style="margin-top:36px"><a class="btn" href="../car-cost/">Open the Car Cost Calculator</a></p>
+  </div>
+</section>
+</main>'''
+
+def cost(c):
+    # The calculator's categories follow the Cars section of the rules; they are set in static/assets/site.js.
+    return f'''<main id="main">
+<section class="band" id="cost">
+  <div class="wrap">
+    <div class="kicker">{e(c['label'])}</div>
+    <h1>{e(c['heading'])}</h1>
+    <p class="mute" style="margin-top:20px">{e(c['text'])}</p>
     <div class="bud" id="bud">
       <div>
         <label class="price">What you paid for the car, or what it's worth<span class="dol"><input type="number" id="price" min="0" step="1" inputmode="numeric" placeholder="0"></span></label>
@@ -476,17 +484,63 @@ def car(c):
         <div class="rows" id="budRows"></div>
       </div>
     </div>
-    <p class="note">{e(c['tool_note'])}</p>
+    <p class="note">{e(c['note'])}</p>
+    <p><a href="../car/#budget">See what's free and what counts</a></p>
   </div>
 </section>
 </main>'''
+
+CHECKLIST = 'assets/MF1250-Equipment-Checklist.pdf'
+
+def checklist_pdf():
+    """The printable equipment checklist, one Letter page, made from the list in content/car.json."""
+    s = lambda t: t.encode('cp1252', 'replace').replace(b'\\', b'\\\\').replace(b'(', b'\\(').replace(b')', b'\\)')
+    out = []
+    def text(x, y, size, t, font='F1'):
+        out.append(b'BT /%s %g Tf %g %g Td (%s) Tj ET' % (font.encode(), size, x, y, s(t)))
+    def line(x, y, x2):
+        out.append(b'%g %g m %g %g l S' % (x, y, x2, y))
+    c = load('car')
+    text(54, 722, 28, 'Misfire 1250', 'F2')
+    text(54, 698, 15, 'Mandatory equipment checklist', 'F2')
+    text(54, 678, 11, f"{c['gear_text']} {SITE['nav_date']}")
+    out.append(b'0.8 w')
+    text(54, 646, 11, 'Team')
+    line(86, 643, 300)
+    text(316, 646, 11, 'Car')
+    line(340, 643, 558)
+    rows = [textwrap.wrap(g, 78) for g in c['gear']]
+    step = min(36, 540 / max(1, sum(1 + .45 * (len(r) - 1) for r in rows)))
+    y = 606
+    for r in rows:
+        out.append(b'%g %g 13 13 re S' % (54, y - 2))
+        for i, t in enumerate(r):
+            text(80, y - i * step * .45, 12.5, t)
+        y -= step * (1 + .45 * (len(r) - 1))
+    text(54, 40, 10, 'mf1250.com')
+    body = b'\n'.join(out)
+    objs = [b'<</Type/Catalog/Pages 2 0 R>>', b'<</Type/Pages/Kids[3 0 R]/Count 1>>',
+            b'<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R/Resources<</Font<</F1 5 0 R/F2 6 0 R>>>>>>',
+            b'<</Length %d>>stream\n%s\nendstream' % (len(body), body),
+            b'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>',
+            b'<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>',
+            b'<</Title(Misfire 1250 equipment checklist)>>']
+    pdf, at = b'%PDF-1.4\n', []
+    for n, o in enumerate(objs, 1):
+        at.append(len(pdf))
+        pdf += b'%d 0 obj\n%s\nendobj\n' % (n, o)
+    xref = len(pdf)
+    pdf += b'xref\n0 %d\n0000000000 65535 f \n' % (len(objs) + 1) + b''.join(b'%010d 00000 n \n' % p for p in at)
+    pdf += b'trailer\n<</Size %d/Root 1 0 R/Info 7 0 R>>\nstartxref\n%d\n%%%%EOF\n' % (len(objs) + 1, xref)
+    with open(os.path.join(OUT, CHECKLIST), 'wb') as f:
+        f.write(pdf)
 
 def glovebox(c):
     ol = lambda k: '<ol class="do">' + ''.join(f'<li>{inline(x)}</li>' for x in c[k]) + '</ol>'
     def spot(w, name, pts):
         lon, lat = w['ll']
         gps = f'{lat:.5f}, {lon:.5f}'
-        where = f'{w["near"]} · {w["ele_ft"]:,} ft' if w.get('near') else 'Start and finish, near Bozeman'
+        where = f'{w["near"]} · {w["ele_ft"]:,} ft' if w.get('near') else 'Start and finish, in Bozeman'
         kind = 'hq' if not w.get('kind') else 'hide' if w['kind'] == 'hideout' else w['difficulty'].lower()
         return f'<li><i class="mk {kind}"></i><div><b>{e(name)}</b> <span class="p">{pts}</span><small>{e(where)}</small><span class="gps">{gps}</span></div><span class="act"><button type="button" class="mini" data-copy="{gps}">Copy</button><a class="mini" href="https://www.google.com/maps/search/?api=1&amp;query={lat}%2C{lon}" target="_blank" rel="noopener">Map</a></span></li>'
     hq = {'ll': [-111.1868, 45.72657]}
@@ -659,7 +713,8 @@ def entry(c):
             <label><input type="radio" name="drivetrain" value="2WD"><span>2WD</span></label>
           </div></div>
         <div class="row2">{field('purchase_price', 'Purchase price or proposed value ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}{field('parts_cost', 'Modifications, paid labor and parts not on the free list ($)', 'number', extra=' min="0" step="1" inputmode="numeric"')}</div>
-        <div class="total"><label>Total counted build cost ($1,250 max)<input type="text" name="total_cost" id="totalCost" readonly tabindex="-1" value="$0"></label><div class="gauge"><i id="regGauge"></i></div><p class="warn" id="overBudget" hidden>That's over the $1,250 limit.</p></div>
+        <div class="row2">{field('parts_sold', 'Aftermarket components sold off the car, total sale price ($)', 'number', req=False, extra=' min="0" step="1" inputmode="numeric"', hint='25% of this comes back to your budget, up to $750. Keep proof of the sale.')}</div>
+        <div class="total"><label>Calculated competition value ($1,250 max)<input type="text" name="total_cost" id="totalCost" readonly tabindex="-1" value="$0"></label><div class="gauge"><i id="regGauge"></i></div><p class="warn" id="overBudget" hidden>That's over the $1,250 limit.</p></div>
         <p class="help">Not sure what counts? <a href="../car/#budget" target="_blank" rel="noopener">See the free list</a>.</p>
         <label>Free-list parts you've replaced (if any)<textarea name="exemptions" rows="3"></textarea></label>
       </fieldset>
@@ -669,7 +724,7 @@ def entry(c):
         <div class="files">{photos}</div>
         <label class="file wide">Proof of purchase: bill of sale or receipt showing the vehicle and price<input type="file" name="proof_of_purchase" accept="image/*,application/pdf"></label>
         <label class="check"><input type="checkbox" name="owned_or_donated" value="Yes" id="ownedBox"><span>Already owned or donated (no bill of sale)</span></label>
-        <label id="valueDetails" hidden>Proposed value and supporting details for committee approval<textarea name="value_details" rows="3"></textarea></label>
+        <label id="valueDetails" hidden>Proposed value and supporting details for rally committee approval<textarea name="value_details" rows="3"></textarea></label>
         <p class="warn" id="sizeWarn" hidden></p>
       </fieldset>
 
@@ -798,7 +853,7 @@ def rules(c):
 </main>'''
 
 BODY = {'home': home, 'about': about, 'route': route, 'scoring': scoring, 'schedule': schedule,
-        'car': car, 'prize': prize, 'entry': entry, 'faq': faq, 'whatis': whatis, 'shop': shop,
+        'car': car, 'cost': cost, 'prize': prize, 'entry': entry, 'faq': faq, 'whatis': whatis, 'shop': shop,
         'media': media, 'contact': contact, 'legal': whatis, 'contact_thanks': contact_thanks, 'entry_thanks': entry_thanks, 'competitors': competitors, 'glovebox': glovebox, 'rules': rules, 'notfound': notfound}
 
 def build(d, name):
@@ -829,7 +884,7 @@ def build_404():
         f.write(page)
     print('built 404')
 
-OFFLINE = ['', 'glovebox', 'rules', 'car', 'route', 'scoring', 'what-is-the-mf1250']
+OFFLINE = ['', 'glovebox', 'rules', 'car', 'car-cost', 'route', 'scoring', 'what-is-the-mf1250']
 
 def write(path, text):
     with open(os.path.join(OUT, path), 'w', encoding='utf-8') as f:
@@ -844,14 +899,15 @@ def extras():
     write('misfire-1250.ics', '\r\n'.join([
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Misfire 1250//mf1250.com//EN', 'BEGIN:VEVENT', 'UID:misfire-1250-2027@mf1250.com',
         'DTSTAMP:20261222T000000Z', 'DTSTART;VALUE=DATE:20270512', 'DTEND;VALUE=DATE:20270517', 'SUMMARY:Misfire 1250',
-        'LOCATION:Near Bozeman\\, Montana', 'DESCRIPTION:Stages Wednesday to Saturday. Sunday is for recovery.\\nhttps://mf1250.com/glovebox/',
+        'LOCATION:Bozeman\\, Montana', 'DESCRIPTION:Stages Wednesday to Saturday. Sunday is for recovery.\\nhttps://mf1250.com/glovebox/',
         'URL:https://mf1250.com/', 'END:VEVENT', 'END:VCALENDAR', '']))
     write('manifest.webmanifest', json.dumps({
         'name': 'Misfire 1250', 'short_name': 'MF1250', 'start_url': './', 'display': 'standalone', 'background_color': '#12110f', 'theme_color': '#12110f',
         'icons': [{'src': f'assets/icon-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png'} for n in (192, 512)]}))
+    checklist_pdf()
     keep = [d + '/' if d else './' for d in OFFLINE] + ['assets/' + f for f in (
         'site.css', 'site.js', 'logo.webp', 'montana-relief.webp', 'hero.webp', 'bridger-lines.svg', 'bridger-terrain.webp',
-        'icon-32.png', 'fonts/archivo-roman.woff2', 'fonts/archivo-italic.woff2')]
+        'icon-32.png', os.path.basename(CHECKLIST), 'fonts/archivo-roman.woff2', 'fonts/archivo-italic.woff2')]
     h = hashlib.sha1()
     for k in keep:
         p = os.path.join(OUT, k)
