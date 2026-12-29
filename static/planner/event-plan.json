@@ -244,22 +244,22 @@
  "days": [
   {
    "day": 1,
-   "date": "Wed May 12",
+   "date": "Thu May 27",
    "est_mi": 292.1
   },
   {
    "day": 2,
-   "date": "Thu May 13",
+   "date": "Fri May 28",
    "est_mi": 285.3
   },
   {
    "day": 3,
-   "date": "Fri May 14",
+   "date": "Sat May 29",
    "est_mi": 314.7
   },
   {
    "day": 4,
-   "date": "Sat May 15",
+   "date": "Sun May 30",
    "est_mi": 363.6
   }
  ],
