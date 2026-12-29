@@ -93,7 +93,7 @@ collections:
     - name: countdown_date
       label: 'First day, for the days-to-go count (year-month-day)'
       widget: string
-      hint: 'Like 2027-05-12'
+      hint: 'Like 2027-05-27'
     - name: how_heading
       label: 'How it works: heading'
       widget: string

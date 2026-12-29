@@ -190,7 +190,7 @@ dialog textarea{width:100%;height:240px;font:12px/1.4 ui-monospace,monospace}
 </head>
 <body>
 <header>
-  <a class="brand" href="../" title="Misfire 1250 home"><img src="../assets/logo.webp" alt=""><div><b>MF1250</b><span>Map/Event Plan<br>May 12–16, 2027</span></div></a>
+  <a class="brand" href="../" title="Misfire 1250 home"><img src="../assets/logo.webp" alt=""><div><b>MF1250</b><span>Map/Event Plan<br>May 27–31, 2027</span></div></a>
   <div class="search"><input id="q" type="search" placeholder="Find a town, lake, peak or road" autocomplete="off" aria-label="Search places"><ul id="qr" hidden></ul></div>
   </header>
 <main>
@@ -214,7 +214,7 @@ dialog textarea{width:100%;height:240px;font:12px/1.4 ui-monospace,monospace}
     <div class="card" id="ovl">
       <label class="chk"><input type="checkbox" data-l="roads" checked><span>All roads, colored by surface<small>OpenStreetMap: highways to dirt tracks. Dirt tracks appear from zoom 13.</small></span></label>
       <label class="chk"><input type="checkbox" data-l="osm" checked><span>Road detail (every tag, clickable)<small>Live OpenStreetMap data via Overpass, loads when zoomed in to town or valley scale</small></span></label>
-      <label class="chk"><input type="checkbox" data-l="mvum" checked><span>Forest Service MVUM roads, open or closed May 12–16<small>USFS Motor Vehicle Use Map designations and seasonal dates</small></span></label>
+      <label class="chk"><input type="checkbox" data-l="mvum" checked><span>Forest Service MVUM roads, open or closed May 27–31<small>USFS Motor Vehicle Use Map designations and seasonal dates</small></span></label>
       <label class="chk"><input type="checkbox" data-l="fsr" checked><span>All Forest Service system roads<small>USFS road inventory, includes forests with no MVUM in the national service (Beaverhead-Deerlodge)</small></span></label>
       <label class="chk"><input type="checkbox" data-l="sma" checked><span>Land ownership<small>BLM Surface Management Agency: federal, state, private</small></span></label>
       <label class="chk"><input type="checkbox" data-l="hill" checked><span>Shaded relief</span></label>
@@ -240,7 +240,7 @@ dialog textarea{width:100%;height:240px;font:12px/1.4 ui-monospace,monospace}
       <h2>Limits you should know</h2>
       <ul class="note" style="padding-left:18px;margin:0">
         <li>OpenStreetMap is very good on Montana highways but patchy on remote dirt: some tracks are missing, and many lack a surface tag. Unknown miles are shown, never guessed.</li>
-        <li>MVUM dates are the legal designation, not snow. A road "open" May 12 can still be snowed in or gated. Check SNOTEL and the ranger district before the event.</li>
+        <li>MVUM dates are the legal designation, not snow. A road "open" May 27 can still be snowed in or gated. Check SNOTEL and the ranger district before the event.</li>
         <li>Beaverhead-Deerlodge NF publishes no MVUM in the national service; its roads show in "All Forest Service system roads" without dates.</li>
         <li>Statewide, the map streams data as you pan: full tag detail loads only when zoomed in, so the page stays fast.</li>
       </ul>
@@ -256,7 +256,7 @@ dialog textarea{width:100%;height:240px;font:12px/1.4 ui-monospace,monospace}
   <div id="legend"><button id="legBtn" aria-expanded="true">Hide legend</button><div class="lg">
       <div class="note" style="margin-bottom:4px">Roads (OpenStreetMap surface tag)</div>
       <div class="leg"><span style="--c:#f6c86a">Highway (red edge)</span><span style="--c:#221d19">Paved road</span><span style="--c:#8a4512">Gravel / dirt</span><span style="--c:#5f5f5f">Surface not tagged</span></div>
-      <div class="note" style="margin:8px 0 4px">Forest Service MVUM, for highway-legal cars, May 12–16</div>
+      <div class="note" style="margin:8px 0 4px">Forest Service MVUM, for highway-legal cars, May 27–31</div>
       <div class="leg"><span style="--c:var(--open)">Open all event days</span><span style="--c:var(--part)">Open some days</span><span style="--c:var(--closed)">Closed to cars</span><span style="--c:var(--nod)">Dates unknown</span></div>
       <div class="note" style="margin:8px 0 4px">Event plan (no set route between points)</div>
       <div class="lgs"><span><svg width="16" height="16" viewBox="-8 -8 16 16"><circle r="6.5" fill="#84d400" stroke="#111" stroke-width="1.5"/></svg>Easy (100)</span><span><svg width="16" height="16" viewBox="-8 -8 16 16"><rect x="-6" y="-6" width="12" height="12" rx="2" fill="#ffd400" stroke="#111" stroke-width="1.5"/></svg>Medium (200)</span><span><svg width="16" height="16" viewBox="-8 -8 16 16"><rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="#ff2a1a" stroke="#111" stroke-width="1.5"/></svg>Hard (300)</span><span><svg width="16" height="16" viewBox="-8 -8 16 16"><path d="M0,-7 L7,6 L-7,6Z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg>Hideout</span><span style="font-weight:900">HQ</span></div>

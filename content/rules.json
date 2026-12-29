@@ -12,7 +12,7 @@
     },
     {
       "title": "Structure",
-      "intro": "The Misfire 1250 is a four-day, stage-based road trip and points competition held Wednesday through Saturday on public roads and trails open to legal motor-vehicle travel.\n\nThis is not a race. Speed, completion times, and finishing order earn no points or competitive advantage. Teams compete by earning points through mileage, optional waypoints, stage completion, and bonus awards.\n\nThe event emphasizes adventure, teamwork, and helping fellow participants along the way. All teams must obey traffic laws, posted speed limits, road closures, and access restrictions throughout the event.\n\nAt the end of the four days, the eligible team with the most points will be crowned the Misfire 1250 champions.",
+      "intro": "The Misfire 1250 is a four-day, stage-based road trip and points competition held Thursday through Sunday on public roads and trails open to legal motor-vehicle travel.\n\nThis is not a race. Speed, completion times, and finishing order earn no points or competitive advantage. Teams compete by earning points through mileage, optional waypoints, stage completion, and bonus awards.\n\nThe event emphasizes adventure, teamwork, and helping fellow participants along the way. All teams must obey traffic laws, posted speed limits, road closures, and access restrictions throughout the event.\n\nAt the end of the four days, the eligible team with the most points will be crowned the Misfire 1250 champions.",
       "rules": []
     },
     {
@@ -45,7 +45,7 @@
         },
         {
           "title": "Stage Completion",
-          "text": "Teams earn 500 points for each stage they finish. Finishing a stage means making it from where that stage starts to the next Hideout (camp), or back to HQ on Stage 4. The deadline to reach each Hideout is 7 AM the following day. The deadline to reach HQ on Stage 4 is 10 PM that Saturday."
+          "text": "Teams earn 500 points for each stage they finish. Finishing a stage means making it from where that stage starts to the next Hideout (camp), or back to HQ on Stage 4. The deadline to reach each Hideout is 7 AM the following day. The deadline to reach HQ on Stage 4 is 10 PM that Sunday."
         }
       ]
     },
@@ -244,8 +244,8 @@
           "text": "Teams that fall behind or cannot reach the next camp must notify organizers as soon as practical. After repairs, teams may use highways to rejoin the event and keep scoring. Teams must obey all speed limits regardless of delays."
         },
         {
-          "title": "Sunday Recovery",
-          "text": "Sunday is reserved for retrieving vehicles that did not complete the trip. Teams are responsible for arranging recovery of their vehicles. Organizers and fellow participants may assist, but towing and recovery services are not guaranteed."
+          "title": "Monday Recovery",
+          "text": "Monday is reserved for retrieving vehicles that did not complete the trip. Teams are responsible for arranging recovery of their vehicles. Organizers and fellow participants may assist, but towing and recovery services are not guaranteed."
         }
       ]
     },
@@ -303,7 +303,7 @@
         },
         {
           "title": "Breakdowns and Recovery",
-          "text": "Teams are responsible for arranging and paying for recovery of their vehicles. Disabled vehicles must be left in a lawful location without blocking access or creating a hazard, and their locations must be reported to organizers. Sunday is reserved for recovery, but organizer assistance and towing are not guaranteed. Vehicles may not be abandoned."
+          "text": "Teams are responsible for arranging and paying for recovery of their vehicles. Disabled vehicles must be left in a lawful location without blocking access or creating a hazard, and their locations must be reported to organizers. Monday is reserved for recovery, but organizer assistance and towing are not guaranteed. Vehicles may not be abandoned."
         },
         {
           "title": "Rule Violations",

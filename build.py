@@ -123,7 +123,7 @@ BASE = 'https://mf1250.com/'
 
 def event_data():
     """Tells Google this is an event, so searches can show the date and place."""
-    d = {'@context': 'https://schema.org', '@type': 'Event', 'name': 'Misfire 1250', 'startDate': '2027-05-12', 'endDate': '2027-05-16',
+    d = {'@context': 'https://schema.org', '@type': 'Event', 'name': 'Misfire 1250', 'startDate': '2027-05-27', 'endDate': '2027-05-31',
          'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
          'description': load('home')['page_description'], 'image': BASE + 'assets/og.jpg', 'url': BASE,
          'location': {'@type': 'Place', 'name': 'MF1250 Headquarters', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Bozeman', 'addressRegion': 'MT', 'addressCountry': 'US'}},
@@ -371,7 +371,7 @@ def scoring(c):
     <p class="mute" style="margin-top:20px">{e(c['intro'])}</p>
     <div class="calc" id="calc">
       <div class="ctl">
-        <div class="tabs4" role="group" aria-label="Which stage">{''.join(f'<button type="button" data-day="{i}" aria-pressed="{"true" if i == 0 else "false"}"><small>{w}</small>Stage {i + 1}<b></b></button>' for i, w in enumerate(['Wed', 'Thu', 'Fri', 'Sat']))}</div>
+        <div class="tabs4" role="group" aria-label="Which stage">{''.join(f'<button type="button" data-day="{i}" aria-pressed="{"true" if i == 0 else "false"}"><small>{w}</small>Stage {i + 1}<b></b></button>' for i, w in enumerate(['Thu', 'Fri', 'Sat', 'Sun']))}</div>
         <div><span class="lbl">Start from a day like this</span>
           <div class="chips" id="presets"><button type="button" class="chip" data-p="best">Perfect day</button><button type="button" class="chip" data-p="solid">Solid day</button><button type="button" class="chip" data-p="road">Stayed on pavement</button><button type="button" class="chip" data-p="broke">Broke down</button></div></div>
         <div class="rng"><label for="dirt">Dirt and gravel miles <output id="dirtO"></output></label><input type="range" id="dirt" min="0" max="400" step="5" value="160"></div>
@@ -575,7 +575,7 @@ def prize(c):
     return f'''<main id="main">
 <section class="band" id="prize">
   <div class="wrap entry">
-    <img src="../assets/poster.webp" alt="Misfire 1250 poster: May 12–16 2027, $1250 budget, 1250 miles" loading="lazy">
+    <img src="../assets/poster.webp" alt="Misfire 1250 poster: May 27–31 2027, $1250 budget, 1250 miles" loading="lazy">
     <div>
       <div class="kicker">{e(c['label'])}</div>
       <h1>{e(c['heading'])}</h1>
@@ -898,8 +898,8 @@ def extras():
           + ''.join(f'<url><loc>{BASE}{d + "/" if d else ""}</loc></url>' for d in urls) + '</urlset>\n')
     write('misfire-1250.ics', '\r\n'.join([
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Misfire 1250//mf1250.com//EN', 'BEGIN:VEVENT', 'UID:misfire-1250-2027@mf1250.com',
-        'DTSTAMP:20261222T000000Z', 'DTSTART;VALUE=DATE:20270512', 'DTEND;VALUE=DATE:20270517', 'SUMMARY:Misfire 1250',
-        'LOCATION:Bozeman\\, Montana', 'DESCRIPTION:Stages Wednesday to Saturday. Sunday is for recovery.\\nhttps://mf1250.com/glovebox/',
+        'DTSTAMP:20261229T000000Z', 'SEQUENCE:1', 'DTSTART;VALUE=DATE:20270527', 'DTEND;VALUE=DATE:20270601', 'SUMMARY:Misfire 1250',
+        'LOCATION:Bozeman\\, Montana', 'DESCRIPTION:Stages Thursday to Sunday. Monday is for recovery.\\nhttps://mf1250.com/glovebox/',
         'URL:https://mf1250.com/', 'END:VEVENT', 'END:VCALENDAR', '']))
     write('manifest.webmanifest', json.dumps({
         'name': 'Misfire 1250', 'short_name': 'MF1250', 'start_url': './', 'display': 'standalone', 'background_color': '#12110f', 'theme_color': '#12110f',
