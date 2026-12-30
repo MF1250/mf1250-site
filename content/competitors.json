@@ -77,6 +77,33 @@
           "value": "Belgrade, MT"
         }
       ]
+    },
+    {
+      "team": "Landsharks",
+      "vehicle": "1998 Mercury Mountaineer · AWD",
+      "crew": [
+        "Will",
+        "Hall"
+      ],
+      "photo": "/assets/teams/landsharks.webp",
+      "stats": [
+        {
+          "label": "Engine",
+          "value": "5.0L V8"
+        },
+        {
+          "label": "Power",
+          "value": "215 hp · 288 lb-ft"
+        },
+        {
+          "label": "Weight",
+          "value": "~4,400 lb"
+        },
+        {
+          "label": "Fuel",
+          "value": "21 gal · ~14 mpg"
+        }
+      ]
     }
   ]
 }
