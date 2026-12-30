@@ -67,15 +67,15 @@ PAGES = [
     ('contact', 'Contact', 'contact'),
     ('legal', 'Legal', 'legal'),
 ]
-# The menu, in two columns of groups. Enter a Team is the button beside it. Shop
-# is built but left out until there is something to buy.
+# The menu: groups fill two columns, left to right. Enter a Team is the button
+# beside it. Shop is built but left out until there is something to buy.
 MENU = [
-    [('The Event', ['what-is-the-mf1250', 'route', 'planner', 'schedule']),
-     ('Build Your Car', ['car-cost', 'car'])],
-    [('Rules & Scoring', ['rules', 'scoring', 'glovebox']),
-     ('Teams & News', ['competitors', 'media'])],
+    ('The Event', ['what-is-the-mf1250', 'route', 'planner', 'schedule']),
+    ('Rules & Scoring', ['rules', 'scoring', 'glovebox']),
+    ('Build Your Car', ['car-cost', 'car']),
+    ('Teams & News', ['competitors', 'media']),
 ]
-MENU_SMALL = ['contact', 'legal']
+MENU_SMALL = ['', 'contact', 'legal']
 LABELS = {**{d: lab for d, lab, _ in PAGES}, 'planner': 'Map/Event Plan'}
 # Built but not in the nav. The old pages stay reachable by their address until
 # Hall decides to remove them. planner/ is the Map/Event Plan (static, linked from Route).
@@ -101,8 +101,8 @@ def nav(cur):
     def group(name, ds):
         gid = 'm-' + slug(name)
         items = ''.join(f'<li>{link(d)}</li>' for d in ds)
-        return f'<p class="gname" id="{gid}">{e(name)}</p><ul aria-labelledby="{gid}">{items}</ul>'
-    cols = ''.join('<div>' + ''.join(group(*g) for g in col) + '</div>' for col in MENU)
+        return f'<div><p class="gname" id="{gid}">{e(name)}</p><ul aria-labelledby="{gid}">{items}</ul></div>'
+    groups = ''.join(group(*g) for g in MENU)
     here = ' aria-current="page"' if cur == 'enter' else ''
     return f'''<a class="skip" href="#main">Skip to content</a>
 <nav class="nav" id="nav" aria-label="Main">
@@ -112,8 +112,7 @@ def nav(cur):
   <a class="btn mapbtn" href="{up}planner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span class="long">Map/Event Plan</span><span class="short">Map</span></a>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="pages"><i aria-hidden="true"></i>Menu</button>
   <div class="pages" id="pages">
-    <div class="phome">{link('')}</div>
-    <div class="pcols">{cols}</div>
+    <div class="pcols">{groups}</div>
     <div class="psmall">{''.join(link(d) for d in MENU_SMALL)}</div>
   </div>
 </nav>'''
