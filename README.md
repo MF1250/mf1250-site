@@ -22,3 +22,10 @@ Netlify builds and publishes this repository every time something changes on the
 `static/sw.js` keeps the main pages on a visitor's phone so they open with no signal. The newest version always wins when there is service. To turn it off, follow the note at the top of that file; deleting the file is not enough.
 
 If a change breaks the build, Netlify keeps the last good version live, and the failed deploy shows in Netlify under Deploys.
+
+## Security
+
+- `netlify.toml` sends the security settings browsers follow. It also lists the outside services the map and the site editor may use. If the map gets a new data source, add it there or browsers will block it.
+- `build.py` (`CSP`) keeps every other page to files from this site.
+- `static/admin/decap/` is the site editor program (Decap CMS 3.19.0), copied unchanged from npm so no outside site can swap it. To update it, copy the new version's `dist/*decap-cms.js` and `.wasm` files over these.
+- This repository is public. Never put passwords, keys or anyone's registration details in it.

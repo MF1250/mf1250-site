@@ -153,6 +153,11 @@ def event_data():
 
 NOINDEX = {d for d, _ in HIDDEN}
 
+# What a page may load: only files from this site. A script that sneaks in from anywhere else won't run.
+# The map and the site editor need more, so theirs are in netlify.toml.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+       "object-src 'none'; base-uri 'self'; form-action 'self'")
+
 def head(d, title, desc):
     up = upto(d)
     url = BASE + (d + '/' if d else '')
@@ -164,6 +169,7 @@ def head(d, title, desc):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{a(CSP)}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>{search}{robots}
 <meta name="description" content="{a(desc)}">

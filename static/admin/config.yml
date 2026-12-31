@@ -3,6 +3,7 @@ backend:
   name: github
   repo: MF1250/mf1250-site
   branch: main
+  auth_scope: public_repo # the editor's sign-in only reaches public repositories. If this one goes private, change to repo
   commit_messages:
     update: Edit {{slug}} page
 site_url: https://mf1250.com

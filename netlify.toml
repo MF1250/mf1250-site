@@ -1,3 +1,27 @@
 [build]
   command = "python3 build.py"
   publish = "_site"
+
+# Security settings sent with every page.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Content-Security-Policy = "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+
+# The Map/Event Plan: this site plus the map services it reads.
+[[headers]]
+  for = "/planner/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' blob: https://apps.fs.usda.gov/arcx/; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tiles.openfreemap.org https://basemap.nationalmap.gov https://gis.blm.gov https://s3.amazonaws.com/elevation-tiles-prod/; connect-src 'self' data: blob: https://tiles.openfreemap.org https://basemap.nationalmap.gov https://gis.blm.gov https://s3.amazonaws.com/elevation-tiles-prod/ https://apps.fs.usda.gov https://overpass-api.de https://overpass.kumi.systems https://nominatim.openstreetmap.org; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+
+# The site editor: this site plus GitHub. It builds some of its own code as it runs, so it needs unsafe-eval.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.githubusercontent.com; connect-src 'self' data: blob: https://api.github.com https://www.githubstatus.com https://api.netlify.com https://www.netlifystatus.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
